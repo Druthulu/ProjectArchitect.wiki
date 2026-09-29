@@ -54,11 +54,11 @@ to ask; a task that hits a wall comes back blocked with its evidence and a recom
 
 | Role | Agent | Model, effort | What it does |
 |---|---|---|---|
-| Router | `pa-session` | Sonnet 5, medium | The one session you open. Reads the seed, relays plans and questions, spawns one expert per task, runs the closing scripts. Never does task work. |
+| Router | `pa-session` | Sonnet 5.5, medium | The one session you open. Reads the seed, relays plans and questions, spawns one expert per task, runs the closing scripts. Never does task work. |
 | Planners | `planner-gen`, `planner-phase` | Opus 5.5, medium | Draft the generation plan (phases and milestones) and each phase plan (tasks with their files, done-when and verify command). |
 | Experts | `expert-opus55`; `expert-fable` | Opus 5.5, medium; Fable 5.1, medium | Run one task each in a fresh context: read the plan, decide, brief coders and retrievers, write the task's log and summary. `expert-fable` takes the tasks whose result rests on a judgment no test can settle. |
 | Coder | `coder-opus55` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
-| Retrievers | `retriever-code`; `retriever-digest`, `retriever-web` | Haiku 4.5; Sonnet 5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
+| Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Sonnet 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
 | Critic | `critic` | Fable 5.1, medium | Judges every plan change an expert proposes, and brings you only what it cannot settle. |
 | Review | `review` | Fable 5.1, medium | Turns a review pause into numbered decisions, each with a recommendation. |
 | Discuss | `discuss`, `discuss-high`, `discuss-max` | Opus 5.5, medium, high or max | Your thinking partner for one discussion; writes the record and the plan edits when you say proceed. |

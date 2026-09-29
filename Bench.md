@@ -36,6 +36,14 @@ When a new model comes out, PA3 decides whether to use it with the same bench, i
 5. Promote only on the developer's word: a promotion changes the model a preset gives an agent, and every user of that
    preset gets it with the next update.
 
+An upgrade is complete per model version. When a new version ships, every agent that runs on its predecessor gets
+its own A/B (`bench.py ab`, the full suite, each task twice, the two arms differing only in the model line), and
+each agent moves on the developer's word, one by one. An agent the bench has no tier for is still listed, named as
+unbenched, so the result accounts for every agent on the old version. The promotion is done only when a grep of
+wiki/, the READMEs, INSTALL.md and docs/project-architect.md for the old model name finds it in history alone, such
+as the dated tables on this page. A switch to another model family, as when retriever-code moved from Haiku 4.5 to
+Sonnet 5.5, is a separate decision of the developer's and lies outside this rule.
+
 These evaluation runs are not part of the public series, which tracks the agents as installed.
 
 ## Opus 5.5: what moved to it, and why
@@ -57,7 +65,7 @@ Opus 5.5 costs $4 input and $20 output per million tokens, below Opus 4.6's $5 a
   The scores were level within the noise, and Opus cost 47 % and 30 % of Fable per draft.
 - `/discuss` and the phase closer moved to Opus 5.5 on 2026-09-25, by the developer's decision.
 
-## Sonnet 5.5: measured, not promoted
+## Sonnet 5.5: four agents moved, the coder did not
 
 Sonnet 5.5 arrived on 2026-09-28 at $2 input and $10 output per million tokens, half of Opus 5.5, with cache reads at
 the same $0.20. It was benched as the coder at medium and at high effort against the installed coder, Opus 5.5 at
@@ -93,3 +101,41 @@ work, 0.971 against 1.000 on the base set and 0.941 against 0.984 on the hardest
 costs as much per attempt ($1.73 against $1.71): it reads about 60 % more tokens per attempt (2.9 million against 1.8
 million), almost all of it context it has already seen, which costs the same $0.20 per million on both models. At
 medium it drops to 0.843. Every preset keeps Opus 5.5 at medium as its coder for now, and Haiku 4.5 is not a coder.
+
+The code retriever did move. On 2026-09-29 it was benched on the full retriever suite (28 tasks, two attempts each)
+against itself, the arms differing only in the model line:
+
+| Code retriever | Attempts | Tasks | Cost | Turns per answer | Time per answer |
+|---|---|---|---|---|---|
+| Haiku 4.5 | 55/56 | 27/28 | $1.34 | 5.5 | 16.0 s |
+| Sonnet 5.5 medium | 56/56 | 28/28 | $1.37 | 3.1 | 9.2 s |
+
+Sonnet 5.5 answered every question for about the same money, in fewer turns and in a little over half the time, so
+retriever-code now runs on Sonnet 5.5 at medium effort (results in `.run/rcode-ab-results`, not committed). This was a
+family change the developer decided on its own, outside the per-model rule.
+
+The three agents that ran on Sonnet 5 moved to Sonnet 5.5 the same day: the router (the pa-session), the document
+retriever and the web retriever. Each was benched on its full suite (two attempts per task) against itself on Sonnet 5,
+at medium effort, the arms differing only in the model line. Per-token prices of the two models are the same.
+
+| Router (pa-session) | Attempts | Tasks | Cost | Turns |
+|---|---|---|---|---|
+| Sonnet 5 | 28/30 | 13/15 | $0.88 | 1.8 |
+| Sonnet 5.5 | 29/30 | 14/15 | $0.77 | 1.8 |
+
+| Document retriever | Attempts | Tasks | Cost | Turns per answer |
+|---|---|---|---|---|
+| Sonnet 5 | 27/28 | 13/14 | $1.54 | 4.3 |
+| Sonnet 5.5 | 28/28 | 14/14 | $1.44 | 3.1 |
+
+| Web retriever | Attempts | Cost | Turns per answer |
+|---|---|---|---|
+| Sonnet 5 | 0/28 | $0.69 | 1.4 |
+| Sonnet 5.5 | 0/28 | $0.61 | 1.1 |
+
+The router tied on 14 of 15 tasks and did better on one; the document retriever tied on 27 of 28 attempts and did
+better on one; both cost less. The web retriever's table measures nothing about quality: the retriever suite asks
+questions about a codebase, and the web retriever holds only web search, web fetch and write, so every task fails by
+construction on both models. The run shows only that nothing in the harness broke. It moved with the family, and the
+public series has never carried a web retriever arm. So all four Sonnet agents (router, code, document and web
+retrievers) now run on Sonnet 5.5; the coder stays on Opus 5.5.
