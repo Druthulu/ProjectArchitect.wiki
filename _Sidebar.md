@@ -1,0 +1,16 @@
+**[Project Architect 3.0](Home)**
+
+- [What PA3 is and does](What-PA3-does)
+- [Install](Install)
+- [Set up a repository](Set-up-a-repository)
+- [How it works](How-it-works)
+- [A day in the life](A-day-in-the-life)
+- [The statusline and the savings](Statusline-and-savings)
+- [Savings the ledger can't see](Uncounted-savings)
+- [When PA3 needs you](Notifications)
+- [The bench](Bench)
+- [Why PA3 stays serial](Speedups)
+- [FAQ](FAQ)
+- [History](History)
+
+[Repository](https://github.com/Druthulu/ProjectArchitect)
