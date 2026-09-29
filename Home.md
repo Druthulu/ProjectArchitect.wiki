@@ -29,7 +29,8 @@ experts briefing a retriever and coders, and the close.*
 
 ## More
 
-- [The bench](Bench): how the agents themselves are measured, and the public results.
+- [The bench](Bench): how the agents themselves are measured, the public results, and how new models are judged
+  (Opus 5.5 and Sonnet 5.5, with the numbers).
 - [Savings the ledger can't see](Uncounted-savings): the Task tools and recaps PA3 turns off, and why no figure
   counts what that saves.
 - [Why PA3 stays serial](Speedups): the parallel speedups that were studied and not taken.
