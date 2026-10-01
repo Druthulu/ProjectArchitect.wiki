@@ -70,8 +70,18 @@ its context writes its progress file and hands the task to a fresh expert on its
 
 **Why does an agent sometimes get a message that is just a dot?**
 That is the warmer. While an agent waits on a helper, a background timer pings it with `.` just before its prompt
-cache would expire (at 4:45 on the 5-minute cache, 55:00 on the 1-hour cache), so the cache is kept instead of
-rewritten. The agent replies with a dot and nothing else. `warmer: off` in `.claude/pa.json` turns it off.
+cache would expire, so the cache is kept instead of rewritten; the agent replies with a dot and nothing else.
+Experts keep their cache for an hour, so an expert is pinged only when a wait passes 55 minutes, at most three times
+per wait. An agent on the 5-minute cache is pinged at 4:45, but only as many times as cost less than one rewrite of
+its cache, counting the router's relay; when a single ping would cost more, none is sent. A ping the router never
+relays is noticed, and the router is told to arm its relay. `warmer: off` in `.claude/pa.json` turns it off.
+
+**What is the line "PA3 repaired the usage ledger"?**
+After an update, PA3 checks your usage ledger once for damage a fixed bug left behind and repairs it in the
+background: it copies the ledger to `~/.claude/usage-ledger/backups/` first, applies the fix, and records that it
+ran, so it never runs twice. The line at your next session start says what it changed and where the copy is; it is
+shown to you only, never to the agents. A repair it cannot be sure of is left alone, and `doctor` names the command
+to run instead.
 
 **How do I switch it off or remove it?**
 `PA_HOOKS_OFF=1` makes every hook return at once and `PA_LEDGER_OFF=1` stops ledger writes, for as long as the
