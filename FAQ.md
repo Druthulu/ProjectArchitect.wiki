@@ -47,6 +47,12 @@ saved over paid plus saved; "lasts longer" is paid plus saved over paid. Everyth
 API's own usage figures; the one modeled step states its assumption and shows how the result moves with it; and the
 replay checks it from the other side. See [the statusline and the savings](Statusline-and-savings).
 
+**Why does the Session line show `-` instead of a saving?**
+PA3 has the session's cost but not yet its saving in the summary the statusline reads. At the end of the next turn
+it checks again and, if the saving is still missing, repairs it in the background; the `-` clears on its own. A
+repair that fails is reported to the router, which starts a fix. To repair it by hand, run
+`python ~/.claude/pa3/pa_ledger.py doctor --repair savings` in the project.
+
 **Which models does it use, and how do I change them?**
 Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). Six follow your
 plan's preset; to move one, set a `ladder` override in `.claude/pa.json`. For any other agent, edit its `model:` line
