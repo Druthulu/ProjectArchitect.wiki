@@ -1,7 +1,7 @@
 # Install
 
-You need Claude Code (the latest version; PA3 builds on its current features and keeps no fallbacks), a Claude
-subscription (Max 20x, Max 5x or Pro), Python 3.12 or newer, and git, on Windows 11, WSL, Linux or macOS.
+You need Claude Code 2.1.292 or newer (keep it updated; PA3 builds on its current features and keeps no
+fallbacks), a Claude subscription (Max 20x, Max 5x or Pro), Python 3.12 or newer, and git, on Windows 11, WSL, Linux or macOS.
 Every switch, the upgrade rules and the migration of a 2.0 project are in
 [INSTALL.md](https://github.com/Druthulu/ProjectArchitect/blob/main/project-architect-3.0/INSTALL.md).
 
@@ -17,7 +17,9 @@ Download this repository (**Code → Download ZIP** on GitHub, then extract it) 
 It asks nothing. It finds or installs a Python 3.12, keeps its own clone of the package in `~/.claude/pa3-src`
 (updates arrive through it), installs the runtime into `~/.claude/pa3/`, creates the usage ledger in
 `~/.claude/usage-ledger/`, and adds PA3's hooks and statusline to `~/.claude/settings.json` after backing that file
-up.
+up. It also installs the mod, the Claude Code plugin that runs a plan's tasks: it registers it in your user settings
+as a plugin loaded from `~/.claude/pa3/mod`, so a bare `claude` loads it. The mod is active only in repositories set
+up for PA3; anywhere else it does nothing.
 
 ## 2. Once per repository
 
@@ -29,30 +31,48 @@ recording, and lists what the setup writes.
 
 ## 3. Start
 
-Open a bare `claude` in the repository. The `pa-session` agent, the router, works out where the project stands and
-takes it from there: generation planning for a new project, the next phase plan, or the task that was running.
+Open a bare `claude` in the repository and talk with Claude. PA3 works out where the project stands and takes it
+from there: generation planning for a new project, the next phase plan, or the task that was running.
 
 ## Your plan's renewal day
 
 The month figures on the statusline count from the day your plan renews, and PA3 never guesses it. The first session
 with an account whose day it does not know shows a line pointing to the Claude app's **Settings → Billing** page and
-the command that stores the day; in a router session the router asks you the question itself. Until then those
+the command that stores the day. Until then those
 figures show `—`. Signing in to another account asks again for that account.
 
 ## Your plan picks the models
 
-PA3 reads your plan from the Claude Code login at every session start and gives six agents the models of the
-matching preset: the hard expert, the four judges (critic, review, auditor, memory curator) and the plain design
-session. Every other agent runs the same on every plan. On Max 5x and Pro there is no hard expert, so the planner
-splits a task that would have needed it. To run one of the six on something else, set a `ladder` override in
-`.claude/pa.json`; it wins over the preset and survives updates.
+PA3 reads your plan from the Claude Code login at every session start and gives the expert, the coder, the thinker,
+the planner and the two judges (auditor, memory curator) the models of the matching preset. On Pro the expert runs
+Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium, and Claude starts on Sonnet 5.5 at
+medium instead of Opus 5.5. The retrievers run Haiku 5.5 at medium on every plan. A task marked `effort: high` gets
+the hard expert: Fable 5.1 at medium on Max 20x, Opus 5.5 at high on Max 5x and Pro. To run one of them on something
+else, set a `ladder` override in `.claude/pa.json`; it wins over the preset and survives updates.
 
 ## Updating
 
-When a new release is out, the next `claude` session applies it before any work and tells you in one message what
-changed. Set `upgrade: ask` in `.claude/pa.json` if you would rather be asked first. Your own edits to PA3's files
-survive an update: a file you never changed is replaced, a file you and PA3 both changed is merged, and an agent or
-skill that will not merge is staged for you to settle.
+When a new release is out, the next `claude` session installs it before any task runs, and Claude tells you what
+changed. Only released versions are installed, never older or unreleased code. Set `upgrade: ask` in
+`.claude/pa.json` if you would rather Claude asked first. Your own edits to PA3's files survive an update: a file you
+never changed is replaced, a file you and PA3 both changed is merged, and an agent or skill that will not merge is
+staged for you to settle.
+
+A project still on PA3 3.15.x (the old router) is no longer supported; the same update, or
+`pa_install.py --project`, moves it to PA 3.2.
+
+## When something breaks
+
+At every session start in a PA3 project, PA3 checks the mod: its installed files, its registration, the Claude Code
+version, and that it loaded last time. If something is broken, it starts the repair straight away, by reinstalling
+the release you have (or a newer release that fixes it, under the default `upgrade: auto`), and tells you what broke
+and what it did. The repaired mod loads at the next start, or after `/reload-plugins`; if the mod did not load,
+the session meanwhile works as plain Claude Code.
+
+## If Claude Code is too old
+
+Below Claude Code 2.1.292 the installers stop before changing anything, and in a project the mod stays off and the
+session-start line asks you to update. Run `claude update`, then run the install again or start a new session.
 
 ## Uninstalling
 

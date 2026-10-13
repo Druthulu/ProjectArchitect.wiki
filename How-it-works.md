@@ -5,41 +5,59 @@
 ```mermaid
 flowchart LR
     you((You))
-    router["router<br/>pa-session"]
-    planners["planners"]
-    critic["critic"]
-    review["review"]
-    discuss["discuss"]
+    claude["Claude<br/>pa-claude"]
+    mod["the mod<br/>runs the loop"]
+    thinkers["thinkers"]
     expert["expert<br/>one per task"]
     coder["coder"]
     retrievers["retrievers"]
     ledger[("hooks and<br/>usage ledger")]
 
-    you <--> router
-    you -. "/discuss" .-> discuss
-    router --> planners
-    router --> expert
-    router --> critic
-    router --> review
+    you <--> claude
+    claude --> thinkers
+    claude --> retrievers
+    mod --> expert
     expert --> coder
     expert --> retrievers
     coder --> retrievers
-    planners --> retrievers
     ledger -. statusline .-> you
 ```
 
-You talk to one session, the router. The router asks a planner for each plan and shows it to you; after you
-approve it, it runs one expert per task, each in a fresh context. The expert briefs coders, who edit, build, test and
-commit, and retrievers, who look things up and return only the answer. Every change an expert wants to make to the
-plan goes to the critic. A task that needs your eyes pauses, and the review agent turns its results into numbered
-decisions for you. `/discuss` opens a thinking partner beside all of this. Hooks record every request in a local
-usage ledger, and the statusline shows it.
+You talk with one agent, Claude. Claude drafts each plan and the mod shows it to you; after you approve it, the mod
+runs one expert per task, each in a fresh context, while you keep talking with Claude. The expert briefs coders, who
+edit, build, test and commit, and retrievers, who look things up and return only the answer. Every change an expert
+wants to make to the plan goes to Claude, who settles what stays inside the milestone and asks you about the rest. A
+task that needs your eyes pauses, and Claude turns its results into numbered decisions for you. Hooks record every
+request in a local usage ledger, and the statusline shows it.
+
+The mod is a Claude Code plugin the machine install registers in your user settings, so a bare `claude` loads it.
+It is active only in a repository whose `.claude/pa.json` says `mod: on`, which the project install writes; anywhere
+else it does nothing. Nothing starts on its own: at each session start the loop waits until you want the work to
+go on and Claude lets it. Before that, PA3's session-start hook checks the mod and repairs a broken one, and installs
+a new release under `upgrade: auto` ([Install](Install#when-something-breaks)). If the mod cannot load, the session is
+plain Claude Code, which tells you what the hook found.
+
+Claude always sees the card. Every fresh Claude starts with its slice of `HOW_WE_WORK.md`: the project, your
+preferences in `## Developer`, the paths, the build and test commands, the conventions and the environment. Every
+expert's brief carries the expert slice. When you state a preference, Claude writes it to the card first.
+
+When a project that already had memories enters 3.2, its first session sorts them once. The mod asks you with your
+first message; until the sort is done or you pause it, no plan is drafted or started. The memory curator then files
+each memory by your policy, card first: preferences to `## Developer`, standing facts to the card's other sections,
+norms to `rules/`, traps and techniques to the cookbook, and only what fits none of these stays a memory. Stale items
+and items that contradict the way PA3 works are archived, nothing is deleted, and Claude tells you what went where.
+
+File edits show on screen. When Claude, an expert or a coder edits or creates a file, you see the change the way
+Claude Code shows its own: `Updated <path> (+N -M)` or `Created <path> (N lines)`, numbered lines, removed in red and
+added in green, in a note marked with the agent's name and color, cut at about 30 lines. Commands, reads and
+searches stay hidden. A coder's finish card lists the files its commit changed. On the phone (Remote Control) you
+see the same diff.
 
 ## A phase, from plan to close
 
 ```mermaid
 flowchart LR
-    gen["generation plan<br/>phases and milestones"] --> plan["phase plan<br/>drafted by the planner"]
+    gen["generation plan<br/>phases and milestones"] --> plan["phase plan<br/>drafted by Claude"]
     plan -->|you approve| tasks["tasks<br/>one expert each"]
     tasks --> check{"milestone<br/>check"}
     check -->|green| close["PhaseEnd<br/>recap, decisions, audit"]
@@ -54,19 +72,15 @@ to ask; a task that hits a wall comes back blocked with its evidence and a recom
 
 | Role | Agent | Model, effort | What it does |
 |---|---|---|---|
-| Router | `pa-session` | Sonnet 5.5, medium | The one session you open. Reads the seed, relays plans and questions, spawns one expert per task, runs the closing scripts. Never does task work. |
-| Planners | `planner-gen`, `planner-phase` | Opus 5.5, medium | Draft the generation plan (phases and milestones) and each phase plan (tasks with their files, done-when and verify command). |
-| Experts | `expert-opus55`, `expert-opus55-5m`; `expert-fable`, `expert-fable-5m` | Opus 5.5, medium; Fable 5.1, medium | Run one task each in a fresh context: read the plan, decide, brief coders and retrievers, write the task's log and summary. `expert-fable` takes the tasks whose result rests on a judgment no test can settle. An expert keeps its prompt cache for an hour, because it often waits on a coder; its `-5m` twin keeps it for five minutes, for tasks with no coder and projects whose experts rarely wait. The planner picks one per task with `tools/expert_ttl.py`, from the project's measured expert idle time. |
-| Coder | `coder-opus55` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
-| Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Sonnet 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
-| Critic | `critic` | Fable 5.1, medium | Judges every plan change an expert proposes, and brings you only what it cannot settle. |
-| Review | `review` | Fable 5.1, medium | Turns a review pause into numbered decisions, each with a recommendation. |
-| Discuss | `discuss`, `discuss-high`, `discuss-max` | Opus 5.5, medium, high or max | Your thinking partner for one discussion; writes the record and the plan edits when you say proceed. |
+| Thinker | `pa-thinker` | Opus 5.5, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.1 at max. |
+| Expert | `pa-expert` | Opus 5.5, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. A task whose result rests on a judgment no test can settle runs it on Fable 5.1 at medium. |
+| Coder | `pa-coder` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
+| Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Haiku 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
 | Auditor | `auditor` | Fable 5.1, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
-| Memory curator | `memory-curator` | Fable 5.1, medium | At the start of each generation, retires memories, techniques and rules that no longer apply. |
-| Plain | `plain` | Fable 5.1, high | A design session with you that bypasses the router (`claude --agent plain`). |
+| Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; on a project's first run in 3.2, sorts its memories once. |
 
-The expert-fable, judge and plain rows follow your plan's preset ([Install](Install#your-plan-picks-the-models)).
+Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Max 20x;
+the expert, coder, thinker and auditor rows follow your plan's preset ([Install](Install#your-plan-picks-the-models)).
 
 ## What lives in your repository
 

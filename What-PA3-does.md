@@ -11,14 +11,14 @@ work.
 
 Every project starts from `PROJECT_CONTEXT.md`, its constitution: what you are building and why, for whom, the key
 decisions, the constraints, and what success looks like. You write it once, on your own or by working it out with
-Claude in a plain session (`claude --agent plain`). PA3 plans from it and never edits it. Everything else in the
+Claude. PA3 plans from it and never edits it. Everything else in the
 project can change; the constitution is the fixed point.
 
 ## Generations
 
 A generation is one big stretch of the roadmap: a handful of phases that together reach a larger goal. Its plan,
 `GENERATION_PLAN.md`, lists the phases in order, each with its scope and a milestone, and says why they run in that
-order. The generation planner drafts it from the constitution, you approve it, and only that planner ever writes it.
+order. Claude drafts it from the constitution and you approve it; only your approval writes it.
 Most projects need two or three generations: a new one starts only when something fundamentally new needs the previous
 one stable and proven.
 
@@ -31,22 +31,23 @@ or the bin.
 ## Phases
 
 A phase is a piece of work that ends in something you can check: a test suite that passes, a program that runs,
-output that matches. Its plan, `phase-ends/current/PHASE_PLAN.md`, is drafted by the phase planner and holds the
-milestone, the context every task needs, and the tasks. Each task names the files it touches, what done means, the
-command that proves it, and the earlier task summaries its expert should read.
+output that matches. Its plan, `phase-ends/current/PHASE_PLAN.md`, is drafted by Claude and holds the
+milestone, the context every task needs, and the tasks. The milestone is a plain sentence, and a command that
+checks it can go with it. Each task says what done means, and can also name the files it touches, a command that
+proves it, and the earlier task summaries its expert should read.
 
 A phase has two gates:
 
-- The plan. The router shows you the planner's summary, and nothing starts until you approve it. From then on the
-  plan changes only through a script that logs every change, and every change an expert wants goes to the critic
-  first. What the critic cannot settle comes to you as a question, and an answer that changes the milestone or the
-  scope sends the phase back to the planner.
-- The milestone. When the last task is done, a closing expert runs the milestone's check. Only a green check closes
-  the phase: the check decides, not anyone's say-so.
+- The plan. Claude drafts it and the mod shows it to you in the plan-mode view, and nothing starts until you approve
+  it. From then on the plan changes only through a script that logs every change, and every change an expert wants
+  goes to Claude first. Claude settles what stays inside the milestone and asks you about the rest, and an answer
+  that changes the milestone or the scope sends the phase back to be planned again.
+- The close. When the last task is done and the milestone is met, Claude asks you once whether there is anything
+  else, and the phase closes on your yes.
 
-Between the gates the router runs the tasks in order, one expert per task, each in a fresh context, and nobody stops
-to ask. A task marked for review waits for your decision on its results. You can leave a note in `INBOX.md` at any
-time; the router reads it between tasks.
+Between the gates the mod runs the tasks in order, one expert per task, each in a fresh context, and nobody stops
+to ask; you can keep talking with Claude meanwhile. A task marked for review waits for your decision on its results.
+You can leave a note in `INBOX.md` at any time; the mod reads it between tasks.
 
 When the phase closes, PA3 writes its record, `PhaseEnd_Phase<N>.md`: a plain-English recap, the decisions that still
 bind, what was deferred and to where, every agent run with what it saved, and an audit of what the agents carried in
@@ -54,18 +55,17 @@ their context. The phase's working files move to `phase-ends/phase-<N>/`, and th
 
 ## The roles
 
-You talk to one session, the router, which relays and routes and never does task work itself. Planners draft the
-plans. An expert takes one task in a fresh context, decides how to do it, and briefs coders, who edit, build, test and
-commit, and retrievers, who read the code, long documents or the web and return only the answer. The critic judges
-changes to the plan, the review agent turns a task's results into decisions for you, and `/discuss` opens a thinking
-partner beside all of it. [How it works](How-it-works#the-agents) lists every agent with its model.
+You talk with one agent, Claude, which drafts the plans, judges the changes experts want, and turns a task's results
+into decisions for you; the mod runs the loop. An expert takes one task in a fresh context, decides how to do it, and
+briefs coders, who edit, build, test and commit, and retrievers, who read the code, long documents or the web and
+return only the answer. The thinkers give Claude a second opinion on a hard question. [How it works](How-it-works#the-agents) lists every agent with its model.
 
 ## Memory across sessions
 
 No session relies on the one before it. Everything the next session needs is in files in your repository:
 
-- The seed. At every start PA3 writes a short summary of where the project stands: the phase, the next task, your
-  inbox, and the deferred items that belong to the phase ahead. The router reads that instead of the history.
+- Where the project stands. At every start the mod gives Claude a short summary: the phase, the next task, and the
+  deferred items that belong to the phase ahead. Claude works from that instead of the history.
 - The card. `HOW_WE_WORK.md` holds the standing facts: the tools, paths, conventions and decisions that bind. It is
   kept under a size cap, and each role reads only its own slice.
 - Task summaries and logs. Every task ends with a full log and a short summary. The next task reads the summaries it
@@ -74,8 +74,8 @@ No session relies on the one before it. Everything the next session needs is in 
   append-only: nothing is deleted, and a retired file moves to `docs/retired/`. `phase-ends/TASK_INDEX.md`,
   `RESEARCH_INDEX.md` and `DISCUSSION_INDEX.md` index what every phase did, learned and discussed.
 - Claude Code's own memory. Claude Code keeps a memory folder for each project; PA3 moves it into the repository
-  (`.claude-state/memory/`), so it is versioned and a fresh machine gets it back. PA3's agents don't write to it,
-  because their facts go to the card, the rules and the cookbook, and the curator trims it at each generation start.
+  (`.claude-state/memory/`), so it is versioned and a fresh machine gets it back. Claude keeps it, card first: what
+  belongs on the card, in the rules or in the cookbook goes there, and the curator trims it at each generation start.
 
 So a session can start on another machine, after weeks away, or after a crash, and pick up where the work stopped.
 
@@ -84,13 +84,12 @@ So a session can start on another machine, after weeks away, or after a crash, a
 Four stores keep what the project learns. Each holds one file per entry and an index that agents search rather than
 read whole.
 
-- Rules (`rules/`): how work is done on this project. PA3 ships 32. A task that finds a new one proposes it, the next
-  phase planner weighs it, and you ratify it with one question when you approve that plan. A replaced rule keeps its
+- Rules (`rules/`): how work is done on this project. PA3 ships 31. A task that finds a new one proposes it, and you
+  ratify it with one question when you approve the next phase plan. A replaced rule keeps its
   file with a note; nothing is deleted.
-- The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. An expert marks a
-  finding worth keeping in its task summary, and the closing expert adds it at the phase end. Agents check the
+- The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. An expert adds a
+  technique worth keeping while it works on its task. Agents check the
   cookbook before recurring work.
 - Research reports (`research/`): what the retrievers found in the code, in documents or on the web, with their
   sources. An expert cites a report by its id instead of pasting it.
-- Discussions (`discussions/`): the record of each `/discuss` session, with its decisions and the plan edits they
-  led to, and a line for every note you left in the inbox saying where it went.
+- Discussions (`discussions/`): a line for every note you left in the inbox saying where it went.

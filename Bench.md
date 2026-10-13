@@ -3,10 +3,12 @@
 `/bench` measures the agents themselves. It runs fixed fixture tasks through each agent headlessly and grades them
 without a model in the loop: hidden tests decide the coder tasks, including a bug-hunt tier on a 2,000-line fixture
 repository; a pinned fixture coder carries out an expert's brief and the hidden tests decide whether the brief was
-right; planners, the critic, review and the router are checked against their contracts, and the planners, the
-critic and review also get a blind rubric score from a pinned grader. Suites: `light` (the default), `full`,
-`canary`, or one agent. Every result records the agent's model, effort and body hash, the fixture hash, the harness
-version and your plan's preset.
+right; retrievers are checked against the code references and facts they must cite; the partner arm grades Claude's
+first decision on a developer's message. The bench has four arms: coder, expert, retriever and partner. Suites:
+`light` (the default), `full`, `canary`, or one agent. The web retriever has its own web tier (questions with stable
+answers, graded on the answer and its source), and a run can switch PA3's read guards on or off to measure them.
+Planners are benched blind, outside the suites. Every result records the agent's model, effort and body hash, the
+fixture hash, the harness version and your plan's preset.
 
 ## The public series
 
@@ -87,7 +89,7 @@ attempts lost.
 A harder tier settled it. The max tier is private: it gives the coder one function of a private matching-decompilation
 project as MIPS assembly, asks for C, and scores the attempt by compiling it and comparing the instructions with the
 original's (1.00 when every instruction matches). It ran 15 functions of 53 to 246 instructions, two attempts each,
-and a hard batch of 5 larger functions (284 to 541 instructions), where Haiku did not run:
+and a hard batch of 5 larger functions (284 to 541 instructions), where Haiku 4.5 did not run:
 
 | Coder | Max tier: mean score (exact) | Cost per attempt | Hard batch: mean score (exact) | Cost per attempt |
 |---|---|---|---|---|
@@ -111,7 +113,7 @@ against itself, the arms differing only in the model line:
 | Sonnet 5.5 medium | 56/56 | 28/28 | $1.37 | 3.1 | 9.2 s |
 
 Sonnet 5.5 answered every question for about the same money, in fewer turns and in a little over half the time, so
-retriever-code now runs on Sonnet 5.5 at medium effort (results in `.run/rcode-ab-results`, not committed). This was a
+retriever-code moved to Sonnet 5.5 at medium effort (results in `.run/rcode-ab-results`, not committed). This was a
 family change the developer decided on its own, outside the per-model rule.
 
 The three agents that ran on Sonnet 5 moved to Sonnet 5.5 the same day: the router (the pa-session), the document
@@ -138,4 +140,104 @@ better on one; both cost less. The web retriever's table measures nothing about 
 questions about a codebase, and the web retriever holds only web search, web fetch and write, so every task fails by
 construction on both models. The run shows only that nothing in the harness broke. It moved with the family, and the
 public series has never carried a web retriever arm. So all four Sonnet agents (router, code, document and web
-retrievers) now run on Sonnet 5.5; the coder stays on Opus 5.5.
+retrievers) moved to Sonnet 5.5; the coder stayed on Opus 5.5.
+
+## Haiku 5.5 on every arm, and the 3.27 defaults (2026-10-13)
+
+Haiku 5.5 costs $0.10 input and $0.50 output per million tokens for prompts up to 100,000 tokens, and five times that
+above them. On 2026-10-13 it was benched on every arm and suite against the model each agent runs, each task twice,
+the arms differing only in the model line. The Fable arms (Fable as the planner, the coder or an advisor) did not run
+this time: they would have used the rest of the account's weekly Fable allowance.
+
+### Where Haiku matched
+
+Passed / attempts:
+
+| Role (installed model) | Suite | Installed | Haiku 5.5 | Cost, installed / Haiku |
+|---|---|---|---|---|
+| Coder (Opus 5.5 medium) | light · full · canary | 28/28 · 56/56 · 8/8 | 28/28 · 56/56 · 8/8 | $3.58/$0.13 · $7.65/$0.26 · $0.86/$0.03 |
+| Expert (Opus 5.5 medium) | light · full · canary | 15/16 · 24/24 · 4/4 | 16/16 · 24/24 · 4/4 | $3.03/$1.60 · $5.06/$1.98 · $0.75/$0.37 |
+| Code retriever (Sonnet 5.5 medium) | full · light | 56/56 · 20/20 | 56/56 · 18/20 | $1.36/$0.10 · $0.46/$0.03 |
+| Document retriever (Sonnet 5.5 medium) | full · light · long reads | 56/56 · 20/20 · 4/4 | 56/56 · 20/20 · 4/4 | $1.37/$0.11 · $0.44/$0.04 · $0.09/$0.01 |
+| Web retriever (Sonnet 5.5 medium) | web tier | 14/16 | 16/16 | $0.18/$0.08 |
+
+These suites are at their ceiling for both models: they show that Haiku doesn't regress and what it saves, not which
+model is better. Most of the expert arm's cost is the pinned fixture coder that carries out the brief, so the expert's
+own saving is larger than shown. Only 2 of the ledger's 430 real retriever runs ever crossed 100,000 tokens, so
+Haiku's higher price above that rarely applies to a retriever.
+
+### The reverse-engineering tier separates them
+
+The private max tier (one function of a matching decompilation, scored by comparing the compiled instructions with the
+original's) settles what the ceiling hides:
+
+| Coder | Max tier: mean score (exact) | Cost per attempt | Hard batch: mean score (exact) | Cost per attempt |
+|---|---|---|---|---|
+| Opus 5.5 medium | 1.000 (30/30) | $0.45 | 0.994 (9/10) | $1.52 |
+| Opus 5.5 high | 0.956 (28/30) | $0.44 | not run | |
+| Opus 5.5 low | 0.940 (24/30) | $0.43 | not run | |
+| Haiku 5.5 with an Opus 5.5 advisor | 0.825 (15/30) | $0.25 | 0.869 (2/10) | $0.81 |
+| Haiku 5.5 | 0.699 (7/30) | $0.03 | 0.714 (1/10) | $0.12 |
+
+The advisor (Claude Code's `advisorModel`: the stronger model reads the whole transcript at the moments the coder asks
+for it) doubled Haiku's exact matches, but it stayed far below Opus 5.5 at more than half of Opus's cost per attempt.
+
+### Effort per role
+
+| Role | Suite | Low | Medium (installed) | High |
+|---|---|---|---|---|
+| Coder (Opus 5.5) | full | 56/56, $5.08 | 56/56, $7.65 | 56/56, $8.57 |
+| Coder (Opus 5.5) | max tier | 24/30, $12.77 | 30/30, $13.52 | 28/30, $13.05 |
+| Expert (Opus 5.5) | full | 23/24, $3.87 | 24/24, $5.06 | 23/24, $5.44 |
+| Code retriever (Sonnet 5.5) | full | 56/56, $1.24 | 56/56, $1.36 | not run |
+| Document retriever (Sonnet 5.5) | full | 56/56, $1.21 | 56/56, $1.37 | not run |
+
+Medium is the coder's and the expert's level: low saves a third on easy work and loses a fifth of the hard tasks, and
+high buys nothing.
+
+### The planner, blind
+
+Three phases of one of the developer's PA3 projects, easy, middle and hard by their known outcomes, were each planned
+once per arm from the commit before the real plan. An Opus 5.5 grader scored the drafts by letter against a rubric
+written before any draft existed; two grading passes differed by 0.56 points per draft on average, and the table gives
+their mean.
+
+| Phase | Opus 5.5 max | Opus 5.5 high | Haiku 5.5 max |
+|---|---|---|---|
+| Easy (18 points) | 13 | 13.5 | 13 |
+| Middle (20 points) | 15.5 | 12 | 12 |
+| Hard (20 points) | 12 | 12 | 9.5 |
+| Total | 40.5 | 37.5 | 34.5 |
+| Cost of the three plans | $26.47 | $9.01 | $5.49 |
+| Time | 57 min | 11 min | 47 min |
+
+Max beat high only on the middle phase, at three times the cost. The Max 20x planner stays Opus 5.5 at max, and a
+generation plan lowers the planner's effort for a phase that needs less (`planner-effort:`).
+
+### Claude, the partner
+
+The new partner arm gives Claude ten developer messages and grades its first decision: answer, ask, or which agent to
+spawn and at what effort (the spawn is recorded, never run).
+
+| Partner | Passed | Cost |
+|---|---|---|
+| Opus 5.5 medium (the installed default) | 16/20, then 20/20 | $2.17, then $2.32 |
+| Sonnet 5.5 medium | 15/20 | $0.99 |
+| Haiku 5.5 medium | 12/20 | $0.08 |
+
+The attempts every model lost were the thinker's effort: asked to think hard, each chose high or xhigh where Claude's
+instructions say max. One clause ("think hard", or a hard question, means max) took the installed partner to 20/20.
+
+### Guards on and off
+
+With PA3's read guards on and off over the full coder suite, every attempt passed both ways, at $3.86 against $3.82.
+The fixture repositories are small, so the guards rarely fire; their value needs tasks over large files.
+
+### What changed
+
+- The three retrievers moved to Haiku 5.5 at medium, on every plan.
+- Pro's row: the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium, the
+  planner Opus 5.5 at medium, and Claude starts on Sonnet 5.5 at medium. Max 20x and Max 5x keep their rows.
+- Claude's thinker line: "think hard", or a hard question, means max.
+- Coders, experts, planners and Claude stay on Opus 5.5 (and the hard expert on Fable 5.1 on Max 20x). There's no
+  advisor.

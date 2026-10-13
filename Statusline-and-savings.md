@@ -2,7 +2,9 @@
 
 ![The PA3 statusline during a phase](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/statusline.png)
 
-This is the statusline of a session inside a PA3 project, taken during phase 3.10.6 of PA3's own build.
+This is the statusline of a session inside a PA3 project, taken during phase 3.10.6 of PA3's own build, on an
+earlier version (its first line has changed since, as described below). It draws within a fraction of a second and
+refreshes every 5 seconds, so a `/model` or `/effort` change shows within seconds.
 
 ## White and blue
 
@@ -14,9 +16,10 @@ context your session is carrying.
 
 ## Line by line
 
-**`ProjectArchitect · 3.11 runs in another session`**: the project and where its phase stands. In the router's own
-session this line reads like `ProjectArchitect · Phase 3.10.6 · 4/9` (tasks done out of the plan's total), with the
-running task and the next ones beneath it; here another session owned phase 3.11.
+**`ProjectArchitect · Phase 3.10.6 · 4/9`**: the project and where its phase stands (tasks done out of the plan's
+total), with the running task and the next ones beneath it. It reads the mod's loop, so every session in the project
+shows the same phase and task. While the phase is being planned it reads `Phase <n> · planning`, and `closing` while
+the phase closes. (The screenshot's `3.11 runs in another session` came from the old router and no longer shows.)
 
 **`Opus 5.5 · medium · 114k/1M · 5h 5% ↻ 1h41m · 7d 21% ↻ 5d07h · fable 32%`**: the session's model and effort, the
 context it carries (114k tokens of a 1M window, with a bar), and your plan's usage straight from Claude Code: 5 % of
@@ -42,7 +45,7 @@ its helpers saved 2.5 weeks' worth; `lifetime` is the same since the project beg
 **`Account: 5%/~2% of 5h · 21%/~18% of 7d · month ~1.2w/1.4w · lifetime ~1.2w/1.4w · 55% fewer · lasts 2.2x longer`**:
 the same figures for your whole account, every project together.
 
-**`⚑ waiting on you: REVIEW.md`**: an alert. The router is waiting on you, here for a review. Model fallbacks and a
+**`⚑ waiting on you: REVIEW.md`**: an alert. The loop is waiting on you, here for a review. Model fallbacks and a
 low disk show here too. The last line, with auto mode, is Claude Code's own.
 
 A `~` marks a figure converted through a fitted rate: a saved share on the Account line, or weeks of allowance. It
@@ -73,14 +76,16 @@ the same figure at 450k and 200k.
 
 **The replay: a second, separate model.** `pa_ledger.py report` also replays every request of your account as if
 it had all been one monolithic session (`pa/replay.py`), under stated assumptions about the cache lifetime, the
-starting context and the handoffs. It answers a different question: what the same work would have cost without the
-harness's shape.
+starting context and the handoffs. It also charges two Claude Code features that session would have paid for, each
+priced from a measured run: a prompt suggestion after every main-loop turn, and a compaction wherever its context
+would overflow. The Task tools, the session recap and idle compaction are left out, because nothing measures them.
+It answers a different question: what the same work would have cost without the harness's shape.
 
 **Why the two are never added.** The replay is a counterfactual whose assumptions can be tuned, and folding it
 into the headline would let the harness flatter itself. Its monolithic context also already contains the kept-out
 tokens, so adding the two would count them twice (spec decision D39). They are shown apart, and they check each
-other: over the author's billing period up to 2026-09-25, the per-run figure came to $1,254 and the replay to
-$1,093.
+other: over the author's billing period from 2026-09-10 up to 2026-09-25, the carry figure came to $528 and the
+replay to $771.
 
 **Dollars and allowance.** Dollars are API list prices from `pa/prices.py`, applied to every request the ledger
 records. On a subscription they are a yardstick, not a bill, so the statusline converts them into a share of your

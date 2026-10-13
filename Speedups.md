@@ -1,14 +1,14 @@
 # Why PA3 stays serial
 
-The router runs experts one at a time on purpose; inside a task, coders can overlap. Two ways to run tasks in
+The mod runs one task's expert at a time on purpose; inside a task, coders can overlap. Two ways to run tasks in
 parallel were studied and not adopted.
 
 ## Waves
 
 A wave would run two, at most three, tasks with disjoint files and no shared imports, none of them touching the
 card, the plan, the skill, a measurement, a review-gated task or the close. Shared record shapes would be fixed at
-plan approval, the router would refresh nothing mid-wave, gate each task after its sibling's commit, and fall back
-to serial on the first collision. The task grammar already has the `wait-for:` key a wave would use; the router has
+plan approval, the mod would refresh nothing mid-wave, gate each task after its sibling's commit, and fall back
+to serial on the first collision. The task grammar already has the `wait-for:` key a wave would use; the mod has
 no wave step.
 
 ## Worktrees

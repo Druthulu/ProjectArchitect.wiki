@@ -23,8 +23,8 @@ reminder to restart.*
 
 2. Type the first `!` line, or copy it from the message. A line that starts with `!` runs straight from your prompt,
    without a permission prompt, and its output lands in the conversation.
-3. When it has finished, restart Claude Code: `/exit`, then `claude`. The router only takes over a session when the
-   session starts.
+3. When it has finished, restart Claude Code: `/exit`, then `claude`. The mod becomes active in a repository only
+   when a session starts there.
 
 This way asks nothing: it takes every default. The second line tells PA3 to leave the repository alone, and it never
 offers again there. To turn the offer off on this machine altogether, set `"setup_offer": "off"` in
@@ -50,19 +50,27 @@ name as the domain, `advanced`, full autonomy inside an approved plan, and toast
 
 It prints an inventory of the repository first, then:
 
-- PA3's agents, the `project-architect` skill and the slash commands into `.claude/`, its tools into `tools/`, and the
-  templates and 32 seed rules;
+- PA3's agents, the `project-architect` skill and the `/bench` command into `.claude/`, its tools into `tools/`, and
+  the templates and 31 seed rules;
 - a short `CLAUDE.md` (an existing one moves to `docs/retired/`), `HOW_WE_WORK.md` (the project's card of standing
   facts), the `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (PA3's switches for the
-  repository, such as the [toast level](Notifications#how-many-toasts)) and a `.gitignore` block for its scratch
-  folder, `.run/`;
-- `.claude/settings.json`: the router as the session's agent, permissions for PA3's tools, and auto-compact,
+  repository, such as `mod: on`, which makes the mod active here, and the [toast level](Notifications#how-many-toasts))
+  and a `.gitignore` block for its scratch folder, `.run/`;
+- `.claude/settings.json`: Claude's starting model and effort (Opus 5.5 at medium, Sonnet 5.5 at medium on Pro, only where the project has none;
+  `/model` and `/effort` still change them), permissions for PA3's tools, and auto-compact,
   [recaps and the Task tools](Uncounted-savings) turned off;
 - a link from Claude Code's memory folder for the project into the repository, so the project's memory lives with its
   code.
 
 All of it goes into one commit, `chore: install Project Architect 3.0`. Running the setup again later is harmless: it
 updates PA3's own files and keeps your edits ([Updating](Install#updating)).
+
+## A PA3 3.15.x project
+
+PA3 3.15.x, which ran a separate router session, is no longer supported. The same command upgrades it to PA 3.2: it
+turns the mod on, removes the old loop's agents and commands (an edited copy is saved under `.claude/pa3-upgrade/`
+as `.yours`), replaces the model pins PA3 used to ship, and refreshes the lines of `CLAUDE.md` and the seed rules you
+never edited. Restart Claude Code afterwards.
 
 ## A 2.0 project
 
@@ -71,5 +79,5 @@ The same command migrates a Project Architect 2.0 repository. Run it with `--dry
 
 ## Next
 
-Open `claude` in the repository. The router works out where the project stands and takes it from there; for a new
-project, that starts with the generation plan ([A day in the life](A-day-in-the-life)).
+Open a bare `claude` in the repository and talk with Claude. It works out with you where the project stands and
+takes it from there; for a new project, that starts with the generation plan ([A day in the life](A-day-in-the-life)).

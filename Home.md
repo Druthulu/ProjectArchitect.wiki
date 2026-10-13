@@ -1,19 +1,21 @@
 ![Project Architect 3.0](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/banner.svg)
 
-Project Architect turns a Claude Code session into a small team that works from a plan. You talk to one
-session, the router. A planner drafts each phase with you; once you approve it, the router hands every task to a
-fresh expert, the expert briefs coders and retrievers, a critic judges every change to the plan, and the phase
-closes only when its milestone check passes. What the work produces (plans, task summaries, decisions, rules,
+Project Architect turns a Claude Code session into a small team that works from a plan. You open a bare `claude`
+and talk with one partner, Claude. Claude drafts each phase with you; once you approve it, the mod (a plugin the
+installer sets up) runs every task in the same session with a fresh expert, the expert briefs coders and
+retrievers, Claude settles every change to the plan or asks you, and the phase closes only when its milestone check
+passes. What the work produces (plans, task summaries, decisions, rules,
 techniques) lives in files in your repository, so every later session starts cold from them instead of replaying a
 transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.11.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.28, PA 3.2.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
-*A new project from `claude` to the phase close, sped up: the router, the planners' drafts, your two approvals,
-experts briefing a retriever and coders, and the close.*
+*A new project from `claude` to the phase close, sped up. Recorded on an earlier version, which ran a separate
+router session and planner agents; in PA 3.2 Claude and the mod do that work in one session, and you approve
+plans in the plan-mode view. The experts briefing a retriever and coders, and the close, work the same way.*
 
 ## Start here
 
@@ -30,7 +32,7 @@ experts briefing a retriever and coders, and the close.*
 ## More
 
 - [The bench](Bench): how the agents themselves are measured, the public results, and how new models are judged
-  (Opus 5.5 and Sonnet 5.5, with the numbers).
+  (Opus 5.5, Sonnet 5.5 and Haiku 5.5, with the numbers).
 - [Savings the ledger can't see](Uncounted-savings): the Task tools and recaps PA3 turns off, and why no figure
   counts what that saves.
 - [Why PA3 stays serial](Speedups): the parallel speedups that were studied and not taken.

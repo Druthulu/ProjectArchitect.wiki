@@ -1,22 +1,22 @@
 # When PA3 needs you
 
-Between its two gates, the plan approval and the milestone check, PA3 works without stopping to ask. It needs you only
+Between its two gates, the plan approval and the phase close, PA3 works without stopping to ask. It needs you only
 at a handful of moments, and at each one it tries to reach you where you are: a toast on your Windows desktop, a flag
 on the [statusline](Statusline-and-savings), and a push on your phone if you set that up.
 
 ## The moments
 
-- A plan to approve. The planner has drafted the next phase; the router shows you its summary in the question picker
-  and waits for your answer: approve, show the full plan first, or changes.
-- Review decisions. A task marked for review has results. The review agent turns them into numbered decisions, each
-  with a recommended answer, and the router asks them in the picker. The task closes on your word.
-- A question. The critic could not settle a change to the plan on its own, so the router brings you its brief with a
-  recommended answer.
+- A plan to approve. Claude has drafted the next phase; the mod shows it to you in the plan-mode view and waits for
+  your answer: approve, or send changes back.
+- Review decisions. A task marked for review has results. Claude turns them into numbered decisions, each with a
+  recommended answer, and asks them in the picker. The task closes on your word.
+- A question. A change to the plan touches the milestone or the scope, so Claude brings it to you with a recommended
+  answer.
 - A permission prompt. A command falls outside the allow rules, and Claude Code asks whether to run it.
-- The close question. When the last task is done, the router asks once whether there is anything else before it closes
+- The close question. When the last task is done, Claude asks once whether there is anything else before it closes
   the phase.
 
-Two more reach you the same way: a turn that stopped on an error, and a `/discuss` partner that has finished.
+One more reaches you the same way: a turn that stopped on an error.
 
 ## On the desktop
 
@@ -29,7 +29,7 @@ permission".*
 
 ![A toast for a question](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/windows-toast-indepth.png)
 
-*A question the router ends its turn with carries its text, here the close question.*
+*A question Claude ends its turn with carries its text, here the close question.*
 
 The toasts come from Windows PowerShell, which PA3 uses to raise them, so Windows lists them under that name. No
 window opens and the focus stays where it was. Under WSL they appear on the Windows desktop as well. On Linux and
@@ -47,8 +47,7 @@ disturb is off, and Windows PowerShell is allowed.
 
 Each repository sets its level in `.claude/pa.json`. The hooks read it at every event, so a change needs no restart.
 
-- `"toast": "waiting"`, the default: only the moments above, a turn that stopped on an error, and a finished
-  `/discuss`.
+- `"toast": "waiting"`, the default: only the moments above and a turn that stopped on an error.
 - `"toast": "all"`: also at the end of other turns (at most one every 20 seconds) and for PA3's notices, such as a
   model fallback.
 - `"toast": "off"`: none.
@@ -63,11 +62,11 @@ Claude Code pushes to the phone when the session needs you. It skips the push wh
 terminal, so pushes arrive once you have stepped away. Two switches in `/config` decide what pushes:
 
 - Push when actions required: permission prompts and questions, which covers the picker (plan approvals, review
-  decisions, the critic's question).
+  decisions, Claude's questions).
 - Push when Claude decides: Claude chooses to push on its own, for example when a long task finishes. PA3's agents do
   not use it; your other Claude Code sessions can.
 
-A question the router types at the end of a turn, such as the close question, always raises the desktop toast;
+A question Claude types at the end of a turn, such as the close question, always raises the desktop toast;
 whether it also reaches the phone is up to Claude Code.
 
 You need a Pro, Max, Team or Enterprise plan, signed in to Claude Code with your claude.ai account; an API key cannot

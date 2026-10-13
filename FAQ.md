@@ -5,7 +5,8 @@ No. The per-machine install keeps the package in its own clone under your Claude
 per-repository install writes into your repository only what a project needs, in one commit.
 
 **Does it change my global Claude Code settings?**
-Once, after a backup (`settings.json.bak-<date>`). It adds its hooks and statusline and turns the Task tools off,
+Once, after a backup (`settings.json.bak-<date>`). It adds its hooks and statusline, registers the mod (the plugin
+that runs a plan's tasks; it does nothing outside PA3 repositories) and turns the Task tools off,
 and only where you have set nothing yourself it adds longer bash timeouts, turns auto-compact and commit
 attribution off, and turns notifications and Remote Control on. It never touches `model` or `modelSettings`.
 Restoring the backup undoes all of it.
@@ -50,37 +51,34 @@ replay checks it from the other side. See [the statusline and the savings](Statu
 **Why does the Session line show `-` instead of a saving?**
 PA3 has the session's cost but not yet its saving in the summary the statusline reads. At the end of the next turn
 it checks again and, if the saving is still missing, repairs it in the background; the `-` clears on its own. A
-repair that fails is reported to the router, which starts a fix. To repair it by hand, run
+repair that fails is reported to the mod, which starts a fix. To repair it by hand, run
 `python ~/.claude/pa3/pa_ledger.py doctor --repair savings` in the project.
 
 **Which models does it use, and how do I change them?**
-Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). Six follow your
-plan's preset; to move one, set a `ladder` override in `.claude/pa.json`. For any other agent, edit its `model:` line
+Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). The expert, the
+coder, the thinker, the planner, the auditor and the memory curator follow your plan's preset
+([Install](Install#your-plan-picks-the-models)); to move one, set a `ladder` override in `.claude/pa.json`. For any other agent, edit its `model:` line
 and mark its `version:` line as yours (`3.10.1+u1`); updates keep your edit.
 
 **Do I ever use `/effort`, `/model` or plan mode?**
-No. Agents never switch their own model or effort, and the router does not use plan mode: the plan is a file you
-approve. If a request runs on a model other than the pinned one, the ledger records the fallback and the statusline's
+Only for Claude, which runs on the model and effort you pick. Every other agent's are pinned in its file, and agents
+never switch their own. A plan is shown to you in the plan-mode view for approval. If a request runs on a model other than the pinned one, the ledger records the fallback and the statusline's
 alert line shows it.
 
 **Can I talk to it in the middle of a phase?**
-Yes. Type `/discuss` to open a thinking partner: it works through the question with you and, when you say proceed,
-hands its decisions back as plan edits. Type `NOTE:` for the running task, or type into a running expert's own view
-to steer it directly. And for anything that can wait, write a line in `phase-ends/current/INBOX.md`: the router reads
-it at its next step and routes it now, to the phase you name, or `later`.
+Yes. Talk with Claude: it works through a question with you, and when you object to what a running task is doing,
+it passes the correction to that task's expert. And for anything that can wait, write a line in
+`phase-ends/current/INBOX.md`: the mod reads it at the next task boundary and routes it now, to the phase you name,
+or `later`.
 
 **What happens when a session dies?**
 Nothing that matters is lost. The plan, every task's log and summary, and an expert's progress file are on disk and
-committed per task. Open `claude` again and the router picks up at the task that was running. An expert that fills
+committed per task. Open `claude` again and the mod picks up from the plan. An expert that fills
 its context writes its progress file and hands the task to a fresh expert on its own.
 
 **Why does an agent sometimes get a message that is just a dot?**
-That is the warmer. While an agent waits on a helper, a background timer pings it with `.` just before its prompt
-cache would expire, so the cache is kept instead of rewritten; the agent replies with a dot and nothing else.
-Experts keep their cache for an hour, so an expert is pinged only when a wait passes 55 minutes, at most three times
-per wait. An agent on the 5-minute cache is pinged at 4:45, but only as many times as cost less than one rewrite of
-its cache, counting the router's relay; when a single ping would cost more, none is sent. A ping the router never
-relays is noticed, and the router is told to arm its relay. `warmer: off` in `.claude/pa.json` turns it off.
+It keeps the agent's prompt cache warm. While an agent waits, the mod pings it with `.` before its prompt cache
+would expire, so the cache is kept instead of rewritten; the agent replies with a dot and nothing else.
 
 **What is the line "PA3 repaired the usage ledger"?**
 After an update, PA3 checks your usage ledger once for damage a fixed bug left behind and repairs it in the
@@ -91,7 +89,7 @@ to run instead.
 
 **How do I switch it off or remove it?**
 `PA_HOOKS_OFF=1` makes every hook return at once and `PA_LEDGER_OFF=1` stops ledger writes, for as long as the
-variable is set. `claude --agent plain` opens a design session without the router. To remove it, see
+variable is set. To remove it, see
 [Install](Install#uninstalling).
 
 **Two machines, or Windows and WSL?**
@@ -102,8 +100,33 @@ combine the two.
 **Where do memories and transcripts go?**
 Transcripts stay where Claude Code writes them and are only read in place; PA3 raises their retention to ten years
 so the ledger can always be rebuilt. Claude Code's memory folder for the project is linked into the repository
-(`.claude-state/memory/`), so it is versioned with the code. PA3's own agents never write memories: standing facts go
-to `HOW_WE_WORK.md`, rules to `rules/`, techniques to `cookbook/`.
+(`.claude-state/memory/`), so it is versioned with the code. Claude keeps what should outlive a conversation, card
+first: a preference of yours or a standing fact goes to `HOW_WE_WORK.md`, a norm to `rules/`, a technique to
+`cookbook/`, and only what fits none of them becomes a memory.
+
+**Does Claude remember what I told it?**
+Yes, through the card. When you state a preference, Claude writes it as one short line in the `## Developer` section
+of `HOW_WE_WORK.md`, and every fresh Claude starts with its slice of the card, so a new session knows it without
+being told again. Experts get their own slice of the card in every brief.
+
+**My project already had memories. What happens to them in 3.2?**
+The first session sorts them once. The mod asks you with your first message, and no plan is drafted or started
+until the sort is done or you pause it; a paused sort is asked again in a later session. The memory curator files
+each memory by your policy, card first: your preferences go to the card's `## Developer` section, standing facts to
+its other sections, norms to `rules/`, traps to the cookbook, and memory keeps only what fits none of these. Stale
+items and items that contradict the way PA3 works are archived. Nothing is deleted, and Claude tells you what went
+where.
 
 **Which Claude Code version and which plan do I need?**
-The latest Claude Code, kept up to date, and any of Max 20x, Max 5x or Pro.
+Claude Code 2.1.292 or newer, kept up to date, and any of Max 20x, Max 5x or Pro. Below that version the installers
+stop before changing anything and ask you to update Claude Code.
+
+**I use PA3 3.15.x. What now?**
+3.15.x, with its separate router session, is no longer supported, and there is no mode that keeps the old loop. The
+update at session start, or `pa_install.py --project`, moves the project to PA 3.2: it turns the mod on, removes the
+old loop's agents and commands (keeping a copy of any you edited), and replaces the model pins PA3 used to ship.
+
+**What if the mod breaks?**
+PA3's session-start hook checks the mod at every start and repairs a broken one by itself, then tells you what it
+found ([Install](Install#when-something-breaks)). If the mod could not load, the session works as plain Claude Code
+until the next start or `/reload-plugins`.

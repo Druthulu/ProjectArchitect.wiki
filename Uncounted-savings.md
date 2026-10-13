@@ -42,3 +42,7 @@ measure. With the Task tools off, their calls and reminders never happen; a reca
 Counting them would mean estimating what a session with those features on would have spent, and PA3 keeps estimates
 out of its headline figures, for the same reason it keeps the replay apart from them. They come on top of what the
 statusline shows.
+
+The replay leaves them out too. It charges its one-session counterfactual for prompt suggestions and for compacting
+when the context would overflow, both priced from measured runs, but the Task tools, recaps and idle compaction have
+no measurement it could use.
