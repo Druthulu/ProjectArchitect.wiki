@@ -7,6 +7,7 @@
 - [A day in the life](A-day-in-the-life)
 - [The statusline and the savings](Statusline-and-savings)
 - [Savings the ledger can't see](Uncounted-savings)
+- [Keeping caches warm](Warming)
 - [When PA3 needs you](Notifications)
 - [The bench](Bench)
 - [Why PA3 stays serial](Speedups)

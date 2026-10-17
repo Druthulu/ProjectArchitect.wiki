@@ -25,7 +25,8 @@ $4,197 (Vantage, 38 sessions), $4,000 (TerrainDiffusion7DTD, 28) and $14,400 (bf
 The last two rows missed their targets, as did the router's context at the phase end and the locking of every live
 savings row, and they became later phases' work: 3.8 cut the retrievers' bodies and the router's own outputs, and
 3.9.5's warmer keeps caches from expiring while agents wait; 3.15 measured it on the first live projects, found its
-relayed pings dearer than the rewrites they saved on Opus experts, and moved experts to the one-hour cache. The full record, every row with its method, is PA3's
+relayed pings dearer than the rewrites they saved on Opus experts, and moved experts to the one-hour cache; 3.28.8
+set how long each kind of agent is kept warm from PA3's own history of waits ([Keeping caches warm](Warming)). The full record, every row with its method, is PA3's
 verification record, kept with its build history rather than in the package. Its sharpest contrast needs no baseline at all: while 3.0 was being built, this repository's own sessions also worked
 the 2.0 way, by hand, in the same weeks and by the same developer, and averaged 505k to 591k tokens of context per
 request.

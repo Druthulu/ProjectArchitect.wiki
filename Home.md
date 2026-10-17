@@ -9,7 +9,7 @@ techniques) lives in files in your repository, so every later session starts col
 transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.28.7, PA 3.2.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.28.8, PA 3.2.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -35,6 +35,8 @@ plans in the plan-mode view. The experts briefing a retriever and coders, and th
   (Opus 5.5, Sonnet 5.5 and Haiku 5.5, with the numbers).
 - [Savings the ledger can't see](Uncounted-savings): the Task tools and recaps PA3 turns off, and why no figure
   counts what that saves.
+- [Keeping caches warm](Warming): how long each kind of agent is kept warm while it waits, and the history behind
+  the numbers.
 - [Why PA3 stays serial](Speedups): the parallel speedups that were studied and not taken.
 - [FAQ](FAQ): settings, commits, privacy, big projects, costs, models, and more.
 - [History](History): what 2.0 cost and why 3.0 exists.

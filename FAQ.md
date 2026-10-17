@@ -77,8 +77,14 @@ committed per task. Open `claude` again and the mod picks up from the plan. An e
 its context writes its progress file and hands the task to a fresh expert on its own.
 
 **Why does an agent sometimes get a message that is just a dot?**
-It keeps the agent's prompt cache warm. While an agent waits, the mod pings it with `.` before its prompt cache
-would expire, so the cache is kept instead of rewritten; the agent replies with a dot and nothing else.
+It keeps the agent's prompt cache warm. While an agent waits, the mod pings it with `.` shortly before its prompt
+cache would expire, so the cache is kept instead of rewritten; the agent answers by ending its turn with a dot. How
+long each kind of agent is kept warm, and why, is in [Keeping caches warm](Warming).
+
+**Can I show Claude a picture?**
+Yes: drag the picture's file into the terminal, or paste its path. The mod passes Claude Code's note naming the file
+along with your message, and Claude opens it. A screenshot pasted straight from the clipboard has no file behind it,
+so Claude sees only your text; save it and drag the file in instead.
 
 **What is the line "PA3 repaired the usage ledger"?**
 After an update, PA3 checks your usage ledger once for damage a fixed bug left behind and repairs it in the
