@@ -4,6 +4,12 @@
 No. The per-machine install keeps the package in its own clone under your Claude config directory, and the
 per-repository install writes into your repository only what a project needs, in one commit.
 
+**Do I ever need to start a new session or run `/clear`?**
+No. The session can stay open for as long as you like: the main session never fills up, and Claude, the experts and
+the coders each move to a fresh context before theirs grows too large
+([One session that never fills up](How-it-works#one-session-that-never-fills-up)). `/compact` does nothing in a PA3
+project. You can still start a new session whenever you like; Claude picks up from the journal.
+
 **Does it change my global Claude Code settings?**
 Once, after a backup (`settings.json.bak-<date>`). It adds its hooks and statusline, registers the mod (the plugin
 that runs a plan's tasks; it does nothing outside PA3 repositories) and turns the Task tools off,

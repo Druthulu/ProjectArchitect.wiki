@@ -68,6 +68,24 @@ flowchart LR
 A phase has two gates: your approval of its plan, and a milestone check a machine can run. Between them nobody stops
 to ask; a task that hits a wall comes back blocked with its evidence and a recommendation.
 
+## One session that never fills up
+
+You open one session and can keep it open for days or weeks. Nothing in it grows without bound:
+
+- **The main session.** It is what you see, not a model's context: the mod answers every turn there itself, and no
+  model ever reads it. Each of those answers tells Claude Code the main session holds no model context, so Claude
+  Code's context meter stays at one token and never stops the session with "Context limit reached". Each time a task is
+  marked done, and when you resume a session, the mod also trims the main session to the last finished task and
+  everything after it, so it stays light on screen and on your phone. Nothing is lost: the transcript file keeps every
+  row, the journal keeps the record, and each trim is one line in the journal. No model is involved in a trim.
+- **Claude.** Your partner runs in its own context. While it waits, the mod keeps its cache warm for a time that
+  shrinks as its context grows; after that, a fresh Claude seeded from the journal takes your next message
+  ([Keeping caches warm](Warming)).
+- **Experts and coders.** Each task starts a fresh expert, and each brief a fresh coder. One that nears 350k tokens of
+  context hands off to a fresh one that picks up from its progress notes.
+
+`/compact` does nothing in a PA3 project, and you never need `/clear` or a new session to keep going.
+
 ## The agents
 
 | Role | Agent | Model, effort | What it does |
