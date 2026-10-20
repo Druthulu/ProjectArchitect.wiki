@@ -55,7 +55,8 @@ It prints an inventory of the repository first, then:
 - a short `CLAUDE.md` (an existing one moves to `docs/retired/`), `HOW_WE_WORK.md` (the project's card of standing
   facts), the `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (PA3's switches for the
   repository, such as `mod: on`, which makes the mod active here, and the [toast level](Notifications#how-many-toasts))
-  and a `.gitignore` block for its scratch folder, `.run/`;
+  and a `.gitignore` block for its scratch folder, `.run/` (each phase's temp work goes in `.run/<phase>/`, which
+  the phase's close deletes);
 - `.claude/settings.json`: Claude's starting model and effort (Opus 5.5 at medium, Sonnet 5.5 at medium on Pro, only where the project has none;
   `/model` and `/effort` still change them), permissions for PA3's tools, and auto-compact,
   [recaps and the Task tools](Uncounted-savings) turned off;

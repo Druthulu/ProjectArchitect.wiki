@@ -9,7 +9,7 @@ techniques) lives in files in your repository, so every later session starts col
 transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.28.8, PA 3.2.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.29.8, PA 3.2.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
