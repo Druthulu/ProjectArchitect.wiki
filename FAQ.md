@@ -29,7 +29,9 @@ settings merge checks that the merged file parses before writing it, and restore
 No. PA3 is local scripts around Claude Code. The ledger lives in `~/.claude/usage-ledger/` and reads Claude Code's
 transcripts in place; nothing is uploaded. The only network traffic PA3 adds is git fetches of its own clone (for
 updates and the public bench series) and a read of your plan's usage from Anthropic's usage endpoint, with the login
-Claude Code already holds.
+Claude Code already holds. If you set up [external coders](External-coders), an external coder sends what it reads
+and writes to OpenRouter and to the host your key allows. It is kept to your project: it reads and writes only inside
+it, never your home folder, keys or logins, and has no network of its own.
 
 **Will it cope with a large, messy project?**
 It was proven on three: a stock 2.0 repository (2,645 files), a 1.x-shaped one (58,115 files, 164 PhaseEnds) and an
@@ -41,7 +43,8 @@ only the answer.
 **What does it cost, and where do I see it?**
 Every request of every agent is priced in the ledger from the transcripts at API list prices and converted into the
 share of your five-hour and seven-day allowance it used. The [statusline](Statusline-and-savings) shows it for this
-session, this project and your account; `pa_ledger.py report` prints the detail.
+session, this project and your account; `pa_ledger.py report` prints the detail. [External coders](External-coders)
+are the exception: they spend cash on your OpenRouter key, shown on the statusline's External line.
 
 **Why does PA3 ask which day my plan renews?**
 The month figures count weeks of allowance from the day your plan renews, and PA3 never guesses that day. It asks
@@ -64,7 +67,8 @@ repair that fails is reported to the mod, which starts a fix. To repair it by ha
 Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). The expert, the
 coder, the thinker, the planner, the auditor and the memory curator follow your plan's preset
 ([Install](Install#your-plan-picks-the-models)); to move one, set a `ladder` override in `.claude/pa.json`. For any other agent, edit its `model:` line
-and mark its `version:` line as yours (`3.10.1+u1`); updates keep your edit.
+and mark its `version:` line as yours (`3.10.1+u1`); updates keep your edit. A task's coding can also run outside
+Claude, on DeepSeek or GLM through OpenRouter: see [External coders](External-coders).
 
 **Do I ever use `/effort`, `/model` or plan mode?**
 Only for Claude, which runs on the model and effort you pick. Every other agent's are pinned in its file, and agents
@@ -79,8 +83,13 @@ or `later`.
 
 **What happens when a session dies?**
 Nothing that matters is lost. The plan, every task's log and summary, and an expert's progress file are on disk and
-committed per task. Open `claude` again and the mod picks up from the plan. An expert that fills
+committed per task. Open `claude` again and the mod picks up from the plan: an expert cut off mid-task is replaced by
+a fresh one that reads the progress note it kept each time a coder reported. An expert that fills
 its context writes its progress file and hands the task to a fresh expert on its own.
+
+**Can I pause a task, or have other work go first?**
+Yes, tell Claude. A paused task stays paused through any restart until you say it goes on. When you want other work
+first, the waiting task is set aside with its progress, and it picks up where it left off when its turn comes back.
 
 **Why does an agent sometimes get a message that is just a dot?**
 It keeps the agent's prompt cache warm. While an agent waits, the mod pings it with `.` shortly before its prompt

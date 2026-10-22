@@ -87,8 +87,8 @@ read whole.
 - Rules (`rules/`): how work is done on this project. PA3 ships 31. A task that finds a new one proposes it, and you
   ratify it with one question when you approve the next phase plan. A replaced rule keeps its
   file with a note; nothing is deleted.
-- The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. An expert adds a
-  technique worth keeping while it works on its task. Agents check the
+- The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. Each time a coder
+  reports, its expert banks what the coder learned before it starts the next coder. Agents check the
   cookbook before recurring work.
 - Research reports (`research/`): what the retrievers found in the code, in documents or on the web, with their
   sources. An expert cites a report by its id instead of pasting it.

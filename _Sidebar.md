@@ -9,6 +9,7 @@
 - [Savings the ledger can't see](Uncounted-savings)
 - [Keeping caches warm](Warming)
 - [When PA3 needs you](Notifications)
+- [External coders](External-coders)
 - [The bench](Bench)
 - [Why PA3 stays serial](Speedups)
 - [FAQ](FAQ)

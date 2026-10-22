@@ -99,6 +99,9 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
 
 Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Max 20x;
 the expert, coder, thinker and auditor rows follow your plan's preset ([Install](Install#your-plan-picks-the-models)).
+A task's coder can also be an [external coder](External-coders): the same `pa-coder` on DeepSeek or GLM through
+OpenRouter, paid from your own key. It is kept to your project, PA3's judge decides the commands its rules don't
+cover, and a model new to a project runs one coder at a time until a run comes back clean.
 
 ## What lives in your repository
 
