@@ -56,6 +56,20 @@ Claude app shows the date under Settings → Billing), and the month figures cou
 defined in
 [statusline-definitions.md](https://github.com/Druthulu/ProjectArchitect/blob/main/project-architect-3.0/docs/statusline-definitions.md).
 
+## Turning lines off
+
+The Pace, Session, Project and Account lines each have a switch under `statusline.show` in
+`~/.claude/usage-ledger/config.json`, where PA3 lists all four:
+
+```json
+"statusline": {
+  "show": {"pace_line": true, "session_line": true, "project_line": true, "account_line": true}
+}
+```
+
+Set one to `false` to hide that line. The statusline picks the change up at its next refresh, within seconds, in
+every open session. Everything else on the statusline always shows.
+
 ## What the savings figures mean
 
 PA3 shows two kinds of numbers: what was counted, straight from the API's usage figures, and what was modeled from

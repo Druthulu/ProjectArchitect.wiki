@@ -28,8 +28,8 @@ the sessions cost (97.3 % and 95.5 % of each session's billed cost appeared in i
 reconciliation, 2026-09-12).
 
 PA3's work does not need them: the statusline and the task summaries already say where things stand. The repository
-install turns recaps off in each repository it sets up (`awaySummaryEnabled: false`), and the machine install ends by
-reminding you to turn off Session recap in `/config`, which covers every project.
+install turns recaps off (`awaySummaryEnabled: false`) for every project and in each repository it sets up, and keeps
+them off at every update.
 
 Both installs also turn off one smaller thing of the same kind, unless you have set it yourself: the running token
 count Claude Code otherwise adds to each request (`CLAUDE_CODE_TOTAL_TOKENS_REMINDER=off`).
