@@ -34,7 +34,8 @@ last to the reset. `47% fewer tokens than vanilla` is your account's saving this
 
 **`Session: 1%/2% of 5h · 2%/4% of 7d · 66% fewer · lasts 2.9x longer`**: this session. It used 1 % of the
 five-hour window and its helpers saved 2 %; of the seven-day window, 2 % used and 4 % saved. Its work used 66 % fewer
-tokens than it would have without the helpers.
+tokens than it would have without the helpers. The end of the line shows the project's
+[drive](How-it-works#autopilot-or-coop), `autopilot` or `coop`.
 
 **`Project: 5%/2% of 5h · 21%/19% of 7d · month ~1.6w/2.5w · lifetime ~1.6w/2.5w · 62% fewer · lasts 2.6x longer · 2 accounts`**:
 this project, as your account sees it: 5 % of the five-hour window used and 2 % saved; 21 % of the week used and 19

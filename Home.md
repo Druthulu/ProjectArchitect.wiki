@@ -9,7 +9,7 @@ techniques) lives in files in your repository, so every later session starts col
 transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.30.9, PA 3.3.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.32.1, PA 3.3.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -25,6 +25,7 @@ plans in the plan-mode view. The experts briefing a retriever and coders, and th
 - [Set up a repository](Set-up-a-repository): the step for each repository, with a recording.
 - [How it works](How-it-works): the roles in one picture and what each agent does.
 - [A day in the life](A-day-in-the-life): what a working day with PA3 looks like.
+- [How PA3 knows a project's past](Project-past): what a fresh Claude starts with, and how it finds the rest.
 - [The statusline and the savings](Statusline-and-savings): every line of the statusline, and what the savings
   figures mean.
 - [When PA3 needs you](Notifications): the moments it stops for you, its Windows toasts, and pushes to your phone.

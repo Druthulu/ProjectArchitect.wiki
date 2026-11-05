@@ -41,8 +41,8 @@ Run `python project-architect-3.0/pa_install.py --project path/to/your/repo` fro
 folder it asks which one, the current folder by default.
 
 These two ways ask a few questions first: one line describing the project, a short interview for the project's card
-(your name, experience, domain, how much autonomy you want, how PA3 should notify you, your working rhythm and your
-plan), and a confirmation. From the `!` line the card takes the defaults instead: your git `user.name`, the folder
+(your name, experience, domain, how much autonomy you want, how PA3 should notify you and your plan), and a
+confirmation. From the `!` line the card takes the defaults instead: your git `user.name`, the folder
 name as the domain, `advanced`, full autonomy inside an approved plan, and toasts. Edit the `## Developer` section of
 `HOW_WE_WORK.md` to change them.
 
@@ -53,8 +53,10 @@ It prints an inventory of the repository first, then:
 - PA3's agents, the `project-architect` skill and the `/bench` command into `.claude/`, its tools into `tools/`, and
   the templates and 31 seed rules;
 - a short `CLAUDE.md` (an existing one moves to `docs/retired/`), `HOW_WE_WORK.md` (the project's card of standing
-  facts), the `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (PA3's switches for the
-  repository, such as `mod: on`, which makes the mod active here, and the [toast level](Notifications#how-many-toasts))
+  facts), `docs/PRE_PA3_INDEX.md` (the [index of the project's older documents](Project-past#the-docs-index)), the
+  `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (PA3's switches for the
+  repository, such as `mod: on`, which makes the mod active here, the
+  [`drive`](How-it-works#autopilot-or-coop) and the [toast level](Notifications#how-many-toasts))
   and a `.gitignore` block for its scratch folder, `.run/` (each phase's temp work goes in `.run/<phase>/`, which
   the phase's close deletes);
 - `.claude/settings.json`: Claude's starting model and effort (Opus 5.5 at medium, Sonnet 5.5 at medium on Pro, only where the project has none;
@@ -81,4 +83,5 @@ The same command migrates a Project Architect 2.0 repository. Run it with `--dry
 ## Next
 
 Open a bare `claude` in the repository and talk with Claude. It works out with you where the project stands and
-takes it from there; for a new project, that starts with the generation plan ([A day in the life](A-day-in-the-life)).
+takes it from there, and work starts with the generation plan ([A day in the life](A-day-in-the-life)). A project with
+a past keeps it, indexed for a fresh Claude to look up ([How PA3 knows a project's past](Project-past)).

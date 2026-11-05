@@ -32,8 +32,8 @@ request in a local usage ledger, and the statusline shows it.
 
 The mod is a Claude Code plugin the machine install registers in your user settings, so a bare `claude` loads it.
 It is active only in a repository whose `.claude/pa.json` says `mod: on`, which the project install writes; anywhere
-else it does nothing. Nothing starts on its own: at each session start the loop waits until you want the work to
-go on and Claude lets it. Before that, PA3's session-start hook checks the mod and repairs a broken one, and installs
+else it does nothing. Nothing starts on its own: at each
+session start the loop waits until you want the work to go on and Claude lets it. Before that, PA3's session-start hook checks the mod and repairs a broken one, and installs
 a new release under `upgrade: auto` ([Install](Install#when-something-breaks)). If the mod cannot load, the session is
 plain Claude Code, which tells you what the hook found.
 
@@ -41,11 +41,16 @@ Claude always sees the card. Every fresh Claude starts with its slice of `HOW_WE
 preferences in `## Developer`, the paths, the build and test commands, the conventions and the environment. Every
 expert's brief carries the expert slice. When you state a preference, Claude writes it to the card first.
 
-When a project that already had memories enters 3.2, its first session sorts them once. The mod asks you with your
-first message; until the sort is done or you pause it, no plan is drafted or started. The memory curator then files
-each memory by your policy, card first: preferences to `## Developer`, standing facts to the card's other sections,
+When a project that already had memories enters 3.2, its first session sorts them once, as the first step of the
+[PA3 intake](Project-past#the-pa3-intake). It starts with your first message, and until it is done no plan is drafted
+or started. One agent files each memory by your policy, card first: preferences to `## Developer`, standing facts to the card's other sections,
 norms to `rules/`, traps and techniques to the cookbook, and only what fits none of these stays a memory. Stale items
-and items that contradict the way PA3 works are archived, nothing is deleted, and Claude tells you what went where.
+and items that contradict the way PA3 works are archived, nothing is deleted, and the line at the end names the
+archive.
+
+The project's past stays where it is, and PA3 makes it findable: an index of older documents, a one-page state of the
+project when PA3 arrived, a phase history and a list of the docs still in use. A fresh Claude starts small and looks
+up the rest ([How PA3 knows a project's past](Project-past)).
 
 File edits show on screen. When Claude, an expert or a coder edits or creates a file, you see the change the way
 Claude Code shows its own: `Updated <path> (+N -M)` or `Created <path> (N lines)`, numbered lines, removed in red and
@@ -68,6 +73,22 @@ flowchart LR
 A phase has two gates: your approval of its plan, and a milestone check a machine can run. Between them nobody stops
 to ask; a task that hits a wall comes back blocked with its evidence and a recommendation.
 
+## Autopilot or coop
+
+The `drive` setting says how work runs.
+
+- **`autopilot`**, the default. The tasks run one after another, and the phase ends with the milestone check and
+  Claude's close question, as described above.
+- **`coop`**. Talk is the default. Nothing runs while you and Claude talk, however many turns that takes. When the two
+  of you lock in the next batch of work, however many tasks that is, Claude adds it to the plan with no approval step
+  and it runs on its own. Nothing interrupts a running batch. When it ends everything stops, and Claude brings you the
+  results to discuss. A plan paused for many sessions just waits: there are no reminders, no close question and no
+  nudge toward the next plan or generation, and the phase closes on your word.
+
+To switch, say so ("let's go coop", "go autopilot"), or set `"drive": "coop"` in `.claude/pa.json`. It takes no
+restart: the setting is read at the next task boundary and stays with the project. The statusline shows it at the end
+of the [Session line](Statusline-and-savings#line-by-line).
+
 ## One session that never fills up
 
 You open one session and can keep it open for days or weeks. Nothing in it grows without bound:
@@ -79,8 +100,23 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
   everything after it, so it stays light on screen and on your phone. Nothing is lost: the transcript file keeps every
   row, the journal keeps the record, and each trim is one line in the journal. No model is involved in a trim.
 - **Claude.** Your partner runs in its own context. While it waits, the mod keeps its cache warm for a time that
-  shrinks as its context grows; after that, a fresh Claude seeded from the journal takes your next message
-  ([Keeping caches warm](Warming)).
+  shrinks as its context grows; after that, a fresh Claude takes your next message
+  ([Keeping caches warm](Warming)). Nothing you settled is lost when that happens:
+  - The journal keeps every exchange word for word, and Claude files what came out of the conversation as records.
+    Each topic gets your idea in your own words, what Claude confirmed or corrected, the outcomes (a decision and what
+    it replaces, a finding with its evidence, an idea parked for later or a discussion still open and where it
+    stands) and a one-line headline. PA3's own housekeeping is never filed. A later record can replace or retire an
+    earlier outcome; nothing is rewritten.
+  - Claude files after 15 quiet minutes, and before it is replaced, in a turn you don't see. The main session shows
+    one `Filed:` line per topic, so an outcome written down wrong is caught the day it is written
+    (`journal.show_filed: false` in `.claude/pa.json` hides it).
+  - A fresh Claude starts small: your last exchanges word for word, filed or not, the outcomes of the current phase,
+    and the outcomes that change how work is done, however old
+    ([what else it starts with](Project-past#what-a-fresh-claude-starts-with)).
+  - Every outcome is listed in `.claude-state/journal/TOPICS.md`. Ask "remember what we decided about X?" and Claude
+    finds it there and reads the record. However long ago something was settled, it can be found while it holds.
+  - The outcomes that change how work is done also reach every expert's brief. A planner checks its plan against
+    every outcome in force, and a plan that contradicts one names it and says why.
 - **Experts and coders.** Each task starts a fresh expert, and each brief a fresh coder. One that nears 350k tokens of
   context hands off to a fresh one that picks up from its progress notes.
 
@@ -95,7 +131,7 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
 | Coder | `pa-coder` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
 | Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Haiku 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
 | Auditor | `auditor` | Fable 5.1, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
-| Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; on a project's first run in 3.2, sorts its memories once. |
+| Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [PA3 intake](Project-past#the-pa3-intake). |
 
 Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Max 20x;
 the expert, coder, thinker and auditor rows follow your plan's preset ([Install](Install#your-plan-picks-the-models)).

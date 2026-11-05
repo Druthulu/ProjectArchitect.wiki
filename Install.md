@@ -34,6 +34,10 @@ recording, and lists what the setup writes.
 Open a bare `claude` in the repository and talk with Claude. PA3 works out where the project stands and takes it
 from there: generation planning for a new project, the next phase plan, or the task that was running.
 
+If the project has a past, you have nothing to do: it stays where it is, and PA3 indexes it so a fresh Claude can
+look it up ([How PA3 knows a project's past](Project-past)). If you have history that isn't on this machine, such as
+claude.ai chats, save it under `docs/history/` and ask Claude to add it to the index.
+
 ## Your plan's renewal day
 
 The month figures on the statusline count from the day your plan renews, and PA3 never guesses it. The first session
@@ -49,6 +53,12 @@ Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium,
 medium instead of Opus 5.5. The retrievers run Haiku 5.5 at medium on every plan. A task marked `effort: high` gets
 the hard expert: Fable 5.1 at medium on Max 20x, Opus 5.5 at high on Max 5x and Pro. To run one of them on something
 else, set a `ladder` override in `.claude/pa.json`; it wins over the preset and survives updates.
+
+## Autopilot or coop
+
+An approved plan's tasks run one after another by default (`autopilot`). To see each task's results and start the next
+one yourself, tell Claude to switch to `coop`, or set `"drive": "coop"` in `.claude/pa.json`
+([how each one runs](How-it-works#autopilot-or-coop)).
 
 ## Updating
 

@@ -17,7 +17,7 @@ A ping is worth sending while the wait is more likely to end soon than the ping 
   5-minute cache and a fortieth on the 1-hour cache, plus a few tokens of reply.
 - **Going cold is not.** A coder writes its whole context again. An expert is replaced by a fresh expert seeded
   with the task's progress notes (a median $0.37 to get back to work). Claude is replaced by a fresh Claude seeded
-  from the journal (about $0.46).
+  from the journal and Claude's records (about $0.46).
 
 PA3 set each limit from its own history: how long agents' waits actually lasted, and how likely a wait that had
 already run long was to end in the next half hour or hour.
@@ -28,7 +28,7 @@ already run long was to end in the next half hour or hour.
 |---|---|---|---|---|
 | A coder waiting on its own background shell | 5 min | about every 4.5 min (due 4 min after its last request) | **2.5 hours** (33 pings) | it writes its context again when the shell's end wakes it |
 | An expert | 1 hour | every 55 min | **12 hours** (12 pings); 7 hours past a 250k context | a fresh expert with the task's progress takes over |
-| Claude, under 100k context | 1 hour | every 55 min | **12 hours** | a fresh Claude, seeded from the journal, takes your next message |
+| Claude, under 100k context | 1 hour | every 55 min | **12 hours** | a fresh Claude, seeded from the journal and its records, takes your next message |
 | Claude, 100k to 125k | 1 hour | every 55 min | **6.5 hours** | the same |
 | Claude, 125k to 175k | 1 hour | once, at 55 min | **about 2 hours** | the same |
 | Claude, 175k and up | 1 hour | none | its free hour | the same |
@@ -58,7 +58,9 @@ After a long pause, a big Claude costs more to keep than to replace.
   pinged while it is idle. Nobody is pinged while working, or while their task is stopped.
 - The ping is a dot, and the agent answers by ending its turn with a dot. If Claude Code then asks it for a report,
   it hands back a dot. A ping's answer is never shown to you or filed in the journal.
-- A real turn (a report, your message, a shell ending) starts the count over.
+- A real turn (a report, your message, a shell ending) starts the count over. Claude's filing turn (writing down
+  what a conversation settled, after 15 quiet minutes) refreshes the cache like a ping and does not start the
+  count over.
 - Nothing is sent to an expert or a Claude whose cache has expired: a fresh one takes the message instead.
 - Each ping is recorded in the usage ledger as a `warm_ping` event, with what it cost and the rewrite it avoided.
 

@@ -15,6 +15,8 @@ retrievers for each lookup. Coders commit when their tests pass; the expert writ
 that the next task will read. If an expert wants to change the plan, Claude decides, and asks you when the change touches the milestone or the
 scope; if a task hits a wall, it
 comes back blocked with its evidence and a recommendation. Nobody stops to ask between the gates.
+That is the default, `autopilot`; if you would rather talk first and run agreed batches of work, tell Claude to
+switch to [`coop`](How-it-works#autopilot-or-coop).
 
 You watch the [statusline](Statusline-and-savings): the running task and the phase's progress, your 5-hour and
 7-day usage, your pace through the week, and what the helpers saved for this session, this project and your
@@ -32,4 +34,7 @@ assembles the phase's PhaseEnd: the recap, the decisions that still bind, what w
 what it saved, and an audit of what the agents carried in their context. Candidate rules wait for your ratification
 at the next plan, and the phase is committed and archived. You push when you like; PA3 never does.
 
-The next session starts cold from those files. Nothing depends on a transcript surviving.
+The next session starts cold from those files. Nothing depends on a transcript surviving. What you and Claude
+settled in conversation survives the same way: Claude files it as records when you pause, a quiet `Filed:` line
+shows each one, and every fresh Claude starts from the ones that apply and finds the rest
+([How PA3 knows a project's past](Project-past)).

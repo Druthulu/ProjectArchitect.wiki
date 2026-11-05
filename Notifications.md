@@ -14,7 +14,8 @@ on the [statusline](Statusline-and-savings), and a push on your phone if you set
   answer.
 - A permission prompt. A command falls outside the allow rules, and Claude Code asks whether to run it.
 - The close question. When the last task is done, Claude asks once whether there is anything else before it closes
-  the phase.
+  the phase. On [`coop`](How-it-works#autopilot-or-coop) there is no close question; Claude comes to you with the
+  results when a batch ends.
 
 One more reaches you the same way: a turn that stopped on an error.
 

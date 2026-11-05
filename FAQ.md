@@ -8,7 +8,8 @@ per-repository install writes into your repository only what a project needs, in
 No. The session can stay open for as long as you like: the main session never fills up, and Claude, the experts and
 the coders each move to a fresh context before theirs grows too large
 ([One session that never fills up](How-it-works#one-session-that-never-fills-up)). `/compact` does nothing in a PA3
-project. You can still start a new session whenever you like; Claude picks up from the journal.
+project. You can still start a new session whenever you like; Claude picks up from the journal and the records it
+filed of what you settled.
 
 **Does it change my global Claude Code settings?**
 Once, after a backup (`settings.json.bak-<date>`). It adds its hooks and statusline, registers the mod (the plugin
@@ -75,6 +76,14 @@ Only for Claude, which runs on the model and effort you pick. Every other agent'
 never switch their own. A plan is shown to you in the plan-mode view for approval. If a request runs on a model other than the pinned one, the ledger records the fallback and the statusline's
 alert line shows it.
 
+**Can I see each task's results before the next one runs?**
+Yes: tell Claude "let's go coop", or set `"drive": "coop"` in `.claude/pa.json`. Nothing then runs while you talk. When
+you and Claude lock in a batch of work, it runs on its own and is never interrupted; when it ends everything stops and
+Claude brings you the results. There are no reminders, no close question and no nudge toward the next plan, and the
+phase closes on your word. The default is `autopilot`, where the tasks run one after another. The setting is read at
+the next task boundary, and the end of the statusline's Session line shows which one is on. See
+[Autopilot or coop](How-it-works#autopilot-or-coop).
+
 **Can I talk to it in the middle of a phase?**
 Yes. Talk with Claude: it works through a question with you, and when you object to what a running task is doing,
 it passes the correction to that task's expert. And for anything that can wait, write a line in
@@ -119,24 +128,39 @@ its own ledger; at install you can name another machine's ledger (WSL's, seen fr
 combine the two.
 
 **Where do memories and transcripts go?**
-Transcripts stay where Claude Code writes them and are only read in place; PA3 raises their retention to ten years
+Transcripts stay where Claude Code writes them and are read in place; PA3 raises their retention to ten years
 so the ledger can always be rebuilt. Claude Code's memory folder for the project is linked into the repository
 (`.claude-state/memory/`), so it is versioned with the code. Claude keeps what should outlive a conversation, card
 first: a preference of yours or a standing fact goes to `HOW_WE_WORK.md`, a norm to `rules/`, a technique to
 `cookbook/`, and only what fits none of them becomes a memory.
 
 **Does Claude remember what I told it?**
-Yes, through the card. When you state a preference, Claude writes it as one short line in the `## Developer` section
-of `HOW_WE_WORK.md`, and every fresh Claude starts with its slice of the card, so a new session knows it without
-being told again. Experts get their own slice of the card in every brief.
+Yes, through the card and the records. When you state a preference, Claude writes it as one short line in the
+`## Developer` section of `HOW_WE_WORK.md`, and every fresh Claude starts with its slice of the card, so a new
+session knows it without being told again. Experts get their own slice of the card in every brief. What a
+conversation settles (a decision, a finding, an idea parked for later) Claude files as a record. A fresh Claude
+starts small, with the current phase's outcomes and the ones that change how work is done; the rest is one search
+away in `.claude-state/journal/TOPICS.md`, so "remember what we decided about X?" works weeks later. Each filing shows
+one `Filed:` line, so you can correct one written down wrong.
+
+**How does PA3 know what happened before it was installed?**
+You have nothing to do unless you have history that isn't on the machine. The past stays where it is, and PA3 makes
+it findable: an index of older documents that every agent can check, a one-page state of the project when PA3 arrived,
+a phase history, and a section on the card listing the docs still in use. A fresh Claude starts small and looks up
+the rest. Save claude.ai chats and other notes as files under `docs/history/`, and the index lists them. See
+[How PA3 knows a project's past](Project-past).
+
+**Claude has something from the past wrong. How do I fix it?**
+Tell Claude, whenever it comes up. It files the correction as a new outcome that replaces the old one, like anything
+else you settle.
 
 **My project already had memories. What happens to them in 3.2?**
-The first session sorts them once. The mod asks you with your first message, and no plan is drafted or started
-until the sort is done or you pause it; a paused sort is asked again in a later session. The memory curator files
+The first session sorts them once, as the first step of the [PA3 intake](Project-past#the-pa3-intake). It starts with
+your first message, nobody has to say yes, and no plan is drafted or started until it is done. One agent files
 each memory by your policy, card first: your preferences go to the card's `## Developer` section, standing facts to
 its other sections, norms to `rules/`, traps to the cookbook, and memory keeps only what fits none of these. Stale
-items and items that contradict the way PA3 works are archived. Nothing is deleted, and Claude tells you what went
-where.
+items and items that contradict the way PA3 works are archived. Nothing is deleted, and the line at the end names the
+archive.
 
 **Which Claude Code version and which plan do I need?**
 Claude Code 2.1.292 or newer, kept up to date, and any of Max 20x, Max 5x or Pro. Below that version the installers
@@ -151,3 +175,18 @@ old loop's agents and commands (keeping a copy of any you edited), and replaces 
 PA3's session-start hook checks the mod at every start and repairs a broken one by itself, then tells you what it
 found ([Install](Install#when-something-breaks)). If the mod could not load, the session works as plain Claude Code
 until the next start or `/reload-plugins`.
+
+**Something is stuck: how do I report it?**
+Type `/pa-bugreport`. It writes one file, `.run/pa-bugreport-<date>-<time>.md`, with what we need to find the cause:
+versions, settings, the loop's state, requests nobody answered and helpers that never finished. Your home folder, user
+name, email addresses and anything that looks like a key or password are taken out, but read the file before you
+attach it to your GitHub issue. If the trouble started after a PA3 update, restart Claude Code first (`/exit`, then
+`claude --continue`) and carry on: an update only loads at the next start.
+
+**Claude Code says PA3's hooks were skipped by "cc-plugin-sec-default"**
+That is Claude Code's built-in security guard, not another plugin. It loads on Team and Enterprise logins, and wherever an
+admin has set managed settings, and it can't be turned off. Under it, Claude Code doesn't run some hooks of mods you install
+yourself, and PA3's mods need several of them. After a `/clear` or a resume, PA3 doesn't pick up again, and some of its
+notices and its display trims are lost. The fix is your admin's: in your organization's managed settings, list `pa@pa3`
+and `pa-watch@pa3` in `appendPlugins`. That makes them count as your organization's mods, and Claude Code then runs their
+hooks. Claude Code's page on it: https://code.claude.com/docs/en/plugins/mods/admin
