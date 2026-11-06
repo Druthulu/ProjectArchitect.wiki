@@ -68,6 +68,10 @@ changed. Only released versions are installed, never older or unreleased code. S
 never changed is replaced, a file you and PA3 both changed is merged, and an agent or skill that will not merge is
 staged for you to settle.
 
+A release that comes out while you work is offered every 8 hours until it is installed. If an update fails, Claude says
+a manual update is required and gives you the one command to type; the statusline shows it in red, and no task starts
+until PA3 is updated, unless you tell Claude to go on without it for that session.
+
 A project still on PA3 3.15.x (the old router) is no longer supported; the same update, or
 `pa_install.py --project`, moves it to PA 3.2.
 
