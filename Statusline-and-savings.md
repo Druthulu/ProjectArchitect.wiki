@@ -79,7 +79,8 @@ those counts under a stated assumption.
 each helper run the ledger counts the tokens kept out of the parent's context: the API-measured growth of the
 helper's context, times the share of that growth that was tool results, minus the answer it returned. Scripts that
 read or edit a file on an agent's behalf add a credit of their own: the carry of the file they read or wrote, plus
-the text an `Edit` would have had to send, net of what the script printed.
+the text an `Edit` would have had to send, net of what the script printed. Reading PA3's own journal counts nothing:
+a plain session would have no journal to read.
 
 **The saving you see: the carry model.** A token that entered the parent's context would have been re-read with
 every later request of the session. The carry model prices that: each kept-out token is re-read at the cache-read
