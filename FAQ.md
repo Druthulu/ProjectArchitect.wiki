@@ -106,9 +106,10 @@ cache would expire, so the cache is kept instead of rewritten; the agent answers
 long each kind of agent is kept warm, and why, is in [Keeping caches warm](Warming).
 
 **Can I show Claude a picture?**
-Yes: drag the picture's file into the terminal, or paste its path. The mod passes Claude Code's note naming the file
-along with your message, and Claude opens it. A screenshot pasted straight from the clipboard has no file behind it,
-so Claude sees only your text; save it and drag the file in instead.
+Yes: paste a screenshot into the prompt, drag the picture's file into the terminal, or paste its path. Claude Code
+saves each picture to a file and names it in a note beside your message; the mod passes that note along with your
+message, and Claude opens the file. If Claude Code could not save a picture, PA3 says under your message that Claude
+sees text only; save the picture and drag the file in instead.
 
 **What is the line "PA3 repaired the usage ledger"?**
 After an update, PA3 checks your usage ledger once for damage a fixed bug left behind and repairs it in the
