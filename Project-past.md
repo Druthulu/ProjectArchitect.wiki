@@ -33,6 +33,13 @@ Every other outcome is one search away in `.claude-state/journal/TOPICS.md`, so 
 reaches back as far as the project's records go. A planner reads more: it checks its plan against every outcome in
 force.
 
+## Where the journal lives
+
+The journal is in `.claude-state/journal/`. Each entry is its own small file in the folder for its day, so Claude, the
+watcher and the external coders can all write at once. Once a day is over, PA3 packs its folder into one file,
+`<date>.md`, at the next session start or within 8 hours in a session that stays open. Git gets only the packed day
+files, the index and `TOPICS.md`, so a day's entries reach your repository once its day is packed.
+
 ## The docs index
 
 `docs/PRE_PA3_INDEX.md` has one line per document from before PA3: its dates, its path and its title. A big folder is

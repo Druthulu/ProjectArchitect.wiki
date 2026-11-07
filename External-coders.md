@@ -87,8 +87,9 @@ Every model and every codebase has its own friction, and PA3 heals it as it goes
   refused, no failures, a proper report, nothing the expert had to note. Then it gets as many coders at once as the
   project allows, so a lesson reaches every later coder instead of several coders hitting the same wall together.
   What the judge allows doesn't count against a run (a rule it learns reaches the coders already running at once),
-  and neither does a sandbox collision between coders running side by side. A project that runs one coder at a time
-  anyway sees no difference.
+  and neither does a sandbox collision between coders running side by side, a whole read of a big file that PA3's
+  read guard turned into the file's outline (the coder reads the part it needs next), or a call the judge couldn't
+  answer because your plan hit its usage limit. A project that runs one coder at a time anyway sees no difference.
 - **The check-in after each coder.** When an external coder finishes, its report carries a short health section: what
   it was refused, what the judge allowed and learned, sandbox and read-guard failures, retries. The task's expert reads
   it at once, sets the coders still running straight, adjusts its next brief, and writes down what later coders need:
