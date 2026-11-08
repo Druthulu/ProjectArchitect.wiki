@@ -38,7 +38,8 @@ proves it, and the earlier task summaries its expert should read.
 
 A phase has two gates:
 
-- The plan. Claude drafts it and the mod shows it to you in the plan-mode view, and nothing starts until you approve
+- The plan. While it is drafted, Claude tells you in plain English what the phase is for, what it builds, what must
+  not change and how big it is. The mod shows the draft to you in the plan-mode view, and nothing starts until you approve
   it. From then on the plan changes only through a script that logs every change, and every change an expert wants
   goes to Claude first. Claude settles what stays inside the milestone and asks you about the rest, and an answer
   that changes the milestone or the scope sends the phase back to be planned again.
@@ -84,7 +85,8 @@ So a session can start on another machine, after weeks away, or after a crash, a
 Four stores keep what the project learns. Each holds one file per entry and an index that agents search rather than
 read whole.
 
-- Rules (`rules/`): how work is done on this project. PA3 ships 31. A task that finds a new one proposes it, and you
+- Rules (`rules/`): how work is done on this project. PA3 ships 31. A task that finds a new one proposes it (so does
+  the auditor, from what a closed phase's agents read that they shouldn't have), and you
   ratify it with one question when you approve the next phase plan, after a short card in plain English on why it is
   proposed, what it will fix and what it costs. A replaced rule keeps its file with a note; nothing is deleted.
 - The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. Each time a coder

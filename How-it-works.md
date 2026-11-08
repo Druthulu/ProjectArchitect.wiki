@@ -133,7 +133,7 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
 | Auditor | `auditor` | Fable 5.1, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
 | Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [PA3 intake](Project-past#the-pa3-intake). |
 
-Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Max 20x;
+Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Ultra;
 the expert, coder, thinker and auditor rows follow your plan's preset ([Install](Install#your-plan-picks-the-models)).
 A task's coder can also be an [external coder](External-coders): the same `pa-coder` on DeepSeek or GLM through
 OpenRouter, paid from your own key. It is kept to your project, PA3's judge decides the commands its rules don't

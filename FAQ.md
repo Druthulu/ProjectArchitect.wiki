@@ -164,7 +164,7 @@ items and items that contradict the way PA3 works are archived. Nothing is delet
 archive.
 
 **Which Claude Code version and which plan do I need?**
-Claude Code 2.1.292 or newer, kept up to date, and any of Max 20x, Max 5x or Pro. Below that version the installers
+Claude Code 2.1.292 or newer, kept up to date, and any of Ultra, Max or Pro. Below that version the installers
 stop before changing anything and ask you to update Claude Code.
 
 **I use PA3 3.15.x. What now?**
