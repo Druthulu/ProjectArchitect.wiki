@@ -85,8 +85,8 @@ Four stores keep what the project learns. Each holds one file per entry and an i
 read whole.
 
 - Rules (`rules/`): how work is done on this project. PA3 ships 31. A task that finds a new one proposes it, and you
-  ratify it with one question when you approve the next phase plan. A replaced rule keeps its
-  file with a note; nothing is deleted.
+  ratify it with one question when you approve the next phase plan, after a short card in plain English on why it is
+  proposed, what it will fix and what it costs. A replaced rule keeps its file with a note; nothing is deleted.
 - The cookbook (`cookbook/`): techniques that worked, from a build trick to a debugging recipe. Each time a coder
   reports, its expert banks what the coder learned before it starts the next coder. Agents check the
   cookbook before recurring work.
