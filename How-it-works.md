@@ -115,6 +115,7 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
     ([what else it starts with](Project-past#what-a-fresh-claude-starts-with)).
   - Every outcome is listed in `.claude-state/journal/TOPICS.md`. Ask "remember what we decided about X?" and Claude
     finds it there and reads the record. However long ago something was settled, it can be found while it holds.
+    Talk the records don't hold, Claude has a helper find in the journal itself.
   - The outcomes that change how work is done also reach every expert's brief. A planner checks its plan against
     every outcome in force, and a plan that contradicts one names it and says why.
 - **Experts and coders.** Each task starts a fresh expert, and each brief a fresh coder. One that nears 350k tokens of

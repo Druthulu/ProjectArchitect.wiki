@@ -30,15 +30,16 @@ So PA3 gives Claude four things, and none of them changes or moves what it point
 - **The pre-PA3 state**, on a project new to PA3, until the project's own records replace it.
 
 Every other outcome is one search away in `.claude-state/journal/TOPICS.md`, so "remember what we decided about X?"
-reaches back as far as the project's records go. A planner reads more: it checks its plan against every outcome in
-force.
+reaches back as far as the project's records go. For talk the records don't hold (from before the project's first
+filing, or never filed), Claude has a helper search the journal itself and reads the lines it finds. A planner reads
+more: it checks its plan against every outcome in force.
 
 ## Where the journal lives
 
 The journal is in `.claude-state/journal/`. Each entry is its own small file in the folder for its day, so Claude, the
 watcher and the external coders can all write at once. Once a day is over, PA3 packs its folder into one file,
 `<date>.md`, at the next session start or within 8 hours in a session that stays open. Git gets only the packed day
-files, the index and `TOPICS.md`, so a day's entries reach your repository once its day is packed.
+files and `TOPICS.md`, so a day's entries reach your repository once its day is packed.
 
 ## The docs index
 
