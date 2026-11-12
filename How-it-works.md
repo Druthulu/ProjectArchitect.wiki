@@ -127,11 +127,11 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
 
 | Role | Agent | Model, effort | What it does |
 |---|---|---|---|
-| Thinker | `pa-thinker` | Opus 5.5, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.1 at max. |
-| Expert | `pa-expert` | Opus 5.5, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. A task whose result rests on a judgment no test can settle runs it on Fable 5.1 at medium. |
+| Thinker | `pa-thinker` | Opus 5.5, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.2 at xhigh. |
+| Expert | `pa-expert` | Opus 5.5, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. A task whose result rests on a judgment no test can settle runs it on Fable 5.2 at medium. |
 | Coder | `pa-coder` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
 | Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Haiku 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
-| Auditor | `auditor` | Fable 5.1, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
+| Auditor | `auditor` | Fable 5.2, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
 | Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [PA3 intake](Project-past#the-pa3-intake). |
 
 Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows Ultra;

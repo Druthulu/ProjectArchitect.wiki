@@ -52,7 +52,7 @@ Code login at every session start and gives the expert, the coder, the thinker, 
 (auditor, memory curator) the models of the matching preset. The planner runs Opus 5.5 at max on Ultra and Max. On Pro
 the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker and the planner Opus 5.5 at medium, and
 Claude starts on Sonnet 5.5 at medium instead of Opus 5.5. The retrievers run Haiku 5.5 at medium on every plan. A task
-marked `effort: high` gets the hard expert: Fable 5.1 at medium on Ultra, Opus 5.5 at high on Max and Pro. To run one of them on something
+marked `effort: high` gets the hard expert: Fable 5.2 at medium on Ultra, Opus 5.5 at high on Max and Pro. To run one of them on something
 else, set a `ladder` override in `.claude/pa.json`; it wins over the preset and survives updates.
 
 ## Autopilot or coop
