@@ -97,7 +97,8 @@ a fresh one that reads the progress note it kept each time a coder reported. An 
 its context writes its progress file and hands the task to a fresh expert on its own.
 
 **Can I pause a task, or have other work go first?**
-Yes, tell Claude. A paused task stays paused through any restart until you say it goes on. When you want other work
+Yes, tell Claude. A paused task stays paused through any restart until you say it goes on; if its expert finishes it
+first, nothing new starts until you say so. When you want other work
 first, the waiting task is set aside with its progress, and it picks up where it left off when its turn comes back.
 
 **Why does an agent sometimes get a message that is just a dot?**
