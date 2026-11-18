@@ -73,7 +73,10 @@ Claude, on DeepSeek or GLM through OpenRouter: see [External coders](External-co
 
 **Do I ever use `/effort`, `/model` or plan mode?**
 Only for Claude, which runs on the model and effort you pick. Every other agent's are pinned in its file, and agents
-never switch their own. A plan is shown to you in the plan-mode view for approval. If a request runs on a model other than the pinned one, the ledger records the fallback and the statusline's
+never switch their own. A `/model` switch made while Claude is answering, or while its planner or another helper is
+at work, waits until Claude is free, so it never re-reads its whole conversation without the cache; a note in the
+transcript says so and how to switch sooner, and your next message then starts a fresh Claude on the new model.
+`/effort` applies at Claude's next step and keeps the cache. A plan is shown to you in the plan-mode view for approval. If a request runs on a model other than the pinned one, the ledger records the fallback and the statusline's
 alert line shows it.
 
 **Can I see each task's results before the next one runs?**

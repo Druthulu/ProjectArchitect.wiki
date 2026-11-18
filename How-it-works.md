@@ -54,8 +54,11 @@ up the rest ([How PA3 knows a project's past](Project-past)).
 
 File edits show on screen. When Claude, an expert or a coder edits or creates a file, you see the change the way
 Claude Code shows its own: `Updated <path> (+N -M)` or `Created <path> (N lines)`, numbered lines, removed in red and
-added in green, in a note marked with the agent's name and color, cut at about 30 lines. Commands, reads and
-searches stay hidden. A coder's finish card lists the files its commit changed. On the phone (Remote Control) you
+added in green, in a note marked with the agent's name and color, cut at about 30 lines. A command that changes
+files shows them too: one file as its diff, several as one line naming them (`Changed 3 files: a, b, c (+12 -4)`);
+one run in the background shows none. What an expert or coder says as it works shows in the same notes, including
+the line it leaves before it waits on a long command or a helper. The commands themselves, reads and searches stay
+hidden. A coder's finish card lists the files its commit changed. On the phone (Remote Control) you
 see the same diff.
 
 ## A phase, from plan to close
