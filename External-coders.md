@@ -41,8 +41,8 @@ An external coder runs a model PA3 doesn't control, so it gets less than an in-h
   from the web, it says so in its report and the expert looks it up.
 - **Your rules first.** Your project's deny rules and PA3's guards apply before anything else; the judge cannot
   override them.
-- **The judge's memory is yours to see.** `pa_ext.py runs` lists every rule the judge learned and the command that
-  taught it; `pa_ext.py set --forget <rule>` drops one, and the auditor reviews them at each phase end.
+- **The judge's memory is yours to see.** `pa_ext.py runs` shows each run's refusals (those of the fixed rules with
+  their reasons) and lists every rule the judge learned and the command that taught it; `pa_ext.py set --forget <rule>` drops one, and the auditor reviews them at each phase end.
 - On Linux and WSL its commands also run in Claude Code's sandbox. Native Windows has no sandbox, so PA3's fixed
   rules and the judge are the guard there.
 

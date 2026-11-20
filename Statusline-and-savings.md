@@ -18,8 +18,10 @@ context your session is carrying.
 
 **`ProjectArchitect · Phase 3.10.6 · 4/9`**: the project and where its phase stands (tasks done out of the plan's
 total), with the running task and the next ones beneath it. It reads the mod's loop, so every session in the project
-shows the same phase and task. While the phase is being planned it reads `Phase <n> · planning`, and `closing` while
-the phase closes. (The screenshot's `3.11 runs in another session` came from the old router and no longer shows.)
+shows the same phase. While the phase is being planned it reads `Phase <n> · planning`, and `closing` while the phase
+closes. A second window that doesn't run the work shows `conversation only · the loop runs T5 in 28319876` (the session
+that does) in place of the running task, with `· held: …` while the work is held: you can talk there. (The screenshot's
+`3.11 runs in another session` is the old router's form of that line.)
 
 **`Opus 5.5 · medium · 114k/1M · 5h 5% ↻ 1h41m · 7d 21% ↻ 5d07h · fable 32%`**: the session's model and effort, the
 context it carries (114k tokens of a 1M window, with a bar), and your plan's usage straight from Claude Code: 5 % of

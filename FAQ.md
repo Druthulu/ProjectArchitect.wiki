@@ -104,6 +104,17 @@ Yes, tell Claude. A paused task stays paused through any restart until you say i
 first, nothing new starts until you say so. When you want other work
 first, the waiting task is set aside with its progress, and it picks up where it left off when its turn comes back.
 
+**What happens when I hit my 5-hour or weekly limit?**
+The work waits for the reset. A task whose expert or coder runs into the limit is held until the limit resets, then
+starts again by itself from its progress; the main session says so ("T7 paused: 5-hour limit reached. Resumes at
+18:52."). Before each new task PA3 also checks your 5-hour window, and at 90 % it waits for the reset before starting.
+
+**Why is Claude Code's agent view off in my PA3 project?**
+PA3 sets `"disableAgentView": true` in the project's `.claude/settings.json`. With agent view on, `/exit` offers to move
+a session with running work to the background, and PA3's work then goes on in a session you can't see or steer. With it
+off, `/exit` stops the running work and your next session picks it up. Agent view, `claude agents` and `--bg` stay on
+in your other projects; remove the line to have them in this one.
+
 **Why does an agent sometimes get a message that is just a dot?**
 It keeps the agent's prompt cache warm. While an agent waits, the mod pings it with `.` shortly before its prompt
 cache would expire, so the cache is kept instead of rewritten; the agent answers by ending its turn with a dot. How
