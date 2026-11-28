@@ -2,54 +2,70 @@
 
 ![The PA3 statusline during a phase](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/statusline.png)
 
-This is the statusline of a session inside a PA3 project, taken during phase 3.10.6 of PA3's own build, on an
-earlier version (its first line has changed since, as described below). It draws within a fraction of a second and
-refreshes every 5 seconds, so a `/model` or `/effort` change shows within seconds.
+This is the statusline of a PA3 session on a real project, bfm-decomp, during its phase 3.45 on PA3 3.33.1, with a
+task running, one of its coders waiting on a long background shell, and an external coder that has worked for the
+session. It draws within a fraction of a second and refreshes every 5 seconds, so a `/model` or `/effort` change shows
+within seconds.
 
 ## White and blue
 
 Every `x/y` pair reads the same way: **white is what was used, blue is what the helpers saved**, in the same unit.
-`1%/2% of 5h` means this session used 1 % of your five-hour allowance, and the work its helpers kept out of your
-context would have cost another 2 %. The blue figures after them (`66% fewer`, `lasts 2.9x longer`, `2.5w`) are
+`2%/3% of 5h` means this session used 2 % of your five-hour allowance, and the work its helpers kept out of your
+context would have cost another 3 %. The blue figures after them (`64% fewer`, `lasts 2.8x longer`, `2.5w`) are
 savings too. Green, yellow and red judge a reading against your window (green is comfortable), and magenta is the
-context your session is carrying.
+work your session has done.
 
 ## Line by line
 
-**`ProjectArchitect · Phase 3.10.6 · 4/9`**: the project and where its phase stands (tasks done out of the plan's
-total), with the running task and the next ones beneath it. It reads the mod's loop, so every session in the project
-shows the same phase. While the phase is being planned it reads `Phase <n> · planning`, and `closing` while the phase
-closes. A second window that doesn't run the work shows `conversation only · the loop runs T5 in 28319876` (the session
-that does) in place of the running task, with `· held: …` while the work is held: you can talk there. (The screenshot's
-`3.11 runs in another session` is the old router's form of that line.)
+**`bfm-decomp · Phase 3.45 · 15/28`**: the project and where its phase stands (tasks done out of the plan's total).
+The same words title the session, so they also show on the prompt's border and on the terminal tab. It reads the
+mod's loop, so every view of the project shows the same phase. While the phase is being planned it reads
+`Phase <n> · planning`, and `closing` while the phase closes.
 
-**`Opus 5.5 · medium · 114k/1M · 5h 5% ↻ 1h41m · 7d 21% ↻ 5d07h · fable 32%`**: the session's model and effort, the
-context it carries (114k tokens of a 1M window, with a bar), and your plan's usage straight from Claude Code: 5 % of
-the five-hour window, which resets in 1 h 41 min; 21 % of the seven-day window, which resets in 5 days 7 hours; and
-32 % of the separate weekly Fable limit.
+**`T22 ▶ typing wave B1 ◀ 6h59m`**: the running task and how long it has run. The plan's next tasks follow, in plan
+order (`T31 · PA3 3.33 .run catch-up`, `T23 · typing wave B2`).
 
-**`Pace: 0.9x · 13%/day used · 15%/day left · 47% fewer tokens than vanilla · lasts 1.9x longer`**: how you are
+**`◑ shell batch.sh · running 299m 26s · coder waiting`**: a background shell the task's coder started and now waits
+on, with a turning spinner. The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2
+minutes. Since 3.33.2 a shell running an hour or more reads like the task row, `4h59m`.
+
+**`Opus 5.5 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
+session's work, and your plan's usage straight from Claude Code. The main session itself calls no model, so instead of
+a context size it shows the work done: `112.5M` tokens entered the session's contexts, Claude's and every helper's,
+each counted once, and `∞` because there is no window for them to fill. Then 0 % of the five-hour window, which resets
+in 4 h 43 min; 48 % of the seven-day window, which resets in 3 days 9 hours; and 0 % of the separate weekly Fable
+limit.
+
+**`Pace: 0.9x · 13%/day used · 15%/day left · 34% fewer tokens than vanilla · lasts 1.5x longer`**: how you are
 spending the week. `0.9x` means you use the seven-day window at 0.9 times the even pace that would last exactly to
 the reset. `13%/day used` is your average so far; `15%/day left` is what you can spend each day from now and still
-last to the reset. `47% fewer tokens than vanilla` is your account's saving this week: saved over paid plus saved.
-`lasts 1.9x longer` is the same saving as a multiplier: the week's allowance goes 1.9 times as far.
+last to the reset. `34% fewer tokens than vanilla` is your account's saving this week: saved over paid plus saved.
+`lasts 1.5x longer` is the same saving as a multiplier: the week's allowance goes 1.5 times as far.
 
-**`Session: 1%/2% of 5h · 2%/4% of 7d · 66% fewer · lasts 2.9x longer`**: this session. It used 1 % of the
-five-hour window and its helpers saved 2 %; of the seven-day window, 2 % used and 4 % saved. Its work used 66 % fewer
-tokens than it would have without the helpers. The end of the line shows the project's
-[drive](How-it-works#autopilot-or-coop), `autopilot` or `coop`.
+**`Session: 2%/3% of 5h · 14%/24% of 7d · ~64% fewer · lasts 2.8x longer · autopilot`**: this session. It used 2 % of
+the five-hour window and its helpers saved 3 %; of the seven-day window, 14 % used and 24 % saved. Its work used about
+64 % fewer tokens than it would have without the helpers; the `~` shows while a task's expert runs, whose saving is
+counted as it goes. The end of the line shows the project's [drive](How-it-works#autopilot-or-coop), `autopilot` or
+`coop`.
 
-**`Project: 5%/2% of 5h · 21%/19% of 7d · month ~1.6w/2.5w · lifetime ~1.6w/2.5w · 62% fewer · lasts 2.6x longer · 2 accounts`**:
-this project, as your account sees it: 5 % of the five-hour window used and 2 % saved; 21 % of the week used and 19
-% saved. `month ~1.6w/2.5w` counts weeks of allowance: this billing month the project used about 1.6 weeks' worth and
-its helpers saved 2.5 weeks' worth; `lifetime` is the same since the project began. `62% fewer` and
-`lasts 2.6x longer` cover the project's whole life, every account included, and `2 accounts` have worked on it.
+**`External · 1796.2M tokens · $5.61 spent · $66.88 left`**: the external coders this session started (a task's coding
+on OpenRouter, on your own key): the tokens they used, what they cost, and the credit left on the key. It shows only in
+a session that has run one.
 
-**`Account: 5%/~2% of 5h · 21%/~18% of 7d · month ~1.2w/1.4w · lifetime ~1.2w/1.4w · 55% fewer · lasts 2.2x longer`**:
+**`Project: 0%/0% of 5h · 14%/24% of 7d · month ~0.7w/2.5w · lifetime ~1.2w/3.5w · 75% fewer · lasts 4.1x longer · 2 accounts`**:
+this project, as your account sees it: nothing of the five-hour window yet; 14 % of the week used and 24 % saved.
+`month ~0.7w/2.5w` counts weeks of allowance: this billing month the project used about 0.7 weeks' worth and its
+helpers saved 2.5 weeks' worth; `lifetime` is the same since the project began. `75% fewer` and `lasts 4.1x longer`
+cover the project's whole life, every account included, and `2 accounts` have worked on it.
+
+**`Account: 0%/≈0% of 5h · 48%/~23% of 7d · month ~1.4w/2.5w · lifetime ≈3.6w/3.9w · 45% fewer · lasts 1.8x longer`**:
 the same figures for your whole account, every project together.
 
-**`⚑ waiting on you: REVIEW.md`**: an alert. The loop is waiting on you, here for a review. Model fallbacks and a
-low disk show here too. The last line, with auto mode, is Claude Code's own.
+**`▸▸ auto mode on · 1 shell, 1 monitor · ↓ to manage`** and the list under it (`● main`, `○ pa-coder waiting on 1
+shell · …`) are Claude Code's own: its permission mode, and the session's background work.
+
+When the loop waits on you, an alert line shows above Claude Code's line, such as `⚑ waiting on you: REVIEW.md`; model
+fallbacks and a low disk show there too.
 
 A `~` marks a figure converted through a fitted rate: a saved share on the Account line, or weeks of allowance. It
 turns into `≈` when the rate is less certain: the fit is only a band, or more than a tenth of the dollars behind a

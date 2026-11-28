@@ -2,6 +2,8 @@
 
 You need Claude Code 2.1.292 or newer (keep it updated; PA3 builds on its current features and keeps no
 fallbacks), a Claude subscription (Ultra, Max or Pro), Python 3.12 or newer, and git, on Windows 11, WSL, Linux or macOS.
+PA3 runs in a terminal only, one window per project: a session in the Claude desktop app, or a second window on a
+project that is already open, does nothing and says where to work instead.
 Every switch, the upgrade rules and the migration of a 2.0 project are in
 [INSTALL.md](https://github.com/Druthulu/ProjectArchitect/blob/main/project-architect-3.0/INSTALL.md).
 
@@ -49,10 +51,12 @@ figures show `—`. Signing in to another account asks again for that account.
 
 PA3 reads your plan (Ultra, Max or Pro; Ultra was called Max 20x and Max was Max 5x until 2026-10-30) from the Claude
 Code login at every session start and gives the expert, the coder, the thinker, the planner and the two judges
-(auditor, memory curator) the models of the matching preset. The planner runs Opus 5.5 at max on Ultra and Max. On Pro
-the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker and the planner Opus 5.5 at medium, and
+(auditor, memory curator) the models of the matching preset. The planner runs Opus 5.5 at xhigh on Ultra and Max. On Pro
+the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium, the planner Opus 5.5
+at high, and
 Claude starts on Sonnet 5.5 at medium instead of Opus 5.5. The retrievers run Haiku 5.5 at medium on every plan. A task
-marked `effort: high` gets the hard expert: Fable 5.2 at medium on Ultra, Opus 5.5 at high on Max and Pro. To run one of them on something
+marked `effort: high` gets the hard expert: Fable 5.2 at medium on Ultra, Opus 5.5 at high on Max and Pro. A task marked
+`effort: xhigh` gets Opus 5.5 at xhigh on every plan. To run one of them on something
 else, set a `ladder` override in `.claude/pa.json`; it wins over the preset and survives updates.
 
 ## Autopilot or coop
