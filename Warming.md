@@ -27,7 +27,7 @@ already run long was to end in the next half hour or hour.
 | Agent | Cache | Ping | Kept warm for up to | After that |
 |---|---|---|---|---|
 | A coder waiting on its own background shell | 5 min | about every 4.5 min (due 4 min after its last request) | **2.5 hours** (33 pings) | it writes its context again when the shell's end wakes it |
-| An expert | 1 hour | every 55 min | **12 hours** (12 pings); 7 hours past a 250k context | a fresh expert with the task's progress takes over |
+| An expert | 1 hour | every 55 min | **12 hours** (12 pings); 7 hours past a 250k context | a fresh expert with the task's progress takes over; a coder still at work reports to it |
 | Claude, under 100k context | 1 hour | every 55 min | **12 hours** | a fresh Claude, seeded from the journal and its records, takes your next message |
 | Claude, 100k to 125k | 1 hour | every 55 min | **6.5 hours** | the same |
 | Claude, 125k to 175k | 1 hour | once, at 55 min | **about 2 hours** | the same |

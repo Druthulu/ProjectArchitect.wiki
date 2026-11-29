@@ -122,7 +122,8 @@ You open one session and can keep it open for days or weeks. Nothing in it grows
   - The outcomes that change how work is done also reach every expert's brief. A planner checks its plan against
     every outcome in force, and a plan that contradicts one names it and says why.
 - **Experts and coders.** Each task starts a fresh expert, and each brief a fresh coder. One that nears 350k tokens of
-  context hands off to a fresh one that picks up from its progress notes.
+  context hands off to a fresh one that picks up from its progress notes. A coder still at work when its expert is
+  replaced stays the task's: it reports to the new expert, and the task waits for it.
 
 `/compact` does nothing in a PA3 project, and you never need `/clear` or a new session to keep going.
 
