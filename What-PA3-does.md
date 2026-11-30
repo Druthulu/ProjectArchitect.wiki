@@ -47,7 +47,8 @@ A phase has two gates:
   else, and the phase closes on your yes.
 
 Between the gates the mod runs the tasks in order, one expert per task, each in a fresh context, and nobody stops
-to ask; you can keep talking with Claude meanwhile. A task marked for review waits for your decision on its results.
+to ask; you can keep talking with Claude meanwhile. A task marked for review waits for your decision on its
+results, and the next task starts after you answer.
 You can leave a note in `INBOX.md` at any time; the mod reads it between tasks.
 
 When the phase closes, PA3 writes its record, `PhaseEnd_Phase<N>.md`: a plain-English recap, the decisions that still
