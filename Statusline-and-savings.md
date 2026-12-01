@@ -27,7 +27,8 @@ order (`T31 · PA3 3.33 .run catch-up`, `T23 · typing wave B2`).
 
 **`◑ shell batch.sh · running 299m 26s · coder waiting`**: a background shell the task's coder started and now waits
 on, with a turning spinner. The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2
-minutes. Since 3.33.2 a shell running an hour or more reads like the task row, `4h59m`.
+minutes. Since 3.33.2 a shell running an hour or more reads like the task row, `4h59m`. Since 3.33.5 the line goes
+when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
 
 **`Opus 5.5 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
 session's work, and your plan's usage straight from Claude Code. The main session itself calls no model, so instead of
