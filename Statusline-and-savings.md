@@ -17,18 +17,25 @@ work your session has done.
 
 ## Line by line
 
-**`bfm-decomp · Phase 3.45 · 15/28`**: the project and where its phase stands (tasks done out of the plan's total).
-The same words title the session, so they also show on the prompt's border and on the terminal tab. It reads the
-mod's loop, so every view of the project shows the same phase. While the phase is being planned it reads
-`Phase <n> · planning`, and `closing` while the phase closes.
+**`Phase 3.45 · Struct consolidation: fold 4,112 placeholder structs into real types, casts removed · 15/28`**: the
+phase, its title and where it stands (tasks done out of the plan's total). The planners write every title as a short
+name and what the work does. The project and the short name title the session, so the prompt's border and the
+terminal tab read `bfm-decomp · 3.45 Struct consolidation · 15/28`. It reads the mod's loop, so every view of the
+project shows the same phase. While the phase is being planned it reads `Phase <n> · planning`, and `closing` while
+the phase closes.
 
-**`T22 ▶ typing wave B1 ◀ 6h59m`**: the running task and how long it has run. The plan's next tasks follow, in plan
-order (`T31 · PA3 3.33 .run catch-up`, `T23 · typing wave B2`).
+**`T22 ▶ Typing wave B1: type ~33k pointer casts in shared bodies, main, resident, md_* and ov_MAIN ◀ 1d10h`**: the
+running task, its title and how long it has run. The plan's next tasks follow in plan order, each with its title. A
+line wider than the window ends in `…`.
 
-**`◑ shell batch.sh · running 299m 26s · coder waiting`**: a background shell the task's coder started and now waits
-on, with a turning spinner. The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2
-minutes. Since 3.33.2 a shell running an hour or more reads like the task row, `4h59m`. Since 3.33.5 the line goes
-when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
+**`◐ shell loop.sh · running 2h10m · chunk 29/31 · ~14m left · 7.8 cores · coder waiting`**: a background shell the
+task's coder started and now waits on, with a turning spinner. A long run goes under PA3's guard
+(`tools/pa_guard.py`): the row then shows the run's latest progress line, the time left (from its pace, or the coder's
+estimate) and the processor cores it is using. The guard stops a run that stalls (no CPU and no output for 10
+minutes) or runs past twice its estimate; the row turns red (`✗ shell loop.sh · stopped: …`) and one line in the
+conversation says so, which also reaches your phone. A shell outside the guard shows the latest line of its output.
+The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2 minutes. Since 3.33.5 the
+line goes when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
 
 **`Opus 5.5 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
 session's work, and your plan's usage straight from Claude Code. The main session itself calls no model, so instead of
