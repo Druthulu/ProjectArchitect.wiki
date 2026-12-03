@@ -32,8 +32,9 @@ line wider than the window ends in `…`.
 background shell the task's coder started and now waits on, with a turning spinner. Its title is the coder's own
 description of the run (`shell <script>` when it gave none). A run's progress comes from the `PROGRESS:` lines its
 script prints, never from its other output. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
-shows the time left (from its pace, or the coder's estimate) and the processor cores it is using. The guard stops a
-run that stalls (no CPU and no output for 10 minutes) or runs past twice its estimate; the row turns red
+shows the time left (from its pace, or the coder's estimate while it lasts) and the processor cores it and every
+process it starts are using. The guard stops only a run that stalls (no CPU and no output for 10 minutes), never one
+that just runs long; the row turns red
 (`✗ Run the region loop over md_* · stopped: …`) and one line in the conversation says so, which also reaches your
 phone. Claude, experts and coders can stop a running shell themselves; when you ask Claude to pause all work, that
 includes the shells (an agent is never stopped).
