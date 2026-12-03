@@ -31,7 +31,8 @@ line wider than the window ends in `…`.
 **`◐ Run the region loop over md_* · running 2h10m · chunk 29/31 · ~14m left · 7.8 cores · coder waiting`**: a
 background shell the task's coder started and now waits on, with a turning spinner. Its title is the coder's own
 description of the run (`shell <script>` when it gave none). A run's progress comes from the `PROGRESS:` lines its
-script prints, never from its other output. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
+script prints, never from its other output; nested work (batches of keys) shows both counts, and the time left
+follows the inner one. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
 shows the time left (from its pace, or the coder's estimate while it lasts) and the processor cores it and every
 process it starts are using. The guard stops only a run that stalls (no CPU and no output for 10 minutes), never one
 that just runs long; the row turns red
