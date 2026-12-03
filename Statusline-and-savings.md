@@ -28,12 +28,15 @@ the phase closes.
 running task, its title and how long it has run. The plan's next tasks follow in plan order, each with its title. A
 line wider than the window ends in `…`.
 
-**`◐ shell loop.sh · running 2h10m · chunk 29/31 · ~14m left · 7.8 cores · coder waiting`**: a background shell the
-task's coder started and now waits on, with a turning spinner. A long run goes under PA3's guard
-(`tools/pa_guard.py`): the row then shows the run's latest progress line, the time left (from its pace, or the coder's
-estimate) and the processor cores it is using. The guard stops a run that stalls (no CPU and no output for 10
-minutes) or runs past twice its estimate; the row turns red (`✗ shell loop.sh · stopped: …`) and one line in the
-conversation says so, which also reaches your phone. A shell outside the guard shows the latest line of its output.
+**`◐ Run the region loop over md_* · running 2h10m · chunk 29/31 · ~14m left · 7.8 cores · coder waiting`**: a
+background shell the task's coder started and now waits on, with a turning spinner. Its title is the coder's own
+description of the run (`shell <script>` when it gave none). A run's progress comes from the `PROGRESS:` lines its
+script prints, never from its other output. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
+shows the time left (from its pace, or the coder's estimate) and the processor cores it is using. The guard stops a
+run that stalls (no CPU and no output for 10 minutes) or runs past twice its estimate; the row turns red
+(`✗ Run the region loop over md_* · stopped: …`) and one line in the conversation says so, which also reaches your
+phone. Claude, experts and coders can stop a running shell themselves; when you ask Claude to pause all work, that
+includes the shells (an agent is never stopped).
 The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2 minutes. Since 3.33.5 the
 line goes when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
 
