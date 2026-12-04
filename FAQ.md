@@ -196,8 +196,8 @@ until the next start or `/reload-plugins`.
 Type `/pa-bugreport`. It writes one file, `.run/pa-bugreport-<date>-<time>.md`, with what we need to find the cause:
 versions, settings, the loop's state, requests nobody answered and helpers that never finished. Your home folder, user
 name, email addresses and anything that looks like a key or password are taken out, but read the file before you
-attach it to your GitHub issue. If the trouble started after a PA3 update, restart Claude Code first (`/exit`, then
-`claude --continue`) and carry on: an update only loads at the next start.
+attach it to your GitHub issue. If the trouble started after a PA3 update, check that it loaded: PA3 loads an
+update by itself, and only if it says so do you restart Claude Code (`/exit`, then `claude --continue`).
 
 **Claude Code says PA3's hooks were skipped by "cc-plugin-sec-default"**
 That is Claude Code's built-in security guard, not another plugin. It loads on Team and Enterprise logins, and wherever an

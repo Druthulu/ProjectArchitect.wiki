@@ -32,8 +32,8 @@ request in a local usage ledger, and the statusline shows it.
 
 The mod is a Claude Code plugin the machine install registers in your user settings, so a bare `claude` loads it.
 It is active only in a repository whose `.claude/pa.json` says `mod: on`, which the project install writes; anywhere
-else it does nothing. Nothing starts on its own: at each
-session start the loop waits until you want the work to go on and Claude lets it. Before that, PA3's session-start hook checks the mod and repairs a broken one, and installs
+else it does nothing. At a session start the loop picks up where it left off by itself; only a pause you asked for
+holds until you release it. Before that, PA3's session-start hook checks the mod and repairs a broken one, and installs
 a new release under `upgrade: auto` ([Install](Install#when-something-breaks)). If the mod cannot load, the session is
 plain Claude Code, which tells you what the hook found.
 

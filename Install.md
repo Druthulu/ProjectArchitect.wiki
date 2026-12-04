@@ -73,7 +73,12 @@ changed. Only released versions are installed, never older or unreleased code. S
 never changed is replaced, a file you and PA3 both changed is merged, and an agent or skill that will not merge is
 staged for you to settle.
 
-A release that comes out while you work is offered every 8 hours until it is installed. If an update fails, Claude says
+While you work, PA3 checks for a new release every 15 minutes (one check serves every open project on the machine).
+A release it finds installs by itself, with no question: the running task finishes first, nothing running is stopped,
+and the next task starts on the new version a minute or so later. PA3 loads it with no restart; Claude then says, in one
+line, "PA3 updated to X: what changed. No action needed; work goes on", and a desktop notification says the same.
+Other open projects follow within a minute. With `upgrade: ask`, a picker asks first, and "Not now" asks again in 8
+hours. Only if the reload does not happen does Claude ask you to restart (`/exit`, then `claude --continue`). If an update fails, Claude says
 a manual update is required and gives you the one command to type; the statusline shows it in red, and no task starts
 until PA3 is updated, unless you tell Claude to go on without it for that session.
 
