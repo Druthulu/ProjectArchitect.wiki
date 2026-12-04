@@ -68,7 +68,10 @@ one yourself, tell Claude to switch to `coop`, or set `"drive": "coop"` in `.cla
 ## Updating
 
 When a new release is out, the next `claude` session installs it before any task runs, and Claude tells you what
-changed. Only released versions are installed, never older or unreleased code. Set `upgrade: ask` in
+changed. Only released versions are installed, never older or unreleased code: since 3.36 every release is signed
+and scanned on VirusTotal before it is published, and PA3 installs a release only after checking its signature against
+the keys built into it. A release that fails the check is refused; nothing changes, and Claude tells you to download PA3
+again and run its installer. Set `upgrade: ask` in
 `.claude/pa.json` if you would rather Claude asked first. Your own edits to PA3's files survive an update: a file you
 never changed is replaced, a file you and PA3 both changed is merged, and an agent or skill that will not merge is
 staged for you to settle.
