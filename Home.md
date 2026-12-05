@@ -9,7 +9,7 @@ techniques) lives in files in your repository, so every later session starts col
 transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.36.2, PA 3.3.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.36.3, PA 3.3.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -30,12 +30,19 @@ plans in the plan-mode view. The experts briefing a retriever and coders, and th
   figures mean.
 - [When PA3 needs you](Notifications): the moments it stops for you, its Windows toasts, and pushes to your phone.
 
+## Benched, tested, signed
+
+- [The bench](Bench): a blind benchmark harness for the agents' prompts. Each agent runs fixed tasks in scratch
+  clones and is graded by hidden tests, not by a model. GitHub Actions runs it every week and publishes the results,
+  and it decides which model each role runs on (Opus 5.5, Sonnet 5.5 and Haiku 5.5, with the numbers).
+- [Tests](Tests): about 3,250 tests on Linux, Windows and macOS for every release, with the Allure and coverage
+  reports.
+- [Security](Security): every release signed and scanned on VirusTotal, and how to check one yourself.
+
 ## More
 
 - [External coders](External-coders): a task's coding on DeepSeek or GLM through OpenRouter, on your own key, with
   the bench numbers, the costs, the setup, and how PA3 keeps them safe and learns from each run.
-- [The bench](Bench): how the agents themselves are measured, the public results, and how new models are judged
-  (Opus 5.5, Sonnet 5.5 and Haiku 5.5, with the numbers).
 - [Savings the ledger can't see](Uncounted-savings): the Task tools and recaps PA3 turns off, and why no figure
   counts what that saves.
 - [Keeping caches warm](Warming): how long each kind of agent is kept warm while it waits, and the history behind

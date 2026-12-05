@@ -12,6 +12,8 @@
 - [When PA3 needs you](Notifications)
 - [External coders](External-coders)
 - [The bench](Bench)
+- [Tests](Tests)
+- [Security](Security)
 - [Why PA3 stays serial](Speedups)
 - [FAQ](FAQ)
 - [History](History)
