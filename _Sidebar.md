@@ -11,6 +11,7 @@
 - [Keeping caches warm](Warming)
 - [When PA3 needs you](Notifications)
 - [External coders](External-coders)
+- [Team and Enterprise](Team-and-Enterprise)
 - [The bench](Bench)
 - [Tests](Tests)
 - [Security](Security)

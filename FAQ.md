@@ -199,10 +199,7 @@ name, email addresses and anything that looks like a key or password are taken o
 attach it to your GitHub issue. If the trouble started after a PA3 update, check that it loaded: PA3 loads an
 update by itself, and only if it says so do you restart Claude Code (`/exit`, then `claude --continue`).
 
-**Claude Code says PA3's hooks were skipped by "cc-plugin-sec-default"**
-That is Claude Code's built-in security guard, not another plugin. It loads on Team and Enterprise logins, and wherever an
-admin has set managed settings, and it can't be turned off. Under it, Claude Code doesn't run some hooks of mods you install
-yourself, and PA3's mods need several of them. After a `/clear` or a resume, PA3 doesn't pick up again, and some of its
-notices and its display trims are lost. The fix is your admin's: in your organization's managed settings, list `pa@pa3`
-and `pa-watch@pa3` in `appendPlugins`. That makes them count as your organization's mods, and Claude Code then runs their
-hooks. Claude Code's page on it: https://code.claude.com/docs/en/plugins/mods/admin
+**I sign in with a Team or Enterprise login, or my computer has managed settings**
+Then Claude Code's built-in guard, `cc-plugin-sec-default`, skips hooks PA3's mods need, and PA3 runs only when your
+admin installs its two mods as your organization's. Without that, PA3 does nothing and answers every message with what's
+wrong. [Team and Enterprise](Team-and-Enterprise) has the three settings your admin adds.
