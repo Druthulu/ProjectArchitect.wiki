@@ -15,7 +15,8 @@ macOS (it can also be started by hand). It runs two suites:
 
 Where to read the results:
 
-- **In the run:** its checks list every test file with its counts, the mod's included, and every failing test.
+- **In the run:** its summary page lists every test file with its counts, the mod's included, and every failing
+  test.
 - **[Allure report](https://druthulu.github.io/ProjectArchitect/):** every test by operating system, with its
   duration and its history across releases.
 - **[Coverage report](https://druthulu.github.io/ProjectArchitect/coverage/):** line coverage from the Linux run.
