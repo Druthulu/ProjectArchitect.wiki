@@ -34,8 +34,10 @@ description of the run (`shell <script>` when it gave none). A run's progress co
 script prints, never from its other output; nested work (batches of keys) shows both counts, and the time left
 follows the inner one. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
 shows the time left (from its pace, or the coder's estimate while it lasts) and the processor cores it and every
-process it starts are using. The guard stops only a run that stalls (no CPU and no output for 10 minutes), never one
-that just runs long; the row turns red
+process it starts are using. A guarded run with no new count for 5 minutes turns yellow and says
+`no progress for 12m`, so a run never goes quiet unseen. The guard stops only a run that stalls (no CPU and nothing
+new in its output for 10 minutes; the same count printed again isn't new), never one that just runs long; the row
+turns red
 (`✗ Run the region loop over md_* · stopped: …`) and one line in the conversation says so, which also reaches your
 phone. Claude, experts and coders can stop a running shell themselves; when you ask Claude to pause all work, that
 includes the shells (an agent is never stopped).
