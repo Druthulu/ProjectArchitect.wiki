@@ -28,19 +28,21 @@ organization's and runs all of their hooks:
 ```json
 {
   "extraKnownMarketplaces": {
-    "pa3": { "source": { "source": "directory", "path": "<your home>/.claude/pa3/mod" } }
+    "pa3": { "source": { "source": "directory", "path": "~/.claude/pa3/mod" } }
   },
   "enabledPlugins": { "pa@pa3": true, "pa-watch@pa3": true },
   "appendPlugins": ["pa@pa3", "pa-watch@pa3"]
 }
 ```
 
-- **`path`** is the absolute path of the `mod` folder in your PA3 install: for example `C:/Users/you/.claude/pa3/mod`
-  on Windows, `/Users/you/.claude/pa3/mod` on macOS, `/home/you/.claude/pa3/mod` on Linux and WSL. If you set
-  `CLAUDE_CONFIG_DIR`, the install is in that folder instead of `.claude`.
-- **The admin console or device management.** Settings sent from the claude.ai admin console carry one path for
-  everyone, so they work only where every computer has PA3 at the same path. Otherwise use a `managed-settings.json`
-  on each computer, through device management.
+- **One value for everyone.** Claude Code turns a leading `~/` in this path into each person's own home folder, on
+  Windows, macOS, Linux and WSL, so the same keys work for every PA3 user in your organization, sent from the claude.ai
+  admin console or placed by device management. Write `~/` with a forward slash; `$HOME` and `~\` are not expanded.
+  Tested on Claude Code 2.1.337: with `~/.claude/pa3/mod` both mods load as the organization's; with a wrong path, or
+  with no marketplace in managed settings, Claude Code does not treat them as the organization's and skips their hooks.
+- **PA3 in its default place.** `~/.claude/pa3/mod` is where the installer puts PA3. If someone installed PA3 with
+  `CLAUDE_CONFIG_DIR` set, their PA3 is in `<that folder>/pa3/mod` instead: the path is wherever PA3 itself is
+  installed, whatever profile folder Claude Code later runs with. That person needs a policy with their absolute path.
 - **The folder stays writable.** Claude Code's guide suggests a folder only an administrator can write to. PA3 updates
   itself in this folder, so the person who runs PA3 must be able to write there. That trade-off is your
   organization's call.
@@ -59,6 +61,21 @@ SHA-256 and the scan's link. A release that fails any of these checks is refused
 keys and every release's report are on the [Security](Security) page. Signing covers what PA3 downloads; it doesn't
 stop someone who can already write to your PA3 folder from changing it, which is why Claude Code's guide asks who can
 write there.
+
+## On a computer your company doesn't manage
+
+If your organization's admin console sends no managed settings (`/status` in Claude Code, `Setting sources`), you can
+put the same three keys in the local managed settings file yourself, with admin rights on your computer:
+`/Library/Application Support/ClaudeCode/managed-settings.json` on macOS, `/etc/claude-code/managed-settings.json` on
+Linux and WSL, `C:\Program Files\ClaudeCode\managed-settings.json` on Windows. Then restart Claude Code. Know what it
+means first:
+
+- It declares PA3 to be your organization's software when only you approved it. Tell your admin.
+- Claude Code reads the first managed source that has any settings, and the admin console comes first: if your
+  organization later sends any, this file is ignored and PA3 goes back to its "not set up" message.
+- The file applies to every login on that computer, not only the Team or Enterprise one.
+
+Thanks to marcoabreu for this route and for testing the setup on an Enterprise login (GitHub #28).
 
 ## Check that it worked
 
