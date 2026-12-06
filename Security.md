@@ -63,13 +63,14 @@ printf '%s\n' \
   'pa3-release namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvk09HXeggKOeXKVN0gj/I6G0K6t+RCD+yXCg9pAR/0' \
   'pa3-release-backup namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILQUZW22ekIosSu6959vYhJ4BfhK9Vah53xxML0pe292' \
   > ../pa3-signers
-git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.8   # Good "git" signature for pa3-release ...
-git cat-file tag v3.36.8                                              # the archive-sha256 and virustotal lines
-git -c core.autocrlf=false archive --format=zip -0 --prefix=ProjectArchitect-3.36.8/ v3.36.8 | sha256sum   # the same SHA-256
+git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.9   # Good "git" signature for pa3-release ...
+git cat-file tag v3.36.9                                              # the archive-sha256 and virustotal lines
+TZ=UTC0 git -c core.autocrlf=false archive --format=zip -0 --prefix=ProjectArchitect-3.36.9/ v3.36.9 | sha256sum   # the same SHA-256
 ```
 
-The archive's hash reproduces from the tag, so the VirusTotal report is of exactly the code the tag names. Releases
-3.36.2 to 3.36.7 were scanned as a compressed zip: for those, leave out `-0`.
+The archive's hash reproduces from the tag, so the VirusTotal report is of exactly the code the tag names. `TZ=UTC0`
+matters: a zip stores its file times in local time. Releases 3.36.2 to 3.36.7 were scanned as a compressed zip in
+Mountain time (leave out `-0`, use `TZ=MST7MDT`); 3.36.8 as an uncompressed zip in Mountain time.
 
 ## Releases
 
@@ -78,6 +79,7 @@ This table is rebuilt from the signed tags with each release's wiki.
 <!-- releases: written by publish.py security-page from the signed release tags -->
 | Release | Signed | Key | Archive SHA-256 | VirusTotal |
 |---|---|---|---|---|
+| v3.36.9 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `dd4dee9fbed22a19c682ab27b167a97db466c39e0c1cf1637b86d163208e0013` | [clean (0/65)](https://www.virustotal.com/gui/file/dd4dee9fbed22a19c682ab27b167a97db466c39e0c1cf1637b86d163208e0013) |
 | v3.36.8 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `f54584658ba9780291f3ada08a3ed0c1e0873a162d2f426d71a2de9f6f0a8719` | [clean (0/64)](https://www.virustotal.com/gui/file/f54584658ba9780291f3ada08a3ed0c1e0873a162d2f426d71a2de9f6f0a8719) |
 | v3.36.7 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `46e6ee36e608928a1a43b086d209b2c96ac05f7af567ee8d25266264339bf4ab` | [clean (0/64)](https://www.virustotal.com/gui/file/46e6ee36e608928a1a43b086d209b2c96ac05f7af567ee8d25266264339bf4ab) |
 | v3.36.6 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `de30041220ddc9541bfe99d55e9043a8bfc9983d1433b0222e9adb0a5aa87f2f` | [clean (0/65)](https://www.virustotal.com/gui/file/de30041220ddc9541bfe99d55e9043a8bfc9983d1433b0222e9adb0a5aa87f2f) |
