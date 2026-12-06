@@ -63,9 +63,9 @@ printf '%s\n' \
   'pa3-release namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvk09HXeggKOeXKVN0gj/I6G0K6t+RCD+yXCg9pAR/0' \
   'pa3-release-backup namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILQUZW22ekIosSu6959vYhJ4BfhK9Vah53xxML0pe292' \
   > ../pa3-signers
-git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.11  # Good "git" signature for pa3-release ...
-git cat-file tag v3.36.11                                             # the archive-sha256 and virustotal lines
-TZ=UTC0 git -c core.autocrlf=false archive --format=zip -0 --prefix=ProjectArchitect-3.36.11/ v3.36.11 | sha256sum   # the same SHA-256
+git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.12  # Good "git" signature for pa3-release ...
+git cat-file tag v3.36.12                                             # the archive-sha256 and virustotal lines
+TZ=UTC0 git -c core.autocrlf=false archive --format=zip -0 --prefix=ProjectArchitect-3.36.12/ v3.36.12 | sha256sum   # the same SHA-256
 ```
 
 The archive's hash reproduces from the tag, so the VirusTotal report is of exactly the code the tag names. `TZ=UTC0`
@@ -79,6 +79,7 @@ This table is rebuilt from the signed tags with each release's wiki.
 <!-- releases: written by publish.py security-page from the signed release tags -->
 | Release | Signed | Key | Archive SHA-256 | VirusTotal |
 |---|---|---|---|---|
+| v3.36.12 | 2026-12-06 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `d494dd9f12d3941790df8afb288b4e7a41a066cb9e802cd9c560a6152f4a9fa4` | [clean (0/65)](https://www.virustotal.com/gui/file/d494dd9f12d3941790df8afb288b4e7a41a066cb9e802cd9c560a6152f4a9fa4) |
 | v3.36.11 | 2026-12-06 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `aaf2bbc9d55834e966c42b60d332bbea75da2a53cac90fb54b834ec71f4cd524` | [clean (0/64)](https://www.virustotal.com/gui/file/aaf2bbc9d55834e966c42b60d332bbea75da2a53cac90fb54b834ec71f4cd524) |
 | v3.36.10 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `ab9e6e1dfbc21ace927dd4ee3316206c85dfe25f91a000303a69cd9b452ba479` | [clean (0/65)](https://www.virustotal.com/gui/file/ab9e6e1dfbc21ace927dd4ee3316206c85dfe25f91a000303a69cd9b452ba479) |
 | v3.36.9 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `dd4dee9fbed22a19c682ab27b167a97db466c39e0c1cf1637b86d163208e0013` | [clean (0/65)](https://www.virustotal.com/gui/file/dd4dee9fbed22a19c682ab27b167a97db466c39e0c1cf1637b86d163208e0013) |
