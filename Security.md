@@ -1,7 +1,8 @@
 # Security
 
-Every PA3 release since 3.36.2 is **signed** and **scanned** before it is published, and PA3 installs and updates only
-from releases that pass both.
+Every PA3 release since 3.36.2 is **signed** and **scanned** before it is published. Since 3.36.8, PA3's updater
+checks both for itself instead of taking the developer's word: the signature, that the scanned archive is exactly the
+code it installs, and that the public repository's own workflow found VirusTotal's report on it clean.
 
 ## Signed releases
 
@@ -23,7 +24,29 @@ below, and an install or update takes only the newest release tag whose signatur
 
 Before signing, a zip of the exact release commit is uploaded to [VirusTotal](https://www.virustotal.com). Any
 engine's malicious or suspicious verdict blocks the release. The signed tag's message carries the archive's SHA-256
-and the link to its report, so the signature covers both.
+and the link to its report, so the signature covers both. Since 3.36.8 the archive is an uncompressed zip (`git
+archive -0`), so any git rebuilds the same bytes from the tag.
+
+## What the updater checks (3.36.8)
+
+An update takes the newest release tag only when all of these hold; otherwise it stays on the release it has:
+
+1. **The signature.** The tag verifies against the two pinned keys above.
+2. **The archive.** The updater rebuilds the uncompressed zip from the tag it fetched and requires the SHA-256 in the
+   signed tag. So the VirusTotal report the tag links is a report on exactly the code being installed.
+3. **The public scan.** On every release tag, this repository's [tests workflow](https://github.com/Druthulu/ProjectArchitect/actions/workflows/tests.yml)
+   runs a job named **release scan**: it checks the signature against the pinned keys alone, rebuilds the archive to
+   the signed hash, and reads VirusTotal's report on it (the workflow's key is a repository secret). The updater asks
+   GitHub's public API whether that job passed for the tag's exact commit, and waits until it has. A job that ran and
+   failed refuses the release. The workflow's code is public in the same commit, so anyone can read what passing
+   means, and its result is the VirusTotal badge on the README and an entry in the [test report](https://druthulu.github.io/ProjectArchitect/).
+4. **Optionally, VirusTotal itself.** With your own free VirusTotal API key in the environment variable
+   `PA3_VIRUSTOTAL_API_KEY`, the updater also reads the report directly and refuses unless no engine flags it.
+   (VirusTotal answers scripts only with a key: its public page loads the report behind a CAPTCHA.)
+
+A release the developer overrides as a checked false positive passes only with the override and its reason in the
+signed tag, and the badge then says "override", not "clean". The developer's own machines, where a release is signed
+before it is pushed, skip only the wait for the public scan.
 
 Every release so far has had no detections. VirusTotal's behaviour tab still lists notes from its sandbox and Sigma
 rules: PowerShell started hidden or with the execution policy bypassed (the Windows notifications and the launcher),
@@ -40,13 +63,13 @@ printf '%s\n' \
   'pa3-release namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPvk09HXeggKOeXKVN0gj/I6G0K6t+RCD+yXCg9pAR/0' \
   'pa3-release-backup namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILQUZW22ekIosSu6959vYhJ4BfhK9Vah53xxML0pe292' \
   > ../pa3-signers
-git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.2   # Good "git" signature for pa3-release ...
-git cat-file tag v3.36.2                                              # the archive-sha256 and virustotal lines
-git archive --format=zip --prefix=ProjectArchitect-3.36.2/ v3.36.2 | sha256sum   # the same SHA-256
+git -c gpg.ssh.allowedSignersFile=../pa3-signers verify-tag v3.36.8   # Good "git" signature for pa3-release ...
+git cat-file tag v3.36.8                                              # the archive-sha256 and virustotal lines
+git -c core.autocrlf=false archive --format=zip -0 --prefix=ProjectArchitect-3.36.8/ v3.36.8 | sha256sum   # the same SHA-256
 ```
 
-The archive's hash reproduces from the tag (checked with git 2.43 on Linux and 2.54 on Windows), so the VirusTotal
-report is of exactly the code the tag names.
+The archive's hash reproduces from the tag, so the VirusTotal report is of exactly the code the tag names. Releases
+3.36.2 to 3.36.7 were scanned as a compressed zip: for those, leave out `-0`.
 
 ## Releases
 
@@ -55,6 +78,7 @@ This table is rebuilt from the signed tags with each release's wiki.
 <!-- releases: written by publish.py security-page from the signed release tags -->
 | Release | Signed | Key | Archive SHA-256 | VirusTotal |
 |---|---|---|---|---|
+| v3.36.8 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `f54584658ba9780291f3ada08a3ed0c1e0873a162d2f426d71a2de9f6f0a8719` | [clean (0/64)](https://www.virustotal.com/gui/file/f54584658ba9780291f3ada08a3ed0c1e0873a162d2f426d71a2de9f6f0a8719) |
 | v3.36.7 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `46e6ee36e608928a1a43b086d209b2c96ac05f7af567ee8d25266264339bf4ab` | [clean (0/64)](https://www.virustotal.com/gui/file/46e6ee36e608928a1a43b086d209b2c96ac05f7af567ee8d25266264339bf4ab) |
 | v3.36.6 | 2026-12-05 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `de30041220ddc9541bfe99d55e9043a8bfc9983d1433b0222e9adb0a5aa87f2f` | [clean (0/65)](https://www.virustotal.com/gui/file/de30041220ddc9541bfe99d55e9043a8bfc9983d1433b0222e9adb0a5aa87f2f) |
 | v3.36.5 | 2026-12-04 | `SHA256:yPjVJsj44hWUmyat2yz7y14BzkL3I3O2QvapnfslM1M` (pa3-release) | `bf7967530c29d514699dacfe0f96f5644511fdeea2aea252fe278431ca07ee21` | [clean (0/63)](https://www.virustotal.com/gui/file/bf7967530c29d514699dacfe0f96f5644511fdeea2aea252fe278431ca07ee21) |
