@@ -1,7 +1,8 @@
 # Tests
 
-PA3 is tested at two levels. Automated suites test the code on every release. The [bench](Bench) tests the agents'
-behaviour every week, because a code test can't tell whether a prompt still gets a model to do the right thing.
+Project Architect is tested at two levels. Automated suites test the code on every release. The [bench](Bench)
+tests the agents' behaviour every week, because a code test can't tell whether a prompt still gets a model to do the
+right thing.
 
 ## On every release
 
@@ -29,7 +30,7 @@ Where to read the results:
 |---|---:|---|
 | Usage ledger, prices and savings | ~540 | cli, savings, savings_tally, savings_v4, ledger_cli, ledger_scoped, ledger_reconcile, export, db, fit, prices, usage_api, accounts, credit, tools_credit, transcript, replay |
 | Installers, configuration and upgrades | ~500 | install_root, install_project, install_onex, install_upgrade, install_stock20, install_overlay, install_migrate, install_managed, managed, ladder, config |
-| Hooks and read guards (every Claude Code event PA3 handles) | ~340 | hooks, session_start, post_tool_use, permission_request, liveness, guard |
+| Hooks and read guards (every Claude Code event Project Architect handles) | ~340 | hooks, session_start, post_tool_use, permission_request, liveness, guard |
 | Statusline and session display | ~310 | statusline, status, card, feed |
 | Plans, records, journal and audits | ~270 | summary, phaseend_index, task_log, records, history, journal_rollup, indexes, discussion, curate, audit, genplan |
 | Tools for agents (outline, split, the stall guard, launch) | ~190 | tools, outline, split, pa_guard, launch, seed_floor |
@@ -68,10 +69,10 @@ claude plugin test mod/pa                # the mod's tests
 
 ## Agent behaviour: the bench
 
-PA3's agents are prompts, and a prompt can't be unit-tested. The [bench](Bench) is a blind benchmark harness for
-them: it runs each agent on fixed tasks in scratch clones and grades the results without a model in the loop. Hidden
-tests the agent never sees decide the coder tasks. A pinned coder carries out an expert's brief, so the hidden tests
-judge the brief. Retrievers are graded on the facts they must cite. GitHub Actions runs the light suite every Monday
-and the full suite every fourth week, and the results are published in
-[`bench/results/`](https://github.com/Druthulu/ProjectArchitect/tree/main/bench/results). The bench decides which
+Project Architect's agents are prompts, and a prompt can't be unit-tested. The [bench](Bench) is a blind benchmark
+harness for them: it runs each agent on fixed tasks in scratch clones and grades the results without a model in the
+loop. Hidden tests the agent never sees decide the coder tasks. A pinned coder carries out an expert's brief, so the
+hidden tests judge the brief. Retrievers are graded on the facts they must cite. GitHub Actions runs the light suite
+every Monday and the full suite every fourth week, and the results are published in
+[`bench/results/`](https://github.com/Druthulu/ProjectArchitect/tree/main/bench/results). Its results guide which
 model each agent runs on.

@@ -1,11 +1,11 @@
 # The statusline and the savings
 
-![The PA3 statusline during a phase](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/statusline.png)
+![The Project Architect statusline during a phase](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/statusline.png)
 
-This is the statusline of a PA3 session on a real project, bfm-decomp, during its phase 3.45 on PA3 3.33.1, with a
-task running, one of its coders waiting on a long background shell, and an external coder that has worked for the
-session. It draws within a fraction of a second and refreshes every 5 seconds, so a `/model` or `/effort` change shows
-within seconds.
+This is the statusline of a Project Architect session on a real project, bfm-decomp, during its phase 3.45 on
+version 3.33.1, with a task running, one of its coders waiting on a long background shell, and an external coder that
+has worked for the session. It draws within a fraction of a second and refreshes every 5 seconds, so a `/model` or
+`/effort` change shows within seconds.
 
 ## White and blue
 
@@ -32,7 +32,7 @@ line wider than the window ends in `…`.
 background shell the task's coder started and now waits on, with a turning spinner. Its title is the coder's own
 description of the run (`shell <script>` when it gave none). A run's progress comes from the `PROGRESS:` lines its
 script prints, never from its other output; nested work (batches of keys) shows both counts, and the time left
-follows the inner one. A long run goes under PA3's guard (`tools/pa_guard.py`): the row then also
+follows the inner one. A long run goes under Project Architect's guard (`tools/pa_guard.py`): the row then also
 shows the time left (from its pace, or the coder's estimate while it lasts) and the processor cores it and every
 process it starts are using. A guarded run with no new count for 5 minutes turns yellow and says
 `no progress for 12m`, so a run never goes quiet unseen. The guard stops only a run that stalls (no CPU and nothing
@@ -84,15 +84,15 @@ fallbacks and a low disk show there too.
 
 A `~` marks a figure converted through a fitted rate: a saved share on the Account line, or weeks of allowance. It
 turns into `≈` when the rate is less certain: the fit is only a band, or more than a tenth of the dollars behind a
-weeks figure have no rate yet. `month —` means PA3 does not know yet which day your plan renews; it asks once (the
-Claude app shows the date under Settings → Billing), and the month figures count from that day. Every figure is
-defined in
+weeks figure have no rate yet. `month —` means Project Architect does not know yet which day your plan renews; it
+asks once (the Claude app shows the date under Settings → Billing), and the month figures count from that day. Every
+figure is defined in
 [statusline-definitions.md](https://github.com/Druthulu/ProjectArchitect/blob/main/project-architect-3.0/docs/statusline-definitions.md).
 
 ## Turning lines off
 
 The Pace, Session, Project and Account lines each have a switch under `statusline.show` in
-`~/.claude/usage-ledger/config.json`, where PA3 lists all four:
+`~/.claude/usage-ledger/config.json`, where Project Architect lists all four:
 
 ```json
 "statusline": {
@@ -105,15 +105,15 @@ every open session. Everything else on the statusline always shows.
 
 ## What the savings figures mean
 
-PA3 shows two kinds of numbers: what was counted, straight from the API's usage figures, and what was modeled from
-those counts under a stated assumption.
+Project Architect shows two kinds of numbers: what was counted, straight from the API's usage figures, and what was
+modeled from those counts under a stated assumption.
 
 **What is counted.** A helper (a retriever, a coder, an expert) reads material its parent never has to see. For
 each helper run the ledger counts the tokens kept out of the parent's context: the API-measured growth of the
 helper's context, times the share of that growth that was tool results, minus the answer it returned. Scripts that
 read or edit a file on an agent's behalf add a credit of their own: the carry of the file they read or wrote, plus
-the text an `Edit` would have had to send, net of what the script printed. Reading PA3's own journal counts nothing:
-a plain session would have no journal to read.
+the text an `Edit` would have had to send, net of what the script printed. Reading Project Architect's own journal
+counts nothing: a plain session would have no journal to read.
 
 **The saving you see: the carry model.** A token that entered the parent's context would have been re-read with
 every later request of the session. The carry model prices that: each kept-out token is re-read at the cache-read
@@ -140,6 +140,6 @@ replay to $771.
 records. On a subscription they are a yardstick, not a bill, so the statusline converts them into a share of your
 five-hour and seven-day allowance through a rate fitted to your own account's usage, each week at its own rate.
 
-**What no figure counts.** PA3's install turns off Claude Code's Task tools and its session recap. Both save tokens,
-but the ledger has nothing to count them from, so no figure includes them:
+**What no figure counts.** Project Architect's install turns off Claude Code's Task tools and its session recap. Both
+save tokens, but the ledger has nothing to count them from, so no figure includes them:
 [savings the ledger can't see](Uncounted-savings).

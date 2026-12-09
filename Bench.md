@@ -6,7 +6,8 @@ repository; a pinned fixture coder carries out an expert's brief and the hidden 
 right; retrievers are checked against the code references and facts they must cite; the partner arm grades Claude's
 first decision on a developer's message. The bench has four arms: coder, expert, retriever and partner. Suites:
 `light` (the default), `full`, `canary`, or one agent. The web retriever has its own web tier (questions with stable
-answers, graded on the answer and its source), and a run can switch PA3's read guards on or off to measure them.
+answers, graded on the answer and its source), and a run can switch Project Architect's read guards on or off to
+measure them.
 Planners are benched blind, outside the suites. Every result records the agent's model, effort and body hash, the
 fixture hash, the harness version and your plan's preset.
 
@@ -25,7 +26,7 @@ wrote yourself, and runs only when you say so, within a budget of your five-hour
 
 ## Benchmarking a new model
 
-When a new model comes out, PA3 decides whether to use it with the same bench, in five steps:
+When a new model comes out, Project Architect decides whether to use it with the same bench, in five steps:
 
 1. Price it. Its list price per million tokens goes into the price table, beside the models the agents already run,
    along with how your plan's usage limits count it.
@@ -116,11 +117,15 @@ Sonnet 5.5 answered every question for about the same money, in fewer turns and 
 retriever-code moved to Sonnet 5.5 at medium effort (results in `.run/rcode-ab-results`, not committed). This was a
 family change the developer decided on its own, outside the per-model rule.
 
+**History.** The router in the next table no longer exists. It was the separate Sonnet router session (the
+pa-session) of Project Architect's first 3.x design, and version 3.24 replaced it with code in the mod. The table stays
+as the record of that move. The document and web retrievers have since moved again, to Haiku 5.5 on 2026-10-13.
+
 The three agents that ran on Sonnet 5 moved to Sonnet 5.5 the same day: the router (the pa-session), the document
 retriever and the web retriever. Each was benched on its full suite (two attempts per task) against itself on Sonnet 5,
 at medium effort, the arms differing only in the model line. Per-token prices of the two models are the same.
 
-| Router (pa-session) | Attempts | Tasks | Cost | Turns |
+| Router (pa-session, removed in 3.24) | Attempts | Tasks | Cost | Turns |
 |---|---|---|---|---|
 | Sonnet 5 | 28/30 | 13/15 | $0.88 | 1.8 |
 | Sonnet 5.5 | 29/30 | 14/15 | $0.77 | 1.8 |
@@ -197,10 +202,10 @@ high buys nothing.
 
 ### The planner, blind
 
-Three phases of one of the developer's PA3 projects, easy, middle and hard by their known outcomes, were each planned
-once per arm from the commit before the real plan. An Opus 5.5 grader scored the drafts by letter against a rubric
-written before any draft existed; two grading passes differed by 0.56 points per draft on average, and the table gives
-their mean.
+Three phases of one of the developer's projects on Project Architect, easy, middle and hard by their known outcomes,
+were each planned once per arm from the commit before the real plan. An Opus 5.5 grader scored the drafts by letter
+against a rubric written before any draft existed; two grading passes differed by 0.56 points per draft on average,
+and the table gives their mean.
 
 | Phase | Opus 5.5 max | Opus 5.5 high | Haiku 5.5 max |
 |---|---|---|---|
@@ -211,8 +216,9 @@ their mean.
 | Cost of the three plans | $26.47 | $9.01 | $5.49 |
 | Time | 57 min | 11 min | 47 min |
 
-Max beat high only on the middle phase, at three times the cost. The Max 20x planner stays Opus 5.5 at max, and a
-generation plan lowers the planner's effort for a phase that needs less (`planner-effort:`).
+Max beat high only on the middle phase, at three times the cost. After this bench the Max 20x (now Ultra) planner
+stayed Opus 5.5 at max. Since 2026-11-28 the planner runs Opus 5.5 at xhigh on Ultra and Max and at high on Pro;
+xhigh was not benched. A generation plan lowers the planner's effort for a phase that needs less (`planner-effort:`).
 
 ### Claude, the partner
 
@@ -230,14 +236,24 @@ instructions say max. One clause ("think hard", or a hard question, means max) t
 
 ### Guards on and off
 
-With PA3's read guards on and off over the full coder suite, every attempt passed both ways, at $3.86 against $3.82.
-The fixture repositories are small, so the guards rarely fire; their value needs tasks over large files.
+With Project Architect's read guards on and off over the full coder suite, every attempt passed both ways, at $3.86
+against $3.82. The fixture repositories are small, so the guards rarely fire; their value needs tasks over large
+files.
 
 ### What changed
 
+On 2026-10-13:
+
 - The three retrievers moved to Haiku 5.5 at medium, on every plan.
 - Pro's row: the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium, the
-  planner Opus 5.5 at medium, and Claude starts on Sonnet 5.5 at medium. Max 20x and Max 5x keep their rows.
+  planner Opus 5.5 at medium, and Claude starts on Sonnet 5.5 at medium. Ultra and Max (then Max 20x and Max 5x) kept
+  their rows.
 - Claude's thinker line: "think hard", or a hard question, means max.
-- Coders, experts, planners and Claude stay on Opus 5.5 (and the hard expert on Fable 5.1 on Max 20x). There's no
+- Coders, experts, planners and Claude stayed on Opus 5.5 (and the hard expert on Fable 5.1 on Ultra). There's no
   advisor.
+
+Since then, without a new bench:
+
+- On 2026-11-12 Fable 5.2 replaced Fable 5.1. It runs the deep-thinker at xhigh on Ultra and Max, and on Ultra the
+  hard expert (a task marked `effort: high`) and the auditor at medium.
+- On 2026-11-28 the planner moved to Opus 5.5 at xhigh on Ultra and Max, and to high on Pro.

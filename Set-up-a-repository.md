@@ -1,18 +1,18 @@
 # Set up a repository
 
-After the [machine install](Install), each repository you want PA3 in is set up once. The setup copies PA3's project
-files into the repository and records them in one commit; it never pushes. There are three ways to run it, and all
-three do the same install.
+After the [machine install](Install), each repository you want Project Architect in is set up once. The setup copies
+its project files into the repository and records them in one commit; it never pushes. There are three ways to run
+it, and all three do the same install.
 
 ![Setting up a repository from inside Claude Code](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-setup.gif)
 
-*Setting up a repository from inside Claude Code: the line PA3 shows at startup, the install and its commit, and the
-reminder to restart.*
+*Setting up a repository from inside Claude Code: the line Project Architect shows at startup, the install and its
+commit, and the reminder to restart.*
 
 ## Inside Claude Code (the easiest)
 
-1. Open Claude Code in the repository (`claude` in its folder). Until the repository is set up, PA3 shows this at every
-   start, with your paths filled in:
+1. Open Claude Code in the repository (`claude` in its folder). Until the repository is set up, Project Architect
+   shows this at every start, with your paths filled in:
 
    ```text
    PA3: this repository is not set up for Project Architect yet. To set it up, type:
@@ -26,8 +26,8 @@ reminder to restart.*
 3. When it has finished, restart Claude Code: `/exit`, then `claude`. The mod becomes active in a repository only
    when a session starts there.
 
-This way asks nothing: it takes every default. The second line tells PA3 to leave the repository alone, and it never
-offers again there. To turn the offer off on this machine altogether, set `"setup_offer": "off"` in
+This way asks nothing: it takes every default. The second line tells Project Architect to leave the repository
+alone, and it never offers again there. To turn the offer off on this machine altogether, set `"setup_offer": "off"` in
 `~/.claude/usage-ledger/config.json`.
 
 ## By double-click (Windows)
@@ -41,8 +41,8 @@ Run `python project-architect-3.0/pa_install.py --project path/to/your/repo` fro
 folder it asks which one, the current folder by default.
 
 These two ways ask a few questions first: one line describing the project, a short interview for the project's card
-(your name, experience, domain, how much autonomy you want, how PA3 should notify you and your plan), and a
-confirmation. From the `!` line the card takes the defaults instead: your git `user.name`, the folder
+(your name, experience, domain, how much autonomy you want, how Project Architect should notify you and your plan),
+and a confirmation. From the `!` line the card takes the defaults instead: your git `user.name`, the folder
 name as the domain, `advanced`, full autonomy inside an approved plan, and toasts. Edit the `## Developer` section of
 `HOW_WE_WORK.md` to change them.
 
@@ -50,30 +50,30 @@ name as the domain, `advanced`, full autonomy inside an approved plan, and toast
 
 It prints an inventory of the repository first, then:
 
-- PA3's agents, the `project-architect` skill and the `/bench` command into `.claude/`, its tools into `tools/`, and
-  the templates and 31 seed rules;
+- Project Architect's agents, the `project-architect` skill and the `/bench` command into `.claude/`, its tools into
+  `tools/`, and the templates and 31 seed rules;
 - a short `CLAUDE.md` (an existing one moves to `docs/retired/`), `HOW_WE_WORK.md` (the project's card of standing
   facts), `docs/PRE_PA3_INDEX.md` (the [index of the project's older documents](Project-past#the-docs-index)), the
-  `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (PA3's switches for the
+  `phase-ends/` folders for plans, task summaries and logs, `.claude/pa.json` (Project Architect's switches for the
   repository, such as `mod: on`, which makes the mod active here, the
   [`drive`](How-it-works#autopilot-or-coop) and the [toast level](Notifications#how-many-toasts))
   and a `.gitignore` block for its scratch folder, `.run/` (each phase's temp work goes in `.run/<phase>/`, which
   the phase's close deletes);
 - `.claude/settings.json`: Claude's starting model and effort (Opus 5.5 at medium, Sonnet 5.5 at medium on Pro, only where the project has none;
-  `/model` and `/effort` still change them), permissions for PA3's tools, and auto-compact,
+  `/model` and `/effort` still change them), permissions for Project Architect's tools, and auto-compact,
   [recaps and the Task tools](Uncounted-savings) turned off;
 - a link from Claude Code's memory folder for the project into the repository, so the project's memory lives with its
   code.
 
 All of it goes into one commit, `chore: install Project Architect 3.0`. Running the setup again later is harmless: it
-updates PA3's own files and keeps your edits ([Updating](Install#updating)).
+updates Project Architect's own files and keeps your edits ([Updating](Install#updating)).
 
-## A PA3 3.15.x project
+## A Project Architect 3.15.x project
 
-PA3 3.15.x, which ran a separate router session, is no longer supported. The same command upgrades it to PA 3.2: it
-turns the mod on, removes the old loop's agents and commands (an edited copy is saved under `.claude/pa3-upgrade/`
-as `.yours`), replaces the model pins PA3 used to ship, and refreshes the lines of `CLAUDE.md` and the seed rules you
-never edited. Restart Claude Code afterwards.
+Project Architect 3.15.x, which ran a separate router session, is no longer supported. The same command upgrades it
+to the current version: it turns the mod on, removes the old loop's agents and commands (an edited copy is saved under
+`.claude/pa3-upgrade/` as `.yours`), replaces the model pins older versions shipped, and refreshes the lines of
+`CLAUDE.md` and the seed rules you never edited. Restart Claude Code afterwards.
 
 ## A 2.0 project
 
@@ -84,4 +84,5 @@ The same command migrates a Project Architect 2.0 repository. Run it with `--dry
 
 Open a bare `claude` in the repository and talk with Claude. It works out with you where the project stands and
 takes it from there, and work starts with the generation plan ([A day in the life](A-day-in-the-life)). A project with
-a past keeps it, indexed for a fresh Claude to look up ([How PA3 knows a project's past](Project-past)).
+a past keeps it, indexed for a fresh Claude to look up
+([How Project Architect knows a project's past](Project-past)).

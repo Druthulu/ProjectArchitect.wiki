@@ -3,7 +3,7 @@
 Claude Code keeps each agent's context in a prompt cache, so its next request reads that context cheaply instead
 of paying to write it again. The cache lasts **5 minutes** after the agent's last request for a coder, and
 **1 hour** for an expert and for Claude. An agent that waits longer than that pays to write its whole context again
-on its next request, or PA3 starts a fresh agent in its place.
+on its next request, or Project Architect starts a fresh agent in its place.
 
 Warming is the mod sending a waiting agent a one-character message, a dot, shortly before its cache would expire.
 The agent answers by ending its turn with a dot. That one small request reads the cache and keeps it alive for
@@ -19,8 +19,8 @@ A ping is worth sending while the wait is more likely to end soon than the ping 
   with the task's progress notes (a median $0.37 to get back to work). Claude is replaced by a fresh Claude seeded
   from the journal and Claude's records (about $0.46).
 
-PA3 set each limit from its own history: how long agents' waits actually lasted, and how likely a wait that had
-already run long was to end in the next half hour or hour.
+Project Architect set each limit from its own history: how long agents' waits actually lasted, and how likely a wait
+that had already run long was to end in the next half hour or hour.
 
 ## The limits
 
@@ -33,8 +33,8 @@ already run long was to end in the next half hour or hour.
 | Claude, 125k to 175k | 1 hour | once, at 55 min | **about 2 hours** | the same |
 | Claude, 175k and up | 1 hour | none | its free hour | the same |
 
-**Coders.** Of the 40 background-shell waits in PA3's history, 82% ended within an hour, and all but one overnight
-job within about 2 hours 10 minutes. Half an hour of pings costs about a third of a cold rewrite, whatever the
+**Coders.** Of the 40 background-shell waits in Project Architect's history, 82% ended within an hour, and all but one
+overnight job within about 2 hours 10 minutes. Half an hour of pings costs about a third of a cold rewrite, whatever the
 coder's size, because both grow with its context. So warming pays until about 2.5 hours.
 
 **Experts.** Of the 44 expert waits that outlasted the 1-hour cache, every one ended, the longest after 9.2 hours.
@@ -48,8 +48,15 @@ After a long pause, a big Claude costs more to keep than to replace.
 ## What it saves
 
 - On the six coder waits after 3.28.7 in two live projects, warming would have cost $0.34 against $1.66 going cold.
-- On the 44 expert waits in PA3's history, the 12-hour limit costs $1.64, against $3.69 with the earlier size rule
-  and $31.42 with no warming.
+- On the 44 expert waits in Project Architect's history, the 12-hour limit costs $1.64, against $3.69 with the earlier
+  size rule and $31.42 with no warming.
+
+Warming does not always pay. A gateway vendor's study of 30 days of the traffic through its gateway
+([Requesty](https://requesty.ai/blog/claude-5-minute-prompt-cache), 2026-12-01) found that adaptive keep-alive pings
+cut net cost by 8% to 9%, but cost more than they saved in 43% to 52% of long sessions. A ping pays only when the
+wait ends soon enough, and that is what the limits above are for: each role gets a fixed budget of pings, set from
+Project Architect's own history (a coder 33 pings over about 2.5 hours, an expert 12, Claude fewer as its context
+grows, and none from 175k), and past it the agent goes cold.
 
 ## How it works
 

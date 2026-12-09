@@ -1,13 +1,17 @@
 # Security
 
-Every PA3 release since 3.36.2 is **signed** and **scanned** before it is published. Since 3.36.8, PA3's updater
-checks both for itself instead of taking the developer's word: the signature, that the scanned archive is exactly the
-code it installs, and that the public repository's own workflow found VirusTotal's report on it clean.
+Every Project Architect release since 3.36.0 is a **signed** git tag that names a **VirusTotal** scan of its archive;
+3.36.2 was the first one published. Since 3.36.9 the updater checks for itself that the signature is good and that the
+scanned archive is exactly the code it installs, and it waits for a public scan of that archive to pass. By default
+that public scan runs in the developer's own repository, so it still rests on his word. With your own VirusTotal key
+the updater also reads VirusTotal's report itself, and we recommend it ([below](#what-the-updater-checks-since-3369)).
+A clean scan is not proof that the code is safe ([what a clean scan means](#what-a-clean-scan-means)).
 
 ## Signed releases
 
-A release is a git tag (`v3.36.2` and on) signed with the developer's SSH key. PA3's own code pins the two public keys
-below, and an install or update takes only the newest release tag whose signature verifies against them:
+A release is a git tag (`v3.36.2` and on) signed with the developer's SSH key. Project Architect's own code pins the
+two public keys below, and an install or update takes only the newest release tag whose signature verifies against
+them:
 
 - It never falls back to an older tag. If the newest one fails, the update is refused loudly, with the reinstall step.
 - It never takes the tip of `main`. The public `main` also carries the weekly bench's result commits, which are not
@@ -23,13 +27,15 @@ below, and an install or update takes only the newest release tag whose signatur
 ## Scanned releases
 
 Before signing, a zip of the exact release commit is uploaded to [VirusTotal](https://www.virustotal.com). Any
-engine's malicious or suspicious verdict blocks the release. The signed tag's message carries the archive's SHA-256
-and the link to its report, so the signature covers both. Since 3.36.8 the archive is an uncompressed zip (`git
-archive -0`), so any git rebuilds the same bytes from the tag.
+engine's malicious or suspicious verdict blocks the release, unless the developer overrides it ([below](#the-override)).
+The signed tag's message carries the archive's SHA-256 and the link to its report, so the signature covers both. Since
+3.36.8 the archive is an uncompressed zip (`git archive -0`), so any git rebuilds the same bytes from the tag.
 
-## What the updater checks (3.36.8)
+## What the updater checks (since 3.36.9)
 
-An update takes the newest release tag only when all of these hold; otherwise it stays on the release it has:
+3.36.8 brought these checks, but it built the archive in the computer's own time zone, so every update was refused
+outside the developer's time zone; 3.36.9 builds it in UTC, and the checks have worked since. An update takes the
+newest release tag only when all of these hold; otherwise it stays on the release it has:
 
 1. **The signature.** The tag verifies against the two pinned keys above.
 2. **The archive.** The updater rebuilds the uncompressed zip from the tag it fetched and requires the SHA-256 in the
@@ -40,13 +46,32 @@ An update takes the newest release tag only when all of these hold; otherwise it
    GitHub's public API whether that job passed for the tag's exact commit, and waits until it has. A job that ran and
    failed refuses the release. The workflow's code is public in the same commit, so anyone can read what passing
    means, and its result is the VirusTotal badge on the README and an entry in the [test report](https://druthulu.github.io/ProjectArchitect/).
-4. **Optionally, VirusTotal itself.** With your own free VirusTotal API key in the environment variable
-   `PA3_VIRUSTOTAL_API_KEY`, the updater also reads the report directly and refuses unless no engine flags it.
-   (VirusTotal answers scripts only with a key: its public page loads the report behind a CAPTCHA.)
+   This job runs in the developer's own repository, from the release's own commit, with his VirusTotal key. So this
+   check still rests on his word: it guards against a mistake in a release, not against the developer, or against
+   someone holding his signing key and his GitHub account.
+4. **VirusTotal itself, with your own key (recommended).** With your own free VirusTotal API key in the environment
+   variable `PA3_VIRUSTOTAL_API_KEY`, the updater also reads VirusTotal's report on the archive itself, once the public
+   scan has passed, and refuses the release if any engine flags it. This check does not go through the developer's
+   repository or his key, so, apart from a signed [override](#the-override), it is the one check that does not rest
+   on his word. It reads the report VirusTotal already holds and does not ask for a new scan. (VirusTotal answers
+   scripts only with a key: its public page loads the report behind a CAPTCHA.)
 
-A release the developer overrides as a checked false positive passes only with the override and its reason in the
-signed tag, and the badge then says "override", not "clean". The developer's own machines, where a release is signed
-before it is pushed, skip only the wait for the public scan.
+The developer's own machines, where a release is signed before it is pushed, skip the two scan checks; the signature
+and the archive are checked there too.
+
+### The override
+
+When an engine flags a release and the developer has checked the flag and found it false, he can still publish it by
+signing `override: <reason>` into the tag's VirusTotal line in place of `clean`. Such a release passes every check
+above, **your own-key check included**: the updater sees the flagged report, and the signed override lets it through.
+The reason is in the signed tag for anyone to read (`git cat-file tag <tag>`), and the README's badge then says
+"override", not "clean". No release so far has carried an override.
+
+### What a clean scan means
+
+A clean scan means that no antivirus engine on VirusTotal flagged the archive's bytes. It is not proof that the code is
+safe: the engines look for known malware, and they catch little in source code. What the code does is answered by the
+code itself, which is public, and the signed hash ties what you install to exactly that code.
 
 Every release so far has had no detections. VirusTotal's behaviour tab still lists notes from its sandbox and Sigma
 rules: PowerShell started hidden or with the execution policy bypassed (the Windows notifications and the launcher),

@@ -1,18 +1,18 @@
 # External coders
 
-PA3 can run a task's coding on a cheaper model outside your Claude plan, through OpenRouter. DeepSeek V4.1 Flash is the
-model PA3 tested end to end and recommends; GLM-5.3 Flash and Qwen3.8 Flash were tried as well
-([below](#other-models-we-tried)). Local models come next. Only the coder moves. Claude, the experts, the retrievers
-and the planner stay on your plan.
+Project Architect can run a task's coding on a cheaper model outside your Claude plan, through OpenRouter. DeepSeek
+V4.1 Flash is the model it tested end to end and recommends; GLM-5.3 Flash and Qwen3.8 Flash were tried and not
+adopted ([below](#other-models-we-tried)). Local models come next. Only the coder moves. Claude, the experts, the
+retrievers and the planner stay on your plan.
 
 ## What an external coder is
 
-It is PA3's own coder, `pa-coder`, in its own headless Claude Code process on your OpenRouter key. The task's expert
-starts it with `tools/pa_ext.py run` and reads its report like any coder's.
+It is Project Architect's own coder, `pa-coder`, in its own headless Claude Code process on your OpenRouter key. The
+task's expert starts it with `tools/pa_ext.py run` and reads its report like any coder's.
 
 What stays the same:
 - the coder's instructions, the house rules, your CLAUDE.md and project memory index, your project's allow and deny
-  rules and PA3's guards;
+  rules and Project Architect's guards;
 - its journal entries (its start, its approach note, every step of its reasoning, its report), and its card in your
   session ("External coder · T4.c1 · DeepSeek V4.1 Flash 1017");
 - at the same context size as an in-house coder (350k tokens), it is told to save its progress and hand off, and the
@@ -20,37 +20,38 @@ What stays the same:
 - a run that fails goes to an in-house coder, and a run cut off by a restart continues where it stopped.
 
 What differs:
-- Its lookups go to PA3's Haiku retriever, on your plan, through `pa_ext.py ask`.
+- Its lookups go to Project Architect's Haiku retriever, on your plan, through `pa_ext.py ask`.
 - A correction reaches it at its next tool call.
 - It is trusted less than an in-house coder. It reads only your project and the system's folders, writes only inside
   the project, and has no web: when it needs something from the web, it says so in its report and the expert looks it
   up with its web retriever, as for an in-house coder.
-- Auto mode can't run on another provider's model, so a command no allow rule covers goes to PA3's judge instead
-  (below).
+- Auto mode can't run on another provider's model, so a command no allow rule covers goes to Project Architect's
+  judge instead (below).
 - What it spends is cash on your key, never plan usage. A session that used external coders shows the statusline line
   `External · tokens · $ spent · $ left`.
 
 ## What keeps it safe
 
-An external coder runs a model PA3 doesn't control, so it gets less than an in-house coder:
+An external coder runs a model Project Architect doesn't control, so it gets less than an in-house coder:
 - **Your project only.** It reads your project and the system's own folders (compilers, tools) and writes only inside
   the project. Your home folder, your OpenRouter key and your Claude login are out of its reach, and the key never
   appears in its shell. A folder outside the project that its tools need (a decompilation project's Ghidra install,
   for example) is declared once, on your word (`pa_ext.py set --dir`).
 - **No network.** It has no web tools, and a command that would reach the network is refused. When it needs something
   from the web, it says so in its report and the expert looks it up.
-- **Your rules first.** Your project's deny rules and PA3's guards apply before anything else; the judge cannot
-  override them.
+- **Your rules first.** Your project's deny rules and Project Architect's guards apply before anything else; the
+  judge cannot override them.
 - **The judge's memory is yours to see.** `pa_ext.py runs` shows each run's refusals (those of the fixed rules with
-  their reasons) and lists every rule the judge learned and the command that taught it; `pa_ext.py set --forget <rule>` drops one, and the auditor reviews them at each phase end.
-- On Linux and WSL its commands also run in Claude Code's sandbox. Native Windows has no sandbox, so PA3's fixed
-  rules and the judge are the guard there.
+  their reasons) and lists every rule the judge learned and the command that taught it;
+  `pa_ext.py set --forget <rule>` drops one, and the auditor reviews them at each phase end.
+- On Linux and WSL its commands also run in Claude Code's sandbox. Native Windows has no sandbox, so Project Architect's
+  fixed rules and the judge are the guard there.
 
 ## How well they code
 
-PA3 ran the external models through every coder suite of [the bench](Bench), beside the in-house coders. A pass is
-an attempt the hidden tests accept; max and hard ran each task twice. External $ is cash at the host's listed price.
-In-house $ is API list price, which your plan does not charge you.
+Project Architect ran the external models through every coder suite of [the bench](Bench), beside the in-house
+coders. A pass is an attempt the hidden tests accept; max and hard ran each task twice. External $ is cash at the
+host's listed price. In-house $ is API list price, which your plan does not charge you.
 
 | Suite | Opus 5.5, medium | Sonnet 5.5, high | DeepSeek V4.1 Flash, max |
 |---|---|---|---|
@@ -68,18 +69,18 @@ In-house $ is API list price, which your plan does not charge you.
 - External coders run at high effort unless a project sets another. On the light and full suites, DeepSeek at high
   passed everything it passed at max, for about 20% less. On the hardest tasks max solved one more in ten, for about
   45% more. For hard work, set max (`pa_ext.py set --effort max`). Effort barely changes how many turns DeepSeek
-  takes. GLM needs max: at high it failed easy tasks that max passed.
+  takes.
 
-PA3 adds three working habits to an external coder's instructions, each kept because a side-by-side test with and
-without them showed it working: no `cd <dir> &&` or `git -C` in commands (blocked commands of that kind fell from 36
-to 1), edits only to the files the brief names, and the test run again after the last change. Three more habits were
-tried and dropped because they changed nothing, or only made runs longer.
+Project Architect adds three working habits to an external coder's instructions, each kept because a side-by-side
+test with and without them showed it working: no `cd <dir> &&` or `git -C` in commands (blocked commands of that kind
+fell from 36 to 1), edits only to the files the brief names, and the test run again after the last change. Three more
+habits were tried and dropped because they changed nothing, or only made runs longer.
 
 ## Learning from each run
 
-Every model and every codebase has its own friction, and PA3 heals it as it goes, without waiting for you:
-- **The judge.** A command no allow rule covers goes to PA3's judge, Opus 5.5 on your plan. It refuses anything that
-  reaches the network or a path outside the project, and otherwise decides as auto mode would, under PA3's short
+Every model and every codebase has its own friction, and Project Architect heals it as it goes, without waiting for you:
+- **The judge.** A command no allow rule covers goes to the judge, Opus 5.5 on your plan. It refuses anything that
+  reaches the network or a path outside the project, and otherwise decides as auto mode would, under a short
   policy for external coders (about a cent a call). When it allows a command, it remembers a narrow rule for the
   project (such as the disassembler a decompilation project's coders need), so that kind of command is never judged
   again. You are never asked.
@@ -87,7 +88,7 @@ Every model and every codebase has its own friction, and PA3 heals it as it goes
   refused, no failures, a proper report, nothing the expert had to note. Then it gets as many coders at once as the
   project allows, so a lesson reaches every later coder instead of several coders hitting the same wall together.
   What the judge allows doesn't count against a run (a rule it learns reaches the coders already running at once),
-  and neither does a sandbox collision between coders running side by side, a whole read of a big file that PA3's
+  and neither does a sandbox collision between coders running side by side, a whole read of a big file that the
   read guard turned into the file's outline (the coder reads the part it needs next), or a call the judge couldn't
   answer because your plan hit its usage limit. A project that runs one coder at a time anyway sees no difference.
 - **The check-in after each coder.** When an external coder finishes, its report carries a short health section: what
@@ -100,10 +101,10 @@ Every model and every codebase has its own friction, and PA3 heals it as it goes
 What only you can decide comes to you through Claude: a folder outside the project the coders' tools must read (a
 decompilation project's Ghidra install, for example), or how many coders run at once.
 
-At the end of each phase in which external coders ran, PA3's auditor looks across all of their runs: whether each note
-and learned rule stopped the problem it targeted, what still hurts, which to drop, and whether the project should use
-its external coders differently (another default model, more effort for some work, more running at once). Its proposals
-reach you through Claude.
+At the end of each phase in which external coders ran, Project Architect's auditor looks across all of their runs:
+whether each note and learned rule stopped the problem it targeted, what still hurts, which to drop, and whether the
+project should use its external coders differently (another default model, more effort for some work, more running at
+once). Its proposals reach you through Claude.
 
 ## Other models we tried
 
@@ -136,10 +137,10 @@ reach you through Claude.
   hour and cost about 30 cents.
 - Every turn sends the whole conversation again. Long runs therefore dominate the bill, and most of the tokens are
   cache reads. Compare hosts by their **cache-read price**, not only their input price.
-- A host whose caching does not work costs ten times as much. In PA3's tests, Qwen3.8 Flash on its only host had 87%
-  of its input uncached and cost $16 for 110 million tokens. DeepSeek cost $20 for 2.5 billion.
-- Your key's usage on openrouter.ai is the bill. PA3's own figure is an estimate from its price table: a host can list
-  one model at several prices, and OpenRouter spreads requests among them.
+- A host whose caching does not work costs ten times as much. In Project Architect's tests, Qwen3.8 Flash on its only
+  host had 87% of its input uncached and cost $16 for 110 million tokens. DeepSeek cost $20 for 2.5 billion.
+- Your key's usage on openrouter.ai is the bill. Project Architect's own figure is an estimate from its price table: a
+  host can list one model at several prices, and OpenRouter spreads requests among them.
 
 ## Setting up
 
