@@ -68,7 +68,9 @@ grows, and none from 175k), and past it the agent goes cold.
 - A real turn (a report, your message, a shell ending) starts the count over. Claude's filing turn (writing down
   what a conversation settled, after 15 quiet minutes) refreshes the cache like a ping and does not start the
   count over.
-- Nothing is sent to an expert or a Claude whose cache has expired: a fresh one takes the message instead.
+- Nothing Project Architect sends goes to an expert or a Claude whose cache has expired: a fresh one takes the
+  message instead (since 3.36.13 this includes an expert you stopped before its first turn ended). One delivery is
+  Claude Code's own: a helper's report reaches the agent that started it, warm or not.
 - Each ping is recorded in the usage ledger as a `warm_ping` event, with what it cost and the rewrite it avoided.
 
 ## How it was checked
