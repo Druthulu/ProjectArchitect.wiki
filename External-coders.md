@@ -33,10 +33,13 @@ What differs:
 ## What keeps it safe
 
 An external coder runs a model Project Architect doesn't control, so it gets less than an in-house coder:
-- **Your project only.** It reads your project and the system's own folders (compilers, tools) and writes only inside
-  the project. Your home folder, your OpenRouter key and your Claude login are out of its reach, and the key never
-  appears in its shell. A folder outside the project that its tools need (a decompilation project's Ghidra install,
-  for example) is declared once, on your word (`pa_ext.py set --dir`).
+- **Your project only.** Its file tools read your project and the system's own folders (compilers, tools) and write
+  only inside the project, and a command your project's rules don't already allow goes to the judge. A folder outside
+  the project that its tools need (a decompilation project's Ghidra install, for example) is declared once, on your
+  word (`pa_ext.py set --dir`).
+- **Your key.** It sits in its own file in your home folder, and Claude Code reads it through a fixed command (its
+  `apiKeyHelper` setting), so it never passes through the coder's environment or the model. That is the protection
+  Claude Code gives its own sign-in file. Give the key a credit limit: that caps the rest.
 - **No network.** It has no web tools, and a command that would reach the network is refused. When it needs something
   from the web, it says so in its report and the expert looks it up.
 - **Your rules first.** Your project's deny rules and Project Architect's guards apply before anything else; the
@@ -152,8 +155,8 @@ once). Its proposals reach you through Claude.
    that code worse.
 4. One guardrail covers a whole key. When two models are best on different hosts, give each model its own key, and
    so its own config.
-5. A project in WSL needs the setup run in WSL as well. The key stays in `~/.claude/pa3-ext/<config>/` on that
-   machine, and Claude Code reads it from there, so it never appears in the coder's commands.
+5. A project in WSL needs the setup run in WSL as well. The key stays in `~/.claude/pa3-ext/<config>/key` on that
+   machine.
 
 Then Claude asks how and when you want external coders in each project and writes it down: the default coder, how
 many run at once, and who takes over a failed run. A plan can name the coder per task (`coder:`); you can change it
