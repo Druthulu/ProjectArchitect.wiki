@@ -148,7 +148,8 @@ once). Its proposals reach you through Claude.
 1. Create a key on openrouter.ai and give it a **credit limit**. Never paste the key into the chat.
 2. Run the setup in a normal terminal: `setup-external.cmd` on Windows, `sh setup-external.sh` on Linux and WSL (both
    in `~/.claude/pa3-src/project-architect-3.0/`). It asks for the key with hidden typing, tests each model, and saves
-   nothing if a test fails.
+   nothing if a test fails. To change a key or an address later, run it again and choose the config; a new address
+   always asks for its key.
 3. The setup lists each model's hosts, best first: fp8 before fp4, then by a typical coder run's cost. Add a
    **guardrail** to the key that allows the host it recommends. Claude Code cannot choose a host, so without a
    guardrail OpenRouter spreads requests over 20 or more of them. Some charge twice as much, and some serve fp4 copies
