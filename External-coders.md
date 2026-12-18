@@ -44,8 +44,6 @@ An external coder runs a model Project Architect doesn't control, so it gets les
 - **The judge's memory is yours to see.** `pa_ext.py runs` shows each run's refusals (those of the fixed rules with
   their reasons) and lists every rule the judge learned and the command that taught it;
   `pa_ext.py set --forget <rule>` drops one, and the auditor reviews them at each phase end.
-- On Linux and WSL its commands also run in Claude Code's sandbox. Native Windows has no sandbox, so Project Architect's
-  fixed rules and the judge are the guard there.
 
 ## How well they code
 
@@ -88,11 +86,11 @@ Every model and every codebase has its own friction, and Project Architect heals
   refused, no failures, a proper report, nothing the expert had to note. Then it gets as many coders at once as the
   project allows, so a lesson reaches every later coder instead of several coders hitting the same wall together.
   What the judge allows doesn't count against a run (a rule it learns reaches the coders already running at once),
-  and neither does a sandbox collision between coders running side by side, a whole read of a big file that the
-  read guard turned into the file's outline (the coder reads the part it needs next), or a call the judge couldn't
-  answer because your plan hit its usage limit. A project that runs one coder at a time anyway sees no difference.
+  and neither does a whole read of a big file that the read guard turned into the file's outline (the coder reads
+  the part it needs next), or a call the judge couldn't answer because your plan hit its usage limit. A project that
+  runs one coder at a time anyway sees no difference.
 - **The check-in after each coder.** When an external coder finishes, its report carries a short health section: what
-  it was refused, what the judge allowed and learned, sandbox and read-guard failures, retries. The task's expert reads
+  it was refused, what the judge allowed and learned, read-guard failures, retries. The task's expert reads
   it at once, sets the coders still running straight, adjusts its next brief, and writes down what later coders need:
   a note for every external coder in that project, or for every coder on that model in all your projects (such as
   "use each item's full budget" for a model that gives up early). Claude tells you each note in one line, with the
@@ -154,14 +152,22 @@ once). Its proposals reach you through Claude.
    that code worse.
 4. One guardrail covers a whole key. When two models are best on different hosts, give each model its own key, and
    so its own config.
-5. On Linux and WSL, install bubblewrap and socat (`sudo apt-get install -y bubblewrap socat`). The coder's commands
-   run in Claude Code's sandbox, which keeps the key out of them.
-6. A project in WSL needs the setup run in WSL as well. The key stays in `~/.claude/pa3-ext/<config>/` on that
-   machine.
+5. A project in WSL needs the setup run in WSL as well. The key stays in `~/.claude/pa3-ext/<config>/` on that
+   machine, and Claude Code reads it from there, so it never appears in the coder's commands.
 
 Then Claude asks how and when you want external coders in each project and writes it down: the default coder, how
 many run at once, and who takes over a failed run. A plan can name the coder per task (`coder:`); you can change it
 in the plan view.
+
+## On your plan's monthly API credits
+
+Max, Ultra and Team plans include monthly Claude API credits. Anthropic counts `claude -p` on an API key from the
+Console organization linked to your plan as Agent SDK usage, which the credits pay for
+([Anthropic's help article](https://support.claude.com/en/articles/17154008)). An external coder is exactly that run,
+so it can spend them: in the setup, give `https://api.anthropic.com` as the URL, a key from that Console
+organization, and a Claude model id such as `claude-opus-5-5`. Make the key in a workspace with a spend limit, so it
+never spends credit you bought. Thanks to TheWyn for working this out
+([#29](https://github.com/Druthulu/ProjectArchitect/issues/29)).
 
 ## When something goes wrong
 
@@ -171,5 +177,3 @@ Claude has the full troubleshooting table. The common cases:
 - "Refused by PA3": the judge's answer, with its reason. The coder finds another way; web needs go to the expert.
 - "learning mode": a model new to the project runs one coder at a time until a run comes back clean; the expert starts
   the next one when the running one reports.
-- `LEAK: requests ran on <id>`: a request named another model. Stop external runs and check the key's activity on
-  openrouter.ai.
