@@ -9,7 +9,7 @@ closes on your yes. What the work produces (plans, task summaries, decisions, ru
 your repository, so every later session starts cold from them instead of replaying a transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.36.16.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.37.4.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -39,7 +39,7 @@ coders work the same way.*
 
 - [The bench](Bench): a blind benchmark harness for the agents' prompts. Each agent runs fixed tasks in scratch
   clones and is graded by hidden tests, not by a model. GitHub Actions runs it every week and publishes the results,
-  and they guide which model each role runs on (Opus 5.5, Sonnet 5.5 and Haiku 5.5, with the numbers).
+  and they guide which model each role runs on (Opus 5.6, Sonnet 5.6 and Haiku 5.5, with the numbers).
 - [Tests](Tests): more than 3,200 tests on Linux, Windows and macOS for every release, with the Allure and coverage
   reports.
 - [Security](Security): every release since v3.36.0 signed and scanned on VirusTotal, and how to check one yourself.
@@ -50,6 +50,8 @@ coders work the same way.*
   numbers, the costs, the setup, and how Project Architect keeps them safe and learns from each run.
 - [Savings the ledger can't see](Uncounted-savings): the Task tools and recaps Project Architect turns off, and why no
   figure counts what that saves.
+- [Why medium is enough](Effort): why every expert and coder runs at medium effort, and what the higher levels bought in
+  our tests.
 - [Keeping caches warm](Warming): how long each kind of agent is kept warm while it waits, and the history behind
   the numbers.
 - [Why the work stays serial](Speedups): one writer at a time, what runs in parallel, and the parallel designs that

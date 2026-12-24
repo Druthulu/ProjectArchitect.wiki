@@ -135,6 +135,23 @@ To switch, say so ("let's go coop", "go autopilot"), or set `"drive": "coop"` in
 restart: the setting is read at the next task boundary and stays with the project. The statusline shows it at the end
 of the [Session line](Statusline-and-savings#line-by-line).
 
+## Why an expert and a coder, not one agent
+
+Would one agent that plans and codes be cheaper? We priced it, by replaying the requests real tasks made as if a single
+agent had made them in one growing context.
+
+| Coders the task needed | Expert and coders | One merged agent |
+|---|---|---|
+| one (61 tasks) | $161 | 24–27% more |
+| two (26 tasks) | $174 | 41–66% more |
+| 105, one very long task | $689 | 2% more handing over at 200k tokens, 17% more at 300k |
+
+Most requests are the coder's, and every request reads its whole context again. In its own context a coder reads only its
+brief and its files; merged, it would carry the expert's reading too. On the long task the merged agent would also have
+handed over about 150 times instead of 13, and taken about a quarter longer. A small task skips the coder anyway: two thirds
+of one machine's experts did the work alone. This is a model on real requests, not a test: it assumes a merged agent would
+need the same number of them.
+
 ## One session that never fills up
 
 You open one session and can keep it open for days or weeks. Nothing in it grows without bound:
@@ -177,13 +194,13 @@ session to keep going.
 
 | Role | Agent | Model, effort | What it does |
 |---|---|---|---|
-| Planner | `pa-planner` | Opus 5.5, high | Drafts each generation and phase plan for Claude, exploring through retrievers, and lints it; Claude presents the draft. It never writes the plan files or talks to you. |
-| Thinker | `pa-thinker` | Opus 5.5, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.2 at xhigh. |
-| Expert | `pa-expert` | Opus 5.5, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. A task whose result rests on a judgment no test can settle runs it on Fable 5.2 at medium. |
-| Coder | `pa-coder` | Opus 5.5, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
+| Planner | `pa-planner` | Opus 5.6, high | Drafts each generation and phase plan for Claude, exploring through retrievers, and lints it; Claude presents the draft. It never writes the plan files or talks to you. |
+| Thinker | `pa-thinker` | Opus 5.6, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.2 at xhigh. |
+| Expert | `pa-expert` | Opus 5.6, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. It never runs above medium: [why](Effort). |
+| Coder | `pa-coder` | Opus 5.6, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
 | Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Haiku 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
-| Auditor | `auditor` | Fable 5.2, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
-| Memory curator | `memory-curator` | Opus 5.5, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [intake](Project-past#the-pa3-intake). |
+| Auditor | `auditor` | Opus 5.6, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
+| Memory curator | `memory-curator` | Opus 5.6, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [intake](Project-past#the-pa3-intake). |
 
 Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows each
 agent's own settings; the planner, expert, coder, thinker and auditor rows then follow your plan's preset

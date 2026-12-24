@@ -44,7 +44,7 @@ includes the shells (an agent is never stopped).
 The coder picks up by itself when the shell ends; a shell that ended badly turns red for 2 minutes. Since 3.33.5 the
 line goes when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
 
-**`Opus 5.5 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
+**`Opus 5.6 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
 session's work, and your plan's usage straight from Claude Code. The main session itself calls no model, so instead of
 a context size it shows the work done: `112.5M` tokens entered the session's contexts, Claude's and every helper's,
 each counted once, and `∞` because there is no window for them to fill. Then 0 % of the five-hour window, which resets
@@ -139,6 +139,19 @@ replay to $771.
 **Dollars and allowance.** Dollars are API list prices from `pa/prices.py`, applied to every request the ledger
 records. On a subscription they are a yardstick, not a bill, so the statusline converts them into a share of your
 five-hour and seven-day allowance through a rate fitted to your own account's usage, each week at its own rate.
+
+**Promotions.** When Claude Code shows a usage promotion on its usage bar (Holiday 2026: up to 2x usage until
+January 3), Project Architect records it at the next session start and keeps the windows it covers apart from
+full-rate ones. During and after a promotion, the share of your allowance a dollar takes is measured against
+windows that ran at the same rate. A new window also trusts its own early reading over the previous window's rate
+once the two clearly disagree. `pa_ledger.py doctor` names a running promotion.
+
+**A new model gets its price by itself.** Once a day, Project Architect checks every model your sessions used in the
+last 30 days. A model with no price of its own (a new release priced like an older one, or not priced at all), or
+one whose cost differs from Claude Code's own record, is looked up on Anthropic's pricing page. The price is kept only
+when it follows Anthropic's usual ratios between input, cache and output prices and matches Claude Code's own record.
+Then that model's past requests are repriced, and the next session start tells you in one line. `pa_ledger.py doctor`
+lists any model still without a price, and every price learned this way, until a release includes it.
 
 **What no figure counts.** Project Architect's install turns off Claude Code's Task tools and its session recap. Both
 save tokens, but the ledger has nothing to count them from, so no figure includes them:

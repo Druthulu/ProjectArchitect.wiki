@@ -67,7 +67,8 @@ its own. A repair that fails is reported to the mod, which starts a fix. To repa
 **Which models does it use, and how do I change them?**
 Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). The expert, the
 coder, the thinker, the planner, the auditor and the memory curator follow your plan's preset
-([Install](Install#your-plan-picks-the-models)); to move one, set a `ladder` override in `.claude/pa.json`. For any other agent, edit its `model:` line
+([Install](Install#your-plan-picks-the-models)) and can't be changed; experts and coders run at medium at most
+([why](Effort)). For any other agent, edit its `model:` line
 and mark its `version:` line as yours (`3.10.1+u1`); updates keep your edit. A task's coding can also run outside
 Claude, on DeepSeek through OpenRouter: see [External coders](External-coders).
 
@@ -180,7 +181,7 @@ items and items that contradict the way Project Architect works are archived. No
 the end names the archive.
 
 **Which Claude Code version and which plan do I need?**
-Claude Code 2.1.292 or newer, kept up to date, and any of Ultra, Max or Pro. Below that version the installers
+Claude Code 2.1.354 or newer, kept up to date, and any of Ultra, Max or Pro. Below that version the installers
 stop before changing anything and ask you to update Claude Code.
 
 **I use Project Architect 3.15.x. What now?**

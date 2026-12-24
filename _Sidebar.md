@@ -10,6 +10,7 @@
 - [How Project Architect knows a project's past](Project-past)
 - [The statusline and the savings](Statusline-and-savings)
 - [Savings the ledger can't see](Uncounted-savings)
+- [Why medium is enough](Effort)
 - [Keeping caches warm](Warming)
 - [When Project Architect needs you](Notifications)
 - [External coders](External-coders)

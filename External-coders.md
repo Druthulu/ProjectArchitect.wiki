@@ -142,6 +142,8 @@ once). Its proposals reach you through Claude.
   host had 87% of its input uncached and cost $16 for 110 million tokens. DeepSeek cost $20 for 2.5 billion.
 - Your key's usage on openrouter.ai is the bill. Project Architect's own figure is an estimate from its price table: a
   host can list one model at several prices, and OpenRouter spreads requests among them.
+- A model the price table doesn't know is priced at setup, at the rates of the host setup recommends (or at its first
+  run, for a config set up earlier). With a guardrail keeping the key on that host, the estimate matches the bill.
 
 ## Setting up
 

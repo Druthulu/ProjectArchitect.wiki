@@ -89,7 +89,8 @@ attempts lost.
 
 A harder tier settled it. The max tier is private: it gives the coder one function of a private matching-decompilation
 project as MIPS assembly, asks for C, and scores the attempt by compiling it and comparing the instructions with the
-original's (1.00 when every instruction matches). It ran 15 functions of 53 to 246 instructions, two attempts each,
+original's (1.00 when every instruction matches; it can't see the tables behind a `switch`, so 1.00 still allows wrong
+`case` numbers). It ran 15 functions of 53 to 246 instructions, two attempts each,
 and a hard batch of 5 larger functions (284 to 541 instructions), where Haiku 4.5 did not run:
 
 | Coder | Max tier: mean score (exact) | Cost per attempt | Hard batch: mean score (exact) | Cost per attempt |
@@ -257,3 +258,128 @@ Since then, without a new bench:
 - On 2026-11-12 Fable 5.2 replaced Fable 5.1. It runs the deep-thinker at xhigh on Ultra and Max, and on Ultra the
   hard expert (a task marked `effort: high`) and the auditor at medium.
 - On 2026-11-28 the planner moved to Opus 5.5 at xhigh on Ultra and Max, and to high on Pro.
+
+## Opus 5.6, Sonnet 5.6 and every effort level (2026-12-22)
+
+Opus 5.6 and Sonnet 5.6 came out on 2026-12-21, at the prices of 5.5. The coder and the expert ran on Opus 5.5 and 5.6 at
+all five effort levels, and Pro's coder on Sonnet 5.5 and 5.6. Each arm is the installed agent with only its name, model
+and effort changed. The tables count each task's first attempt. What they mean for effort is on
+[Why medium is enough](Effort).
+
+### Reverse engineering
+
+Matches (a score of 1.00), and cost per attempt. "Exact" here means every instruction the checker compares: it can't see the
+tables behind a `switch`, so a match can still have wrong `case` numbers. The max tier is 15 functions; the hard batch is 5 larger ones (284 to 541
+instructions, with switches and gotos).
+
+| Coder | Set | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|---|
+| Opus 5.5 | max tier | 15/15, $0.35 | 15/15, $0.41 | 15/15, $0.41 | 15/15, $0.70 | 15/15, $1.92 |
+| Opus 5.6 | max tier | 15/15, $0.40 | 15/15, $0.41 | 15/15, $0.47 | 15/15, $0.55 | 15/15, $1.37 |
+| Opus 5.5 | hard batch | not run | 5/5, $1.73 | not run | 5/5, $2.09 | not run |
+| Opus 5.6 | hard batch | 5/5, $0.76 | 5/5, $0.77 | 5/5, $0.92 | 5/5, $1.14 | 5/5, $2.32 |
+
+At medium, across models:
+
+| Coder at medium | Max tier: exact (mean score) | Cost | Hard batch: exact (mean score) | Cost |
+|---|---|---|---|---|
+| Opus 5.6 | 15/15 (1.000) | $0.41 | 5/5 (1.000) | $0.77 |
+| Opus 5.5 | 15/15 (1.000) | $0.41 | 5/5 (1.000) | $1.73 |
+| Fable 5.2 | not run | | 5/5 (1.000) | $2.91 |
+| Sonnet 5.6 | 15/15 (1.000) | $0.26 | 3/5 (0.984) | $1.15 |
+| Sonnet 5.5 | 8/15 (0.825) | $0.28 | 2/5 (0.974) | $1.35 |
+
+- **Opus 5.6 does the hard batch for less than half of 5.5's cost**, in about a third of the time.
+- **Fable matched Opus and cost nearly four times as much** as Opus 5.6.
+- **Sonnet 5.6 is a clear step up** as Pro's coder: every max-tier function against 8 of 15.
+- In October, with two attempts each, Opus 5.5 at medium matched 7 of 10 and 9 of 10 on the hard batch. One attempt each
+  can't show a miss rate that small.
+
+### Two harder sets, Opus 5.6 at medium
+
+| Set | What makes it hard | Exact, first attempt | Cost per task |
+|---|---|---|---|
+| 8 larger functions | 579 to 1,586 instructions, up to 138 cases | 8/8 | $0.64–1.86 |
+| 8 with compiler tricks | they match only with deliberately odd C; without it the original scores 0.90 to 0.98 | 8/8 | $0.44–2.45 |
+
+No attempt opened the program's source, the answers or another attempt's work (all 311 reverse-engineering transcripts
+were searched). The program's repository is public, though, and the files holding these functions entered it before Opus
+5.6's training ended.
+In 15 of the 16 the score climbed in steps; the largest went straight to a perfect score, so memory can't be ruled out
+there. Eight of the 16 files, and one of the hard batch's five, also held notes on how that very function had been solved, which
+our coders read; the max tier wasn't checked for such notes. While building these sets we found that the grader let inline assembly through when it was written with a qualifier
+(`__asm__ __volatile__`). It refuses that now.
+
+### Plain Claude Code on the same functions
+
+Do these results need Project Architect at all? On 2026-12-22 plain Claude Code (no agents, rules, hooks or settings of ours, everything
+at its default) got 21 of the functions above, the hard batch and the two harder sets, as one job in one session. We graded the files, not its own word.
+
+| 21 functions, Opus 5.6 at medium | Plain, one session | Our coders, one function each |
+|---|---|---|
+| Score of 1.00 | 21 | 21 |
+| Identical in every byte, tables included | 9 | 11 |
+| Cost | $20.77, plus two requests that shortened the session | $23.86 |
+| Time | 78 minutes | 58 minutes added up, the longest under 8 |
+
+- **On this job, splitting the work bought time, not quality or cost.** The coders can run side by side.
+- **Late functions didn't cost more.** The largest came after the session had been shortened twice, and took $0.48.
+- **Our side was the coder alone**, its instructions and the house rules, in a bare copy of each task: no expert, plan or cookbook. So this
+  isn't Project Architect against Claude Code, which we haven't tested.
+- **Nine of the 21 files held notes on their own solution.** Our coders read them in full; plain Claude Code mostly didn't, and said so.
+  Without those nine it is $10.51 and 5 identical for plain, $12.11 and 6 for our coders.
+- One run is one sample. The two shortening requests aren't in the session's log; we put them at $0.40 to $6 together.
+
+### Everyday tasks (the light suite)
+
+| Agent | Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|---|
+| Coder, 14 tasks | Opus 5.5 | 14, $0.09 | 14, $0.12 | 14, $0.15 | 14, $0.22 | 14, $0.86 |
+| Coder, 14 tasks | Opus 5.6 | 14, $0.18 | 14, $0.16 | 14, $0.18 | 14, $0.25 | 14, $0.83 |
+| Expert, 8 tasks | Opus 5.5 | 8, $0.08 | 8, $0.09 | 8, $0.10 | 7, $0.23 | 8, $0.89 |
+| Expert, 8 tasks | Opus 5.6 | 7, $0.12 | 7, $0.11 | 8, $0.14 | 8, $0.16 | 8, $0.75 |
+| Coder, 14 tasks | Sonnet 5.5 / 5.6 | | 14, $0.06 / 14, $0.07 | | | |
+
+Opus 5.6 costs a little more than 5.5 on small tasks. Two of the expert's three misses were briefs over the 8-line limit we had then (dropped in 3.37.2); the
+third also named a file outside its task.
+
+### The full suite, each task twice
+
+On 2026-12-22 the agents that would move ran the full suite, side by side with today's agents on 5.5. Each attempt cost:
+
+| Agent | Opus 5.5 | Opus 5.6 | Sonnet 5.5 | Sonnet 5.6 |
+|---|---|---|---|---|
+| Coder, medium | 56/56, $0.13 | 56/56, $0.16 | 56/56, $0.04 | 56/56, $0.07 |
+| Expert, low (Pro) | 22/24, $0.06 | 24/24, $0.10 | | |
+| Expert, medium | 23/24, $0.10 | 24/24, $0.12 | | |
+| Expert, xhigh | not run | 24/24, $0.19 | | |
+| Claude, medium | 20/20, $0.14 | 19/20, $0.18 | 18/20, $0.06 | 19/20, $0.08 |
+
+- Every expert miss was a brief over that 8-line limit; one also named a file outside its task.
+- On these small tasks the 5.6 models cost more than 5.5. On the hard reverse-engineering functions they cost less.
+- **Claude on 5.6 does more itself.** One task asks for a change to three files, which should go to a coder. With eight more
+  attempts per model, 5.5 briefed the coder 10 times out of 10 and 5.6 did 7 times out of 10, on Opus and on Sonnet.
+
+### The planner on 5.6, blind
+
+The same three phases, rubric and grader as [in October](#the-planner-blind), two plans per phase this time, with October's plans
+shuffled in. Two grading passes differed by 0.78 points per plan on average, and the table gives their mean.
+
+| Phase | Opus 5.6 xhigh | Opus 5.6 high | Opus 5.5 max (October) | Opus 5.5 high (October) |
+|---|---|---|---|---|
+| Easy (18 points) | 11, 11 | 11, 13 | 12 | 12.5 |
+| Middle (20 points) | 16, 11.5 | 12.5, 13.5 | 14.5 | 11.5 |
+| Hard (20 points) | 13, 16.5 | 14.5, 12 | 12 | 11 |
+| Total, averaged | 39.5 | 38.25 | 38.5 | 35 |
+| Cost of three plans | $14.53 | $10.37 | $26.47 | $9.01 |
+
+Two plans from the same setup differed by up to 4.5 points on one phase, as much as the best and the worst setup differ over all
+three. So this shows that 5.6 plans no worse, not that it plans better, and it doesn't show that xhigh beats high. October's plans were also written with October's
+instructions. Medium wasn't run.
+
+### What moved in 3.37.0
+
+- Every agent on Opus 5.5 or Sonnet 5.5 moved to 5.6, and so did the model Claude starts on. The retrievers stay on Haiku 5.5.
+- The expert's `high` and `xhigh` levels are gone, and with them Fable as the hard expert. Ultra's auditor moved from Fable to Opus.
+- **Unbenched:** the thinker, the auditor, the memory curator, and roadmaps (only phase plans were tested). They moved with the
+  family after one short run each.

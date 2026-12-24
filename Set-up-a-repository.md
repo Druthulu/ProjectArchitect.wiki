@@ -59,7 +59,7 @@ It prints an inventory of the repository first, then:
   [`drive`](How-it-works#autopilot-or-coop) and the [toast level](Notifications#how-many-toasts))
   and a `.gitignore` block for its scratch folder, `.run/` (each phase's temp work goes in `.run/<phase>/`, which
   the phase's close deletes);
-- `.claude/settings.json`: Claude's starting model and effort (Opus 5.5 at medium, Sonnet 5.5 at medium on Pro, only where the project has none;
+- `.claude/settings.json`: Claude's starting model and effort (Opus 5.6 at medium, Sonnet 5.6 at medium on Pro, only where the project has none;
   `/model` and `/effort` still change them), permissions for Project Architect's tools, and auto-compact,
   [recaps and the Task tools](Uncounted-savings) turned off;
 - a link from Claude Code's memory folder for the project into the repository, so the project's memory lives with its
