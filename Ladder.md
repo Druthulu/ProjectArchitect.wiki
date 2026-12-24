@@ -5,6 +5,9 @@ them. Your choices are called your ladder.
 
 You need two things: `/ladder` to see what runs on what, and Claude to change it.
 
+**Each project has its own ladder.** What you change in one project doesn't touch the others, and a new project starts on our
+recommended models. The ladder is saved with the project, so if you commit it, your teammates and your other computers get it too.
+
 ## See what runs on what
 
 Type `/ladder`:
@@ -109,7 +112,7 @@ python ~/.claude/pa3/pa_ledger.py ladder keep
 ```
 
 It refuses an agent or an effort that doesn't exist, so a typing mistake can't get in. The ladder is stored in the project's
-`.claude/pa.json`, so each project has its own:
+`.claude/pa.json`:
 
 ```json
 "ladder": {

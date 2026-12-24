@@ -63,8 +63,8 @@ A model you picked with `/model` is left alone, and so is your default for other
 ### Choose your own models
 
 You can run any of these agents on another model or effort. Type `/ladder` to see what every agent runs on, and tell Claude what to
-change, in your own words: "run the coders on Opus at high". It counts from the next agent on, updates keep it, and each
-subscription tier has its own.
+change, in your own words: "run the coders on Opus at high". It counts for this project, from the next agent on, and updates
+keep it. Each subscription tier has its own.
 
 What you can say, what we recommend for each agent, and what happens when your tier changes: [The ladder](Ladder).
 
