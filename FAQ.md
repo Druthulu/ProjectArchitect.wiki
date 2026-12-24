@@ -29,7 +29,7 @@ settings merge checks that the merged file parses before writing it, and restore
 **Is my code sent anywhere unusual?**
 No. Project Architect is local scripts around Claude Code. The ledger lives in `~/.claude/usage-ledger/` and reads
 Claude Code's transcripts in place; nothing is uploaded. The only network traffic Project Architect adds is git
-fetches of its own clone (for updates and the public bench series) and a read of your plan's usage from Anthropic's
+fetches of its own clone (for updates and the public bench series) and a read of your subscription's usage from Anthropic's
 usage endpoint, with the login Claude Code already holds. If you set up [external coders](External-coders), an
 external coder sends what it reads and writes to OpenRouter and to the host your key allows. It is kept to your
 project: it reads and writes only inside it, never your home folder, keys or logins, and has no network of its own.
@@ -48,7 +48,7 @@ session, this project and your account; `pa_ledger.py report` prints the detail.
 are the exception: they spend cash on your OpenRouter key, shown on the statusline's External line.
 
 **Why does Project Architect ask which day my plan renews?**
-The month figures count weeks of allowance from the day your plan renews, and it never guesses that day. It asks
+The month figures count weeks of allowance from the day your subscription renews, and it never guesses that day. It asks
 once per account (the Claude app shows the date under Settings → Billing); until you answer, the month figures show
 `—`. To change it later: `python ~/.claude/pa3/pa_ledger.py accounts renewal <email> <day>`.
 
@@ -66,10 +66,10 @@ its own. A repair that fails is reported to the mod, which starts a fix. To repa
 
 **Which models does it use, and how do I change them?**
 Each agent's model and effort are pinned in its own file ([How it works](How-it-works#the-agents)). The expert, the
-coder, the thinker, the planner, the auditor and the memory curator follow your plan's preset
-([Install](Install#your-plan-picks-the-models)) and can't be changed; experts and coders run at medium at most
-([why](Effort)). For any other agent, edit its `model:` line
-and mark its `version:` line as yours (`3.10.1+u1`); updates keep your edit. A task's coding can also run outside
+coder, the thinker, the planner, the auditor and the memory curator follow your subscription tier's preset
+([Install](Install#your-subscription-tier-picks-the-models)). To choose others, for these or for the retrievers, tell Claude; `/ladder` shows
+what runs on what: [The ladder](Ladder). For an agent of your own, edit its
+`model:` line. A task's coding can also run outside
 Claude, on DeepSeek through OpenRouter: see [External coders](External-coders).
 
 **Do I ever use `/effort`, `/model` or plan mode?**
@@ -180,7 +180,7 @@ its other sections, norms to `rules/`, traps to the cookbook, and memory keeps o
 items and items that contradict the way Project Architect works are archived. Nothing is deleted, and the line at
 the end names the archive.
 
-**Which Claude Code version and which plan do I need?**
+**Which Claude Code version and which subscription do I need?**
 Claude Code 2.1.354 or newer, kept up to date, and any of Ultra, Max or Pro. Below that version the installers
 stop before changing anything and ask you to update Claude Code.
 

@@ -45,7 +45,7 @@ The coder picks up by itself when the shell ends; a shell that ended badly turns
 line goes when its coder has handed back, and after a restart of Claude Code (the old one's shells have ended).
 
 **`Opus 5.6 · medium · 112.5M/∞ · 5h 0% ↻ 4h43m · 7d 48% ↻ 3d09h · fable 0%`**: Claude's model and effort, the
-session's work, and your plan's usage straight from Claude Code. The main session itself calls no model, so instead of
+session's work, and your subscription's usage straight from Claude Code. The main session itself calls no model, so instead of
 a context size it shows the work done: `112.5M` tokens entered the session's contexts, Claude's and every helper's,
 each counted once, and `∞` because there is no window for them to fill. Then 0 % of the five-hour window, which resets
 in 4 h 43 min; 48 % of the seven-day window, which resets in 3 days 9 hours; and 0 % of the separate weekly Fable
@@ -84,7 +84,7 @@ fallbacks and a low disk show there too.
 
 A `~` marks a figure converted through a fitted rate: a saved share on the Account line, or weeks of allowance. It
 turns into `≈` when the rate is less certain: the fit is only a band, or more than a tenth of the dollars behind a
-weeks figure have no rate yet. `month —` means Project Architect does not know yet which day your plan renews; it
+weeks figure have no rate yet. `month —` means Project Architect does not know yet which day your subscription renews; it
 asks once (the Claude app shows the date under Settings → Billing), and the month figures count from that day. Every
 figure is defined in
 [statusline-definitions.md](https://github.com/Druthulu/ProjectArchitect/blob/main/project-architect-3.0/docs/statusline-definitions.md).

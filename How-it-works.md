@@ -89,7 +89,8 @@ Claude Code's hooks and the mod enforce these, whatever an agent decides:
 - Each agent gets only the tools its file lists; the retrievers and the thinker have no shell at all.
 - The read guard: a whole read of a file over the size limit is refused, and the agent gets the file's outline to
   read the part it needs.
-- The model ladder: the mod sets each agent's model and effort when it starts, from your plan's preset.
+- The model ladder: the mod sets each agent's model and effort when it starts, from your subscription tier's preset or
+  [your own choice](Ladder).
 
 What agents do inside a task is instruction, checked when you review the work:
 - A coder commits only when its tests are green.
@@ -196,15 +197,15 @@ session to keep going.
 |---|---|---|---|
 | Planner | `pa-planner` | Opus 5.6, high | Drafts each generation and phase plan for Claude, exploring through retrievers, and lints it; Claude presents the draft. It never writes the plan files or talks to you. |
 | Thinker | `pa-thinker` | Opus 5.6, max | Claude's second opinion on a hard question; it reads and thinks, and never edits. Asked for the deep-thinker by name, it runs on Fable 5.2 at xhigh. |
-| Expert | `pa-expert` | Opus 5.6, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. It never runs above medium: [why](Effort). |
+| Expert | `pa-expert` | Opus 5.6, medium | Runs one task each in a fresh context: reads the plan, decides, briefs coders and retrievers, writes the task's log and summary. We recommend medium at most: [why](Effort). |
 | Coder | `pa-coder` | Opus 5.6, medium | The edit, build and test loop for one briefed change; commits when the tests pass. |
 | Retrievers | `retriever-code`, `retriever-digest`, `retriever-web` | Haiku 5.5, medium | Answer one question about the code, a long document or the web, and return only the answer. |
 | Auditor | `auditor` | Opus 5.6, medium | Reads a closed phase's audit of what agents carried in their context and proposes tools that would cut it. |
 | Memory curator | `memory-curator` | Opus 5.6, medium | At the start of each generation, retires memories, techniques and rules that no longer apply; once per project, runs the [intake](Project-past#the-pa3-intake). |
 
 Claude itself (`pa-claude`) runs on the model and effort you pick with `/model` and `/effort`. The table shows each
-agent's own settings; the planner, expert, coder, thinker and auditor rows then follow your plan's preset
-([Install](Install#your-plan-picks-the-models)). The planner, for one, runs at xhigh on Ultra and Max, and at high on Pro.
+agent's own settings; the planner, expert, coder, thinker and auditor rows then follow your subscription tier's preset
+([Install](Install#your-subscription-tier-picks-the-models)). The planner, for one, runs at xhigh on Ultra and Max, and at high on Pro.
 A task's coder can also be an [external coder](External-coders): the same `pa-coder` on DeepSeek through OpenRouter,
 paid from your own key. It is kept to your project, Project Architect's judge decides the commands its rules don't
 cover, and a model new to a project runs one coder at a time until a run comes back clean.

@@ -3,7 +3,7 @@
 Project Architect can run a task's coding on a cheaper model outside your Claude plan, through OpenRouter. DeepSeek
 V4.1 Flash is the model it tested end to end and recommends; GLM-5.3 Flash and Qwen3.8 Flash were tried and not
 adopted ([below](#other-models-we-tried)). Local models come next. Only the coder moves. Claude, the experts, the
-retrievers and the planner stay on your plan.
+retrievers and the planner stay on your subscription.
 
 ## What an external coder is
 
@@ -20,7 +20,7 @@ What stays the same:
 - a run that fails goes to an in-house coder, and a run cut off by a restart continues where it stopped.
 
 What differs:
-- Its lookups go to Project Architect's Haiku retriever, on your plan, through `pa_ext.py ask`.
+- Its lookups go to Project Architect's Haiku retriever, on your subscription, through `pa_ext.py ask`.
 - A correction reaches it at its next tool call.
 - It is trusted less than an in-house coder. It reads only your project and the system's folders, writes only inside
   the project, and has no web: when it needs something from the web, it says so in its report and the expert looks it
@@ -52,7 +52,7 @@ An external coder runs a model Project Architect doesn't control, so it gets les
 
 Project Architect ran the external models through every coder suite of [the bench](Bench), beside the in-house
 coders. A pass is an attempt the hidden tests accept; max and hard ran each task twice. External $ is cash at the
-host's listed price. In-house $ is API list price, which your plan does not charge you.
+host's listed price. In-house $ is API list price, which your subscription does not charge you.
 
 | Suite | Opus 5.5, medium | Sonnet 5.5, high | DeepSeek V4.1 Flash, max |
 |---|---|---|---|
@@ -80,7 +80,7 @@ habits were tried and dropped because they changed nothing, or only made runs lo
 ## Learning from each run
 
 Every model and every codebase has its own friction, and Project Architect heals it as it goes, without waiting for you:
-- **The judge.** A command no allow rule covers goes to the judge, Opus 5.5 on your plan. It refuses anything that
+- **The judge.** A command no allow rule covers goes to the judge, Opus 5.5 on your subscription. It refuses anything that
   reaches the network or a path outside the project, and otherwise decides as auto mode would, under a short
   policy for external coders (about a cent a call). When it allows a command, it remembers a narrow rule for the
   project (such as the disassembler a decompilation project's coders need), so that kind of command is never judged
@@ -90,7 +90,7 @@ Every model and every codebase has its own friction, and Project Architect heals
   project allows, so a lesson reaches every later coder instead of several coders hitting the same wall together.
   What the judge allows doesn't count against a run (a rule it learns reaches the coders already running at once),
   and neither does a whole read of a big file that the read guard turned into the file's outline (the coder reads
-  the part it needs next), or a call the judge couldn't answer because your plan hit its usage limit. A project that
+  the part it needs next), or a call the judge couldn't answer because your subscription hit its usage limit. A project that
   runs one coder at a time anyway sees no difference.
 - **The check-in after each coder.** When an external coder finishes, its report carries a short health section: what
   it was refused, what the judge allowed and learned, read-guard failures, retries. The task's expert reads
@@ -165,10 +165,10 @@ Then Claude asks how and when you want external coders in each project and write
 many run at once, and who takes over a failed run. A plan can name the coder per task (`coder:`); you can change it
 in the plan view.
 
-## On your plan's monthly API credits
+## On your subscription's monthly API credits
 
 Max, Ultra and Team plans include monthly Claude API credits. Anthropic counts `claude -p` on an API key from the
-Console organization linked to your plan as Agent SDK usage, which the credits pay for
+Console organization linked to your subscription as Agent SDK usage, which the credits pay for
 ([Anthropic's help article](https://support.claude.com/en/articles/17154008)). An external coder is exactly that run,
 so it can spend them: in the setup, give `https://api.anthropic.com` as the URL, a key from that Console
 organization, and a Claude model id such as `claude-opus-5-5`. Make the key in a workspace with a spend limit, so it

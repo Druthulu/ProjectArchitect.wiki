@@ -23,7 +23,7 @@ install does the same in each repository's `.claude/settings.json`. The install 
 When you come back to the terminal after stepping away, Claude Code shows a one-line recap of the session so far. It
 makes the recap in the background once the terminal has been unfocused for at least three minutes after a turn, and a
 Project Architect session spends long stretches waiting on experts while you are away. Each recap is a request billed
-to your plan, and none of them appears in the session's transcript, which is what the ledger reads. In two sessions
+to your subscription, and none of them appears in the session's transcript, which is what the ledger reads. In two sessions
 measured while Project Architect was designed, the requests missing from the transcripts, nearly all of them recaps,
 came to 2.7 % and 4.5 % of what the sessions cost (97.3 % and 95.5 % of each session's billed cost appeared in its
 transcripts; the ledger design's reconciliation, 2026-09-12).

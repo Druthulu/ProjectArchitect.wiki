@@ -40,25 +40,33 @@ If the project has a past, you have nothing to do: it stays where it is, and Pro
 Claude can look it up ([How Project Architect knows a project's past](Project-past)). If you have history that isn't
 on this machine, such as claude.ai chats, save it under `docs/history/` and ask Claude to add it to the index.
 
-## Your plan's renewal day
+## Your subscription's renewal day
 
-The month figures on the statusline count from the day your plan renews, and Project Architect never guesses it. The
+The month figures on the statusline count from the day your subscription renews, and Project Architect never guesses it. The
 first session with an account whose day it does not know shows a line pointing to the Claude app's
 **Settings → Billing** page and the command that stores the day. Until then those
 figures show `—`. Signing in to another account asks again for that account.
 
-## Your plan picks the models
+## Your subscription tier picks the models
 
-Project Architect reads your plan (Ultra, Max or Pro; Ultra was called Max 20x and Max was Max 5x until 2026-10-30)
+Project Architect reads your subscription tier (Ultra, Max or Pro; Ultra was called Max 20x and Max was Max 5x until 2026-10-30)
 from the Claude Code login at every session start and gives the expert, the coder, the thinker, the planner, the
 auditor and the memory curator the models of the matching preset. The planner runs Opus 5.6 at xhigh on Ultra and
 Max. On Pro the expert runs Opus 5.6 at low, the coder Sonnet 5.6 at medium, the thinker Opus 5.6 at medium, the
 planner Opus 5.6 at high, and
-Claude starts on Sonnet 5.6 at medium instead of Opus 5.6. The retrievers run Haiku 5.5 at medium on every plan. Experts
-and coders never run above medium, and no task or setting can ask for more: [Why medium is enough](Effort).
+Claude starts on Sonnet 5.6 at medium instead of Opus 5.6. The retrievers run Haiku 5.5 at medium on every subscription tier. Experts
+and coders run at medium at most, and no task can ask for more: [Why medium is enough](Effort).
 
 When an update changes the model Claude starts on, the session you have open moves to it by itself, once, and a line says so.
 A model you picked with `/model` is left alone, and so is your default for other projects.
+
+### Choose your own models
+
+You can run any of these agents on another model or effort. Type `/ladder` to see what every agent runs on, and tell Claude what to
+change, in your own words: "run the coders on Opus at high". It counts from the next agent on, updates keep it, and each
+subscription tier has its own.
+
+What you can say, what we recommend for each agent, and what happens when your tier changes: [The ladder](Ladder).
 
 ## Autopilot or coop
 

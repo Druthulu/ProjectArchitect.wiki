@@ -10,6 +10,7 @@
 - [How Project Architect knows a project's past](Project-past)
 - [The statusline and the savings](Statusline-and-savings)
 - [Savings the ledger can't see](Uncounted-savings)
+- [The ladder: choose models and efforts](Ladder)
 - [Why medium is enough](Effort)
 - [Keeping caches warm](Warming)
 - [When Project Architect needs you](Notifications)

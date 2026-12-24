@@ -9,7 +9,7 @@ first decision on a developer's message. The bench has four arms: coder, expert,
 answers, graded on the answer and its source), and a run can switch Project Architect's read guards on or off to
 measure them.
 Planners are benched blind, outside the suites. Every result records the agent's model, effort and body hash, the
-fixture hash, the harness version and your plan's preset.
+fixture hash, the harness version and your subscription tier's preset.
 
 ## The public series
 
@@ -29,7 +29,7 @@ wrote yourself, and runs only when you say so, within a budget of your five-hour
 When a new model comes out, Project Architect decides whether to use it with the same bench, in five steps:
 
 1. Price it. Its list price per million tokens goes into the price table, beside the models the agents already run,
-   along with how your plan's usage limits count it.
+   along with how your subscription's usage limits count it.
 2. Make one arm per candidate: a copy of the installed agent with only its name, model and effort changed, so the
    model is the only thing that differs. The arms never replace the installed agents.
 3. Run every arm on the same fixtures, each task at least twice, and let `bench.py check` confirm the budget, the
@@ -245,7 +245,7 @@ files.
 
 On 2026-10-13:
 
-- The three retrievers moved to Haiku 5.5 at medium, on every plan.
+- The three retrievers moved to Haiku 5.5 at medium, on every subscription tier.
 - Pro's row: the expert runs Opus 5.5 at low, the coder Sonnet 5.5 at medium, the thinker Opus 5.5 at medium, the
   planner Opus 5.5 at medium, and Claude starts on Sonnet 5.5 at medium. Ultra and Max (then Max 20x and Max 5x) kept
   their rows.

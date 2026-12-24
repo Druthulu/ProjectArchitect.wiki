@@ -9,7 +9,7 @@ closes on your yes. What the work produces (plans, task summaries, decisions, ru
 your repository, so every later session starts cold from them instead of replaying a transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.37.4.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.37.5.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -22,7 +22,7 @@ coders work the same way.*
 
 - [What Project Architect is and does](What-Project-Architect-does): generations, phases, memory across sessions and
   what a project learns, in plain words.
-- [Install](Install): the three steps, how your plan picks the models, updating and removing.
+- [Install](Install): the three steps, how your subscription tier picks the models, updating and removing.
 - [Set up a repository](Set-up-a-repository): the step for each repository, with a recording.
 - [How it works](How-it-works): the roles in one picture, what each agent does, and what is enforced.
 - [How it compares](How-it-compares): Project Architect next to other ways of working with Claude Code.
@@ -32,6 +32,7 @@ coders work the same way.*
   rest.
 - [The statusline and the savings](Statusline-and-savings): every line of the statusline, and what the savings
   figures mean.
+- [The ladder](Ladder): what model and effort every agent runs on, and how to tell Claude to change it.
 - [When Project Architect needs you](Notifications): the moments it stops for you, its Windows toasts, and pushes to
   your phone.
 

@@ -41,7 +41,7 @@ Run `python project-architect-3.0/pa_install.py --project path/to/your/repo` fro
 folder it asks which one, the current folder by default.
 
 These two ways ask a few questions first: one line describing the project, a short interview for the project's card
-(your name, experience, domain, how much autonomy you want, how Project Architect should notify you and your plan),
+(your name, experience, domain, how much autonomy you want, how Project Architect should notify you and your subscription tier),
 and a confirmation. From the `!` line the card takes the defaults instead: your git `user.name`, the folder
 name as the domain, `advanced`, full autonomy inside an approved plan, and toasts. Edit the `## Developer` section of
 `HOW_WE_WORK.md` to change them.
@@ -50,7 +50,7 @@ name as the domain, `advanced`, full autonomy inside an approved plan, and toast
 
 It prints an inventory of the repository first, then:
 
-- Project Architect's agents, the `project-architect` skill and the `/bench` command into `.claude/`, its tools into
+- Project Architect's agents, the `project-architect` skill and the `/bench`, `/ladder` and `/pa-bugreport` commands into `.claude/`, its tools into
   `tools/`, and the templates and 31 seed rules;
 - a short `CLAUDE.md` (an existing one moves to `docs/retired/`), `HOW_WE_WORK.md` (the project's card of standing
   facts), `docs/PRE_PA3_INDEX.md` (the [index of the project's older documents](Project-past#the-docs-index)), the

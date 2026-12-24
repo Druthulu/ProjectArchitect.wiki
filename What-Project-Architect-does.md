@@ -2,7 +2,7 @@
 
 Project Architect is two things at once. It is a way to run a long project with Claude Code: a written plan you
 approve, work done task by task against it, and a record of everything the project learns. And it is a way to spend
-less of your plan's allowance doing it: each piece of work runs in its own small context, and the
+less of your subscription's allowance doing it: each piece of work runs in its own small context, and the
 [statusline](Statusline-and-savings) shows what that saved. This page explains the working parts in plain words.
 [How it works](How-it-works) shows the roles in a picture, and [A day in the life](A-day-in-the-life) shows them at
 work.

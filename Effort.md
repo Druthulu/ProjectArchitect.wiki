@@ -123,9 +123,11 @@ It is almost always the task and not the effort. In this order:
 4. **Have it reviewed.** Work no test can judge, such as a design, a layout or prose, needs your eyes
    (`review: yes`), not more thinking.
 
+If you still want another effort or model for an agent, tell Claude: [The ladder](Ladder).
+
 ## The limits of this evidence
 
-- **It holds for Opus 5.6, not for every model.** Sonnet 5.6, the coder on the Pro plan, still gains about 5 points above
+- **It holds for Opus 5.6, not for every model.** Sonnet 5.6, the coder on the Pro tier, still gains about 5 points above
   medium on FrontierCode. It runs at medium all the same, so on Pro the rule does cost something.
 - **How much Opus 5.5 gained from effort depends on the test.** On FrontierCode 2.0 it climbed at every level. On our own tasks it
   passed as many at medium as at `max`.
