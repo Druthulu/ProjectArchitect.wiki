@@ -67,6 +67,10 @@ counted as it goes. The end of the line shows the project's [drive](How-it-works
 on OpenRouter, on your own key): the tokens they used, what they cost, and the credit left on the key. It shows only in
 a session that has run one.
 
+**`Anthropic Usage Credits · 3.1M tokens · $4.20 spent · $40.00 monthly limit`**: shown only while your account's
+[usage credits](Usage-credits) pay for the work, after a limit is used up. Under it is a reminder that
+[external coders](External-coders) cost much less.
+
 **`Project: 0%/0% of 5h · 14%/24% of 7d · month ~0.7w/2.5w · lifetime ~1.2w/3.5w · 75% fewer · lasts 4.1x longer · 2 accounts`**:
 this project, as your account sees it: nothing of the five-hour window yet; 14 % of the week used and 24 % saved.
 `month ~0.7w/2.5w` counts weeks of allowance: this billing month the project used about 0.7 weeks' worth and its

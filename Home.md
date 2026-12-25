@@ -9,7 +9,7 @@ closes on your yes. What the work produces (plans, task summaries, decisions, ru
 your repository, so every later session starts cold from them instead of replaying a transcript.
 
 Version 3 is a rebuild for token economy: each role runs in its own small context, and a local usage ledger prices
-every request and shows on the statusline what the structure saved. This wiki describes version 3.37.5.
+every request and shows on the statusline what the structure saved. This wiki describes version 3.38.1.
 
 ![A new project from claude to the phase close](https://raw.githubusercontent.com/Druthulu/ProjectArchitect/main/project-architect-3.0/docs/images/pa3-new-project-run-demo.gif)
 
@@ -33,6 +33,8 @@ coders work the same way.*
 - [The statusline and the savings](Statusline-and-savings): every line of the statusline, and what the savings
   figures mean.
 - [The ladder](Ladder): what model and effort every agent runs on, and how to tell Claude to change it.
+- [Usage limits and the buffer](Usage-limits): how work pauses before a limit and goes on after it, and what is kept for
+  your chat. [Anthropic Usage Credits](Usage-credits) can carry it past the weekly limit, if you want.
 - [When Project Architect needs you](Notifications): the moments it stops for you, its Windows toasts, and pushes to
   your phone.
 

@@ -50,6 +50,9 @@ You can also put the change behind the command: `/ladder coder opus high`.
 A change counts from the next agent on. An agent already at work keeps what it started with, because another model halfway would
 cost it its whole cache. Updates keep your ladder.
 
+When the weekly limit for Fable is used up, agents on Fable start on Opus 5.6 at the same effort until the reset. `/ladder` and one line in
+the main session say so. Your ladder stays as it is. With [usage credits](Usage-credits) turned on, they stay on Fable.
+
 The efforts are `low`, `medium`, `high`, `xhigh` and `max`.
 
 ## The agents, and what we recommend

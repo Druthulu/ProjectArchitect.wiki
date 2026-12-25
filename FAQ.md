@@ -106,10 +106,17 @@ first, nothing new starts until you say so. When you want other work
 first, the waiting task is set aside with its progress, and it picks up where it left off when its turn comes back.
 
 **What happens when I hit my 5-hour or weekly limit?**
-The work waits for the reset. A task whose expert or coder runs into the limit is held until the limit resets, then
-starts again by itself from its progress; the main session says so ("T7 paused: 5-hour limit reached. Resumes at
-18:52."). Before each new task Project Architect also checks your 5-hour window, and at 90 % it waits for the
-reset before starting.
+Work pauses a little before it, at 98 %, so you can still talk to Claude, and goes on by itself after the reset. The main session
+says so ("T7 paused with its progress saved: 98% of the 5-hour limit is used. Resumes at 18:52."). You can change how much is
+kept for you: [Usage limits and the buffer](Usage-limits).
+
+**Can work go on past my weekly limit?**
+Yes, with [Anthropic Usage Credits](Usage-credits), if you turn them on in your account and in the project. They are billed at
+API prices, and [external coders](External-coders) are much cheaper.
+
+**How does Claude know so much about Project Architect?**
+This wiki is installed with every version. Ask Claude how something works: it looks it up in the pages that fit your version and gives you the
+link.
 
 **Why is Claude Code's agent view off in my Project Architect project?**
 Project Architect sets `"disableAgentView": true` in the project's `.claude/settings.json`. With agent view on, `/exit`

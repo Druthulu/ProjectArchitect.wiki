@@ -12,6 +12,8 @@
 - [Savings the ledger can't see](Uncounted-savings)
 - [The ladder: choose models and efforts](Ladder)
 - [Why medium is enough](Effort)
+- [Usage limits and the buffer](Usage-limits)
+- [Anthropic Usage Credits](Usage-credits)
 - [Keeping caches warm](Warming)
 - [When Project Architect needs you](Notifications)
 - [External coders](External-coders)
